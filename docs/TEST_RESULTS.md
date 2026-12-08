@@ -1,6 +1,6 @@
 # 驗收紀錄
 
-最後驗收：2026-12-09（Asia/Taipei）。專案專屬 `.venv`：Python 3.13.6、Streamlit 1.68.0、requests 2.34.2、pytest 9.2.0、tzdata 2026.6。`.venv\Scripts\python -m pytest -q --tb=short`：**75 passed in 6.50s**；`pip check` 無相依錯誤。`setup.ps1` 與 `setup_services.ps1` 皆已實際重跑成功。
+最後驗收：2026-12-09（Asia/Taipei）。專案專屬 `.venv`：Python 3.13.6、Streamlit 1.68.0、requests 2.34.2、pytest 9.2.0、tzdata 2026.6。`.venv\Scripts\python -m pytest -q --tb=short`：**76 passed in 6.25s**；`pip check` 無相依錯誤。`setup.ps1` 與 `setup_services.ps1` 皆已實際重跑成功。
 
 GitHub Actions 執行相同不需金鑰的測試：[最新 main 執行結果](https://github.com/StoreBale/shipping-handoff-workbench/actions)。真實服務測試不放進 CI，避免雲端測試依賴本機容器或憑證。
 
@@ -23,6 +23,7 @@ GitHub Actions 執行相同不需金鑰的測試：[最新 main 執行結果](ht
 | 條件不足、訂單找不到、物流與 SQLite 不同 | 要求補充或提示衝突 |
 | Cosine 門檻、NaN、無限值、錯誤 metric／維度 | 邊界與格式反例皆通過；不誤當正確率 |
 | 模型拒答、捏造 ID、自由文字、重複引用 | 拒絕展示未經證據支持的答案 |
+| 模型倒排 SOP 步驟 | Python 保持同文件原始章節與步驟順序，專用文件優先 |
 | 本機模型 digest／原文／metadata 不符 | 拒用索引資料，要求重建 |
 | 服務故障與健康狀態 | 明確標示實際故障、fallback 與上次檢查時間 |
 | 模擬 API | 實際本機 HTTP GET 下午批次 5 筆 |

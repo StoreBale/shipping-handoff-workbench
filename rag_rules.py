@@ -69,9 +69,12 @@ def verify_selection(selection, hits):
         selected.append(chunk)
     if outcome == "conflict" and len(selected) < 2:
         raise EvidenceError("模型提示衝突但未提供兩段證據")
+    # 專用文件優先；同一文件維持原始步驟順序，不能由模型把交班排到核對之前。
+    document_order = list(dict.fromkeys(h["document_id"] for h in hits))
+    selected.sort(key=lambda h: (document_order.index(h["document_id"]), h["step_order"]))
     return selected
 
 
 def render_evidence(hits):
-    return "\n\n".join(f"{i}. {h['text']}\n來源：{h['title']}／{h['version']}／{h['section']}（{h['source']}）"
-                        for i, h in enumerate(hits, 1))
+    return "\n\n".join(f"{h['text']}\n\n來源：{h['title']}／{h['version']}／{h['section']}（{h['source']}）"
+                        for h in hits)

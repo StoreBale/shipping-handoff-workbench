@@ -126,6 +126,12 @@ def test_model_cannot_override_original_text():
         verify_selection(selection, [chunk])
 
 
+def test_model_cannot_reverse_original_sop_steps():
+    steps = [c for c in documents() if c["document_id"] == "hsinchu"]
+    selection = {"outcome": "supported", "evidence": [{"chunk_id": c["id"]} for c in reversed(steps)]}
+    assert verify_selection(selection, list(reversed(steps))) == steps
+
+
 def test_model_json_contract_and_deterministic_citations():
     chunk = hit()
     selection = {"outcome": "supported", "evidence": [{"chunk_id": chunk["id"]}]}

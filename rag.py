@@ -26,6 +26,7 @@ def documents():
         decisions = meta.get("decision_rules", {})
         if not isinstance(decisions, dict) or any(not isinstance(k, str) or not k.strip() or not isinstance(v, str) or not v.strip() for k, v in decisions.items()):
             raise ValueError(f"SOP decision_rules 必須是有值的文字對照表：{path.name}")
+        step_order = 0
         for section in re.split(r"(?m)^## ", body):
             if not section.strip():
                 continue
@@ -33,7 +34,8 @@ def documents():
             # 每個編號步驟為一段，保留章節與完整原文。
             for i, paragraph in enumerate(re.split(r"\n(?=\d+\. )", content.strip())):
                 if paragraph:
-                    chunk = dict(meta, section=title, text=paragraph, source=f"sops/{path.name}", position=i)
+                    chunk = dict(meta, section=title, text=paragraph, source=f"sops/{path.name}", position=i, step_order=step_order)
+                    step_order += 1
                     chunk["id"] = str(uuid.uuid5(uuid.NAMESPACE_URL, f"{meta['document_id']}:{meta['version']}:{title}:{i}"))
                     chunks.append(chunk)
     return chunks
