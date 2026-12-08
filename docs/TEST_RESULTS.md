@@ -2,6 +2,8 @@
 
 日期：2026-12-08（Asia/Taipei）。Windows 開發機；Python 3.13.6、Streamlit 1.64.0。指令 `py -3.13 -m pytest -q --tb=short`：**19 passed in 4.54s**。無真實服務金鑰。
 
+GitHub Actions 亦已真實執行：[成功紀錄](https://github.com/StoreBale/shipping-handoff-workbench/actions/runs/48073918752)，Ubuntu／Python 3.13、Streamlit 1.68.0：**19 passed in 2.85s**（包含 Node workflow Code 測試，無 skip）。
+
 ## 本機已測
 
 | 驗收 | 結果 |

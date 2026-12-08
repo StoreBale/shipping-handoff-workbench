@@ -1,5 +1,7 @@
 # 出貨交接與異常工作台
 
+[GitHub 原始碼](https://github.com/StoreBale/shipping-handoff-workbench) · [Actions 測試](https://github.com/StoreBale/shipping-handoff-workbench/actions) · [驗收紀錄](docs/TEST_RESULTS.md)
+
 以三個自製賣場、七種物流模擬多賣場出貨與班別交接。此作品將訂單事實、可查核規則、SOP 檢索及交班自動化分開，讓 AI 僅整理適用原文。名稱與資料皆為中性模擬，不代表任何公司或物流商的正式流程，也未整合真實賣場 API。
 
 ## 立即操作
