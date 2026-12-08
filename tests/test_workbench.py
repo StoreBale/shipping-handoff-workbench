@@ -121,7 +121,9 @@ def test_rag_offline_fallback(db):
 
 def test_qdrant_filters_and_stale_text():
     candidate = documents()[0]
-    with patch("rag.embed", return_value=[[0.1]]), patch("rag.qdrant", return_value={"result": {"points": [{"id": candidate["id"], "score": 0.8, "payload": dict(candidate, text="舊原文")}]}}) as call:
+    info = {"result": {"config": {"params": {"vectors": {"distance": "Cosine", "size": 1}}}}}
+    points = {"result": {"points": [{"id": candidate["id"], "score": 0.8, "payload": dict(candidate, text="舊原文")}]}}
+    with patch("rag.embed", return_value=[[0.1]]), patch("rag.qdrant", side_effect=[info, points]) as call:
         assert remote_search("交班", [candidate]) == []
         assert call.call_args.args[2]["filter"]["must"][0]["match"]["any"] == [candidate["id"]]
 
@@ -210,3 +212,14 @@ def test_mock_api_http():
         server.shutdown()
         server.server_close()
         thread.join()
+
+
+@pytest.mark.parametrize("hour", [0, 6, 12, 23])
+def test_demo_works_before_morning_and_at_night(db, hour):
+    at = AT.replace(hour=hour, minute=1)
+    first = demo_rows(at=at)
+    import_rows(db, first, True)
+    judged = judge(first[0], load_settings(), at)
+    assert judged["category"] == "待確認物流收件"
+    assert "在未來" not in judged["reason"]
+    assert import_rows(db, demo_rows("afternoon", at), True)[0] == {"新增": 1, "更新": 1, "略過": 3, "錯誤": 0}

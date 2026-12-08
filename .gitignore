@@ -7,3 +7,6 @@ data/*.db*
 wheelhouse/
 *.log
 pytest-cache-files-*/
+.env
+data/local-services/
+artifacts/

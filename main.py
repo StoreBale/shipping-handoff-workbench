@@ -8,13 +8,16 @@ from core import (FIELDS, ROOT, add_note, connect, csv_bytes, history, import_ro
                   load_settings, now, orders, read_csv, worklist)
 from demo import demo_rows
 from rag import ask
-from services import config, handoff_payload, local_handoff, request, send_handoff
+from rag_rules import load_policy
+from services import config, handoff_payload, load_local_config, local_handoff, request, send_handoff
+from health import check_services
 
 st.set_page_config(page_title="出貨交接工作台", page_icon="📦", layout="wide")
+load_local_config()
 try:
-    for key in ["OPENAI_API_KEY", "EMBEDDING_MODEL", "ANSWER_MODEL", "QDRANT_URL", "QDRANT_API_KEY", "N8N_WEBHOOK_URL", "N8N_HEADER_TOKEN", "MOCK_API_URL", "APP_MODE", "DATABASE_PATH", "RAG_MIN_SCORE"]:
+    for key in ["RAG_PROVIDER", "OLLAMA_URL", "OPENAI_API_KEY", "EMBEDDING_MODEL", "ANSWER_MODEL", "QDRANT_URL", "QDRANT_API_KEY", "N8N_WEBHOOK_URL", "N8N_HEADER_TOKEN", "MOCK_API_URL", "APP_MODE", "DATABASE_PATH", "RAG_MIN_SCORE", "RAG_ANSWER_MIN_SCORE"]:
         if key in st.secrets:
-            os.environ[key] = str(st.secrets[key])
+            os.environ.setdefault(key, str(st.secrets[key]))
 except FileNotFoundError:
     pass
 
@@ -44,8 +47,17 @@ with st.sidebar:
         st.rerun()
     st.divider()
     st.caption("外部服務設定狀態（不代表連線成功）")
-    st.write("RAG：" + ("已設定，查詢時驗證" if config("OPENAI_API_KEY") and config("QDRANT_URL") else "未完整設定 · 可查本機原文"))
+    rag_configured = config("QDRANT_URL") and (config("RAG_PROVIDER", "openai") == "ollama" or config("OPENAI_API_KEY"))
+    st.write("RAG：" + (f"{config('RAG_PROVIDER', 'openai')} 已設定，查詢時驗證" if rag_configured else "未完整設定 · 可查本機原文"))
     st.write("n8n：" + ("已設定，送出時驗證" if config("N8N_WEBHOOK_URL") and config("N8N_HEADER_TOKEN") else "未完整設定 · 可本機預覽"))
+    if st.button("檢查服務連線"):
+        with st.spinner("檢查實際連線…"):
+            st.session_state.service_health = check_services()
+    if "service_health" in st.session_state:
+        check = st.session_state.service_health
+        st.caption("上次檢查：" + check["checked_at"])
+        for name, state in check["checks"].items():
+            st.caption(("✅ " if state["ok"] else "⚠️ ") + name + "：" + state["message"])
 
 items = worklist(db, settings)
 pending = [r for r in items if r["pending"] and not r["cancelled"] and r["internal_status"] != "已結案"]
@@ -158,7 +170,17 @@ elif page == "訂單與交班":
 
 elif page == "SOP 查詢":
     st.subheader("依作業條件查 SOP")
-    st.write("訂單事實與出貨判斷以 SQLite 及 Python 為準。模型僅整理本次取得的 SOP 原文。")
+    st.write("訂單事實與出貨判斷以 SQLite 及 Python 為準。無適用證據就拒答；條件或現行文件衝突時請人工確認。")
+    with st.expander("RAG 拒答與分數標準"):
+        try:
+            rules = load_policy()
+        except (ValueError, KeyError, TypeError) as exc:
+            st.error(f"RAG 規則設定錯誤，已停止查詢：{exc}")
+            st.stop()
+        st.write(f"Cosine similarity：低於 {rules['min_score']} 的段落拒用；候選最高分未滿 {rules['answer_min_score']} 時只供原文參考；至少一段達 {rules['answer_min_score']} 才能交給模型核對整組達檢索門檻的證據。")
+        st.write("Cosine distance = 1 − similarity，距離越小越接近。相似度範圍 −1 到 1，距離範圍 0 到 2；不是答案正確機率。分數通過仍須符合適用範圍、版本與原文核對。")
+        st.caption(rules["calibration_status"])
+        st.write("本機模式只比對關鍵字，不顯示向量分數、不產生模型答案。模型必須引用本次檢索到的完整步驟，任何改寫、捏造引用或證據不足皆不展示答案。")
     with st.form("sop"):
         question = st.text_input("問題", "包裹已備好但物流沒來收，怎麼處理？")
         order_id = st.text_input("訂單編號（有編號時先查 SQLite）", "DEMO-001")
@@ -174,6 +196,9 @@ elif page == "SOP 查詢":
             with st.spinner("查詢中…"):
                 result = ask(db, question, settings, order_id.strip(), shop, logistics, package.strip(), platform.strip(), online)
             st.info(result["status"])
+            labels = {"answered": "證據核對通過", "reference_only": "僅供原文參考", "refused": "無充分證據，拒答", "conflict": "資料或文件衝突，請人工確認"}
+            st.write("**本次決策：" + labels[result["decision"]] + "**")
+            st.caption(result["decision_reason"])
             ctx = result["context"]
             if ctx.get("id"):
                 table([r for r in items if r["id"] == ctx["id"]])
@@ -181,9 +206,11 @@ elif page == "SOP 查詢":
             for hit in result["hits"]:
                 with st.expander(f"{hit['title']} · {hit['version']} · {hit['section']}", expanded=True):
                     st.caption(f"來源：{hit['source']}｜生效：{hit['effective_from']}｜原文")
+                    if "score" in hit:
+                        st.caption(f"Cosine similarity {hit['score']:.4f}｜Cosine distance {hit['cosine_distance']:.4f}｜{hit['band']}")
                     st.text(hit["text"])
             with st.expander("本次檢索資訊"):
-                st.json({k: result[k] for k in ["context", "candidate_count", "collection", "hits"]})
+                st.json({k: result[k] for k in ["context", "decision", "decision_reason", "retrieval_backend", "model_status", "policy", "candidate_count", "collection", "retrieval", "conflicts", "selected_evidence", "hits"]})
         except (ValueError, RuntimeError) as exc:
             st.warning(str(exc))
 

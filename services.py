@@ -1,8 +1,18 @@
 """真實 HTTP 介接；機密僅由後端環境或 Streamlit Secrets 注入。"""
 import os
+import tomllib
 from urllib.parse import urlparse
 import requests
-from core import now
+from core import ROOT, now
+
+
+def load_local_config():
+    """網頁與 CLI 共用後端設定；明確設定的環境變數優先。"""
+    path = ROOT / ".streamlit/secrets.toml"
+    if path.exists():
+        for key, value in tomllib.loads(path.read_text(encoding="utf-8")).items():
+            if isinstance(value, (str, int, float, bool)):
+                os.environ.setdefault(key, str(value))
 
 
 def config(name, default=""):
@@ -10,12 +20,13 @@ def config(name, default=""):
 
 
 def request(method, url, **kwargs):
+    timeout = kwargs.pop("timeout", 20)
     try:
-        response = requests.request(method, url, timeout=20, **kwargs)
+        response = requests.request(method, url, timeout=timeout, **kwargs)
         response.raise_for_status()
         return response.json()
     except requests.Timeout as exc:
-        raise RuntimeError("服務逾時（20 秒），本次未取得結果；可重新產生") from exc
+        raise RuntimeError(f"服務逾時（{timeout} 秒），本次未取得結果；可重新產生") from exc
     except (requests.RequestException, ValueError) as exc:
         code = getattr(getattr(exc, "response", None), "status_code", None)
         raise RuntimeError(f"服務無法使用（HTTP {code or '未連線／非 JSON 回應'}），請檢查後端設定") from exc

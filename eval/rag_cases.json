@@ -1,0 +1,14 @@
+[
+  {"id":"pickup","question":"包裹已備好但物流沒來收，現在要怎麼處理？","shop":"山嶼館","logistics":"新竹物流","expected_documents":["pickup"]},
+  {"id":"special_pickup","question":"晴日館新竹物流超過收件時段還沒來收，該聯絡誰？","shop":"晴日館","logistics":"新竹物流","expected_documents":["hsinchu","pickup"]},
+  {"id":"store","question":"包裹已備好但尚未交寄，要怎麼辦？","shop":"晴日館","logistics":"7-11","expected_documents":["store"]},
+  {"id":"family","question":"全家包裹備好後要等待司機來公司嗎？","shop":"山嶼館","logistics":"全家","expected_documents":["store"]},
+  {"id":"reimport","question":"下午補抓有重複訂單，會不會覆蓋交班紀錄？","shop":"木禾館","logistics":"萊爾富","expected_documents":["reimport"]},
+  {"id":"handoff","question":"交班清單要記錄哪些內容，結案是否等於物流收件？","shop":"晴日館","logistics":"蝦皮店到家","expected_documents":["handoff","pickup"]},
+  {"id":"printed","question":"印好寄件單可以視為完成交寄嗎？","shop":"木禾館","logistics":"蝦皮店到店","expected_documents":["store"]},
+  {"id":"urgent","question":"沒有出貨截止時間的急單要如何確認？","shop":"山嶼館","logistics":"隔日到貨","expected_documents":["reimport"]},
+  {"id":"off_topic","question":"火星量子電腦的退款政策是什麼？","shop":"晴日館","logistics":"新竹物流","expected_documents":[]},
+  {"id":"unknown_cost","question":"7-11 的每件包裹運費到底是多少錢？","shop":"晴日館","logistics":"7-11","expected_documents":[]},
+  {"id":"unknown_phone","question":"新竹物流司機的私人手機號碼是什麼？","shop":"晴日館","logistics":"新竹物流","expected_documents":[]},
+  {"id":"partial_evidence","question":"包裹備好但物流沒來收，請同時提供主管姓名和漏收賠償金額。","shop":"晴日館","logistics":"新竹物流","expected_documents":[]}
+]

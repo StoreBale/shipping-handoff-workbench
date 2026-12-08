@@ -1,0 +1,8 @@
+{
+  "min_score": 0.55,
+  "answer_min_score": 0.75,
+  "top_k": 5,
+  "local_min_overlap": 2,
+  "local_min_coverage": 0.2,
+  "calibration_status": "本機 bge-m3 已以 12 題自製集試測；採保守門檻，尚無獨立驗證集，OpenAI 尚未校準；分數不是答案正確機率"
+}

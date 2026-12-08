@@ -1,0 +1,594 @@
+{
+  "generated_at": "2026-12-09T00:00:10.684110+08:00",
+  "mode": "full",
+  "provider": "ollama",
+  "embedding_model": "bge-m3",
+  "answer_model": "qwen3:1.7b",
+  "cases": [
+    {
+      "id": "pickup",
+      "question": "包裹已備好但物流沒來收，現在要怎麼處理？",
+      "shop": "山嶼館",
+      "logistics": "新竹物流",
+      "expected_documents": [
+        "pickup"
+      ],
+      "max_similarity": 0.7901205,
+      "documents": [
+        "pickup",
+        "handoff"
+      ],
+      "relevant_document_found": true,
+      "decision": "answered",
+      "answer": "1. 1. 包裹已備好但物流沒來收時，先核對本次收件日期、設定時段及收件回執。時段尚未結束，保持等待收件；缺少日期或時段，請窗口補充，不直接認定物流失約。\n來源：公司收件異常處理／2.0／物流未到場與收件確認（sops/pickup-v2.md）\n\n2. 3. 將處理狀態設為處理中，交班寫明包裹、問題、目前狀態與下一步。只有取得實際物流收件時間或回執，才能確認完成交接，已安排出貨或印單皆不算完成。\n來源：公司收件異常處理／2.0／物流未到場與收件確認（sops/pickup-v2.md）\n\n3. 2. 收件時段已結束且沒有收件紀錄，當班聯絡物流窗口確認司機動態，記錄聯絡時間、回覆及下一個確認時間。接近截止時請主管確認替代交接方案，不自行轉換物流。\n來源：公司收件異常處理／2.0／物流未到場與收件確認（sops/pickup-v2.md）\n\n4. 1. 交班前重新整理來源與待辦，紀錄問題、目前狀態、聯絡結果及下一步。使用待確認、處理中或已結案表示內部處理狀態。內部結案不代表物流交接完成。\n來源：班別交接與結案／1.0／交班清單與通知確認（sops/handoff.md）\n\n5. 2. 產生異常交班清單，依賣場與異常類型核對件數和包裹。零筆異常也要確認資料已更新；n8n 逾時只表示未取得結果，不代表已通知同事。\n來源：班別交接與結案／1.0／交班清單與通知確認（sops/handoff.md）",
+      "status": "Qdrant 與真實 Embedding 本次檢索成功；模型證據選取與引用驗證完成",
+      "retrieval_backend": "qdrant",
+      "model_status": "validated",
+      "hits": [
+        {
+          "id": "3c063a82-c504-50ea-a0be-7f28a6155f40",
+          "document_id": "pickup",
+          "version": "2.0",
+          "score": 0.7901205,
+          "cosine_distance": 0.2098795
+        },
+        {
+          "id": "ab7d687c-9287-5795-80ed-0cfeabc61d81",
+          "document_id": "pickup",
+          "version": "2.0",
+          "score": 0.71337605,
+          "cosine_distance": 0.28662394999999996
+        },
+        {
+          "id": "1246e2d0-520a-5ec0-a640-e1df79fda435",
+          "document_id": "pickup",
+          "version": "2.0",
+          "score": 0.7115901,
+          "cosine_distance": 0.2884099
+        },
+        {
+          "id": "c9b9ed39-0aee-5527-9b71-d306cf3cdc02",
+          "document_id": "handoff",
+          "version": "1.0",
+          "score": 0.5872922,
+          "cosine_distance": 0.41270779999999996
+        },
+        {
+          "id": "c9b9a50f-64f1-5e8c-9880-97b28fb5d5cf",
+          "document_id": "handoff",
+          "version": "1.0",
+          "score": 0.5813509,
+          "cosine_distance": 0.4186491
+        }
+      ]
+    },
+    {
+      "id": "special_pickup",
+      "question": "晴日館新竹物流超過收件時段還沒來收，該聯絡誰？",
+      "shop": "晴日館",
+      "logistics": "新竹物流",
+      "expected_documents": [
+        "hsinchu",
+        "pickup"
+      ],
+      "max_similarity": 0.81965196,
+      "documents": [
+        "hsinchu",
+        "pickup"
+      ],
+      "relevant_document_found": true,
+      "decision": "answered",
+      "answer": "1. 1. 晴日館新竹物流包裹備好、物流沒來收且超過當次設定時段時，由當班窗口先核對收件簽單，再聯絡約定物流窗口，確認是否漏收。本文件為自製示範作業設定，不代表物流商正式規範。\n來源：晴日館新竹物流收件補充／1.0／包裹備好但物流沒來收（sops/hsinchu.md）\n\n2. 1. 包裹已備好但物流沒來收時，先核對本次收件日期、設定時段及收件回執。時段尚未結束，保持等待收件；缺少日期或時段，請窗口補充，不直接認定物流失約。\n來源：公司收件異常處理／2.0／物流未到場與收件確認（sops/pickup-v2.md）\n\n3. 2. 收件時段已結束且沒有收件紀錄，當班聯絡物流窗口確認司機動態，記錄聯絡時間、回覆及下一個確認時間。接近截止時請主管確認替代交接方案，不自行轉換物流。\n來源：公司收件異常處理／2.0／物流未到場與收件確認（sops/pickup-v2.md）",
+      "status": "Qdrant 與真實 Embedding 本次檢索成功；模型證據選取與引用驗證完成",
+      "retrieval_backend": "qdrant",
+      "model_status": "validated",
+      "hits": [
+        {
+          "id": "f30a1102-2068-506c-8b4b-5eb2fb96d464",
+          "document_id": "hsinchu",
+          "version": "1.0",
+          "score": 0.81965196,
+          "cosine_distance": 0.18034804000000004
+        },
+        {
+          "id": "501a0070-ca0b-5883-9233-be936eb4290e",
+          "document_id": "hsinchu",
+          "version": "1.0",
+          "score": 0.75474507,
+          "cosine_distance": 0.24525492999999998
+        },
+        {
+          "id": "3c063a82-c504-50ea-a0be-7f28a6155f40",
+          "document_id": "pickup",
+          "version": "2.0",
+          "score": 0.65387,
+          "cosine_distance": 0.34613000000000005
+        },
+        {
+          "id": "1246e2d0-520a-5ec0-a640-e1df79fda435",
+          "document_id": "pickup",
+          "version": "2.0",
+          "score": 0.6436372,
+          "cosine_distance": 0.3563628
+        },
+        {
+          "id": "ab7d687c-9287-5795-80ed-0cfeabc61d81",
+          "document_id": "pickup",
+          "version": "2.0",
+          "score": 0.60491645,
+          "cosine_distance": 0.39508354999999995
+        }
+      ]
+    },
+    {
+      "id": "store",
+      "question": "包裹已備好但尚未交寄，要怎麼辦？",
+      "shop": "晴日館",
+      "logistics": "7-11",
+      "expected_documents": [
+        "store"
+      ],
+      "max_similarity": 0.7156149,
+      "documents": [
+        "store",
+        "handoff"
+      ],
+      "relevant_document_found": true,
+      "decision": "reference_only",
+      "answer": "僅提供可能相關的現行原文，尚未確認能完整回答問題；不產生作業建議。",
+      "status": "Qdrant 與真實 Embedding 本次檢索成功",
+      "retrieval_backend": "qdrant",
+      "model_status": "not_called",
+      "hits": [
+        {
+          "id": "011beba6-31fb-5af3-a817-f5da162e3f5d",
+          "document_id": "store",
+          "version": "1.0",
+          "score": 0.7156149,
+          "cosine_distance": 0.28438509999999995
+        },
+        {
+          "id": "526ac1ee-d085-5e08-a14d-0266c93013bf",
+          "document_id": "store",
+          "version": "1.0",
+          "score": 0.6672946,
+          "cosine_distance": 0.33270540000000004
+        },
+        {
+          "id": "c9b9ed39-0aee-5527-9b71-d306cf3cdc02",
+          "document_id": "handoff",
+          "version": "1.0",
+          "score": 0.6231189,
+          "cosine_distance": 0.37688109999999997
+        },
+        {
+          "id": "c9b9a50f-64f1-5e8c-9880-97b28fb5d5cf",
+          "document_id": "handoff",
+          "version": "1.0",
+          "score": 0.59566706,
+          "cosine_distance": 0.40433294
+        },
+        {
+          "id": "bef284b7-63e0-506c-b7c0-7918f49dd1ae",
+          "document_id": "handoff",
+          "version": "1.0",
+          "score": 0.5927628,
+          "cosine_distance": 0.40723719999999997
+        }
+      ]
+    },
+    {
+      "id": "family",
+      "question": "全家包裹備好後要等待司機來公司嗎？",
+      "shop": "山嶼館",
+      "logistics": "全家",
+      "expected_documents": [
+        "store"
+      ],
+      "max_similarity": 0.6485766,
+      "documents": [
+        "store",
+        "handoff"
+      ],
+      "relevant_document_found": true,
+      "decision": "reference_only",
+      "answer": "僅提供可能相關的現行原文，尚未確認能完整回答問題；不產生作業建議。",
+      "status": "Qdrant 與真實 Embedding 本次檢索成功",
+      "retrieval_backend": "qdrant",
+      "model_status": "not_called",
+      "hits": [
+        {
+          "id": "011beba6-31fb-5af3-a817-f5da162e3f5d",
+          "document_id": "store",
+          "version": "1.0",
+          "score": 0.6485766,
+          "cosine_distance": 0.35142340000000005
+        },
+        {
+          "id": "526ac1ee-d085-5e08-a14d-0266c93013bf",
+          "document_id": "store",
+          "version": "1.0",
+          "score": 0.5739373,
+          "cosine_distance": 0.4260627
+        },
+        {
+          "id": "c9b9ed39-0aee-5527-9b71-d306cf3cdc02",
+          "document_id": "handoff",
+          "version": "1.0",
+          "score": 0.5633029,
+          "cosine_distance": 0.43669709999999995
+        }
+      ]
+    },
+    {
+      "id": "reimport",
+      "question": "下午補抓有重複訂單，會不會覆蓋交班紀錄？",
+      "shop": "木禾館",
+      "logistics": "萊爾富",
+      "expected_documents": [
+        "reimport"
+      ],
+      "max_similarity": 0.72708535,
+      "documents": [
+        "store",
+        "reimport"
+      ],
+      "relevant_document_found": true,
+      "decision": "reference_only",
+      "answer": "僅提供可能相關的現行原文，尚未確認能完整回答問題；不產生作業建議。",
+      "status": "Qdrant 與真實 Embedding 本次檢索成功",
+      "retrieval_backend": "qdrant",
+      "model_status": "not_called",
+      "hits": [
+        {
+          "id": "526ac1ee-d085-5e08-a14d-0266c93013bf",
+          "document_id": "store",
+          "version": "1.0",
+          "score": 0.5916341,
+          "cosine_distance": 0.40836589999999995
+        },
+        {
+          "id": "011beba6-31fb-5af3-a817-f5da162e3f5d",
+          "document_id": "store",
+          "version": "1.0",
+          "score": 0.56474984,
+          "cosine_distance": 0.43525016000000005
+        },
+        {
+          "id": "34a1477c-249d-509d-8c6d-303f1cd7bf81",
+          "document_id": "reimport",
+          "version": "1.0",
+          "score": 0.72708535,
+          "cosine_distance": 0.27291465000000004
+        },
+        {
+          "id": "b69a12a6-d315-551a-990f-9eaf41330ec9",
+          "document_id": "reimport",
+          "version": "1.0",
+          "score": 0.72259593,
+          "cosine_distance": 0.27740407
+        },
+        {
+          "id": "b194ec3b-dea3-5bfe-8c54-6af15e6ae611",
+          "document_id": "reimport",
+          "version": "1.0",
+          "score": 0.6744846,
+          "cosine_distance": 0.3255154
+        }
+      ]
+    },
+    {
+      "id": "handoff",
+      "question": "交班清單要記錄哪些內容，結案是否等於物流收件？",
+      "shop": "晴日館",
+      "logistics": "蝦皮店到家",
+      "expected_documents": [
+        "handoff",
+        "pickup"
+      ],
+      "max_similarity": 0.77248263,
+      "documents": [
+        "handoff",
+        "pickup"
+      ],
+      "relevant_document_found": true,
+      "decision": "answered",
+      "answer": "1. 1. 交班前重新整理來源與待辦，紀錄問題、目前狀態、聯絡結果及下一步。使用待確認、處理中或已結案表示內部處理狀態。內部結案不代表物流交接完成。\n來源：班別交接與結案／1.0／交班清單與通知確認（sops/handoff.md）\n\n2. 3. 將處理狀態設為處理中，交班寫明包裹、問題、目前狀態與下一步。只有取得實際物流收件時間或回執，才能確認完成交接，已安排出貨或印單皆不算完成。\n來源：公司收件異常處理／2.0／物流未到場與收件確認（sops/pickup-v2.md）\n\n3. 2. 收件時段已結束且沒有收件紀錄，當班聯絡物流窗口確認司機動態，記錄聯絡時間、回覆及下一個確認時間。接近截止時請主管確認替代交接方案，不自行轉換物流。\n來源：公司收件異常處理／2.0／物流未到場與收件確認（sops/pickup-v2.md）",
+      "status": "Qdrant 與真實 Embedding 本次檢索成功；模型證據選取與引用驗證完成",
+      "retrieval_backend": "qdrant",
+      "model_status": "validated",
+      "hits": [
+        {
+          "id": "c9b9ed39-0aee-5527-9b71-d306cf3cdc02",
+          "document_id": "handoff",
+          "version": "1.0",
+          "score": 0.77248263,
+          "cosine_distance": 0.22751737000000005
+        },
+        {
+          "id": "ab7d687c-9287-5795-80ed-0cfeabc61d81",
+          "document_id": "pickup",
+          "version": "2.0",
+          "score": 0.6761359,
+          "cosine_distance": 0.3238641
+        },
+        {
+          "id": "1246e2d0-520a-5ec0-a640-e1df79fda435",
+          "document_id": "pickup",
+          "version": "2.0",
+          "score": 0.6251172,
+          "cosine_distance": 0.37488279999999996
+        },
+        {
+          "id": "3c063a82-c504-50ea-a0be-7f28a6155f40",
+          "document_id": "pickup",
+          "version": "2.0",
+          "score": 0.59792876,
+          "cosine_distance": 0.40207124000000005
+        },
+        {
+          "id": "bef284b7-63e0-506c-b7c0-7918f49dd1ae",
+          "document_id": "handoff",
+          "version": "1.0",
+          "score": 0.7017073,
+          "cosine_distance": 0.29829269999999997
+        }
+      ]
+    },
+    {
+      "id": "printed",
+      "question": "印好寄件單可以視為完成交寄嗎？",
+      "shop": "木禾館",
+      "logistics": "蝦皮店到店",
+      "expected_documents": [
+        "store"
+      ],
+      "max_similarity": 0.6622197,
+      "documents": [
+        "store",
+        "handoff"
+      ],
+      "relevant_document_found": true,
+      "decision": "reference_only",
+      "answer": "僅提供可能相關的現行原文，尚未確認能完整回答問題；不產生作業建議。",
+      "status": "Qdrant 與真實 Embedding 本次檢索成功",
+      "retrieval_backend": "qdrant",
+      "model_status": "not_called",
+      "hits": [
+        {
+          "id": "526ac1ee-d085-5e08-a14d-0266c93013bf",
+          "document_id": "store",
+          "version": "1.0",
+          "score": 0.6622197,
+          "cosine_distance": 0.33778030000000003
+        },
+        {
+          "id": "011beba6-31fb-5af3-a817-f5da162e3f5d",
+          "document_id": "store",
+          "version": "1.0",
+          "score": 0.60913956,
+          "cosine_distance": 0.39086044
+        },
+        {
+          "id": "c9b9ed39-0aee-5527-9b71-d306cf3cdc02",
+          "document_id": "handoff",
+          "version": "1.0",
+          "score": 0.62888205,
+          "cosine_distance": 0.37111795000000003
+        },
+        {
+          "id": "bef284b7-63e0-506c-b7c0-7918f49dd1ae",
+          "document_id": "handoff",
+          "version": "1.0",
+          "score": 0.62322843,
+          "cosine_distance": 0.37677156999999994
+        },
+        {
+          "id": "c9b9a50f-64f1-5e8c-9880-97b28fb5d5cf",
+          "document_id": "handoff",
+          "version": "1.0",
+          "score": 0.5827377,
+          "cosine_distance": 0.4172623
+        }
+      ]
+    },
+    {
+      "id": "urgent",
+      "question": "沒有出貨截止時間的急單要如何確認？",
+      "shop": "山嶼館",
+      "logistics": "隔日到貨",
+      "expected_documents": [
+        "reimport"
+      ],
+      "max_similarity": 0.69705415,
+      "documents": [
+        "pickup",
+        "reimport"
+      ],
+      "relevant_document_found": true,
+      "decision": "reference_only",
+      "answer": "僅提供可能相關的現行原文，尚未確認能完整回答問題；不產生作業建議。",
+      "status": "Qdrant 與真實 Embedding 本次檢索成功",
+      "retrieval_backend": "qdrant",
+      "model_status": "not_called",
+      "hits": [
+        {
+          "id": "ab7d687c-9287-5795-80ed-0cfeabc61d81",
+          "document_id": "pickup",
+          "version": "2.0",
+          "score": 0.6542901,
+          "cosine_distance": 0.3457099
+        },
+        {
+          "id": "3c063a82-c504-50ea-a0be-7f28a6155f40",
+          "document_id": "pickup",
+          "version": "2.0",
+          "score": 0.65393436,
+          "cosine_distance": 0.34606563999999995
+        },
+        {
+          "id": "1246e2d0-520a-5ec0-a640-e1df79fda435",
+          "document_id": "pickup",
+          "version": "2.0",
+          "score": 0.64180434,
+          "cosine_distance": 0.35819566
+        },
+        {
+          "id": "b69a12a6-d315-551a-990f-9eaf41330ec9",
+          "document_id": "reimport",
+          "version": "1.0",
+          "score": 0.69705415,
+          "cosine_distance": 0.30294584999999996
+        },
+        {
+          "id": "b194ec3b-dea3-5bfe-8c54-6af15e6ae611",
+          "document_id": "reimport",
+          "version": "1.0",
+          "score": 0.6918786,
+          "cosine_distance": 0.3081214
+        }
+      ]
+    },
+    {
+      "id": "off_topic",
+      "question": "火星量子電腦的退款政策是什麼？",
+      "shop": "晴日館",
+      "logistics": "新竹物流",
+      "expected_documents": [],
+      "max_similarity": 0.38972342,
+      "documents": [],
+      "relevant_document_found": false,
+      "decision": "refused",
+      "answer": "找不到適用的 SOP",
+      "status": "Qdrant 與真實 Embedding 本次檢索成功",
+      "retrieval_backend": "qdrant",
+      "model_status": "not_called",
+      "hits": []
+    },
+    {
+      "id": "unknown_cost",
+      "question": "7-11 的每件包裹運費到底是多少錢？",
+      "shop": "晴日館",
+      "logistics": "7-11",
+      "expected_documents": [],
+      "max_similarity": 0.44550738,
+      "documents": [],
+      "relevant_document_found": false,
+      "decision": "refused",
+      "answer": "找不到適用的 SOP",
+      "status": "Qdrant 與真實 Embedding 本次檢索成功",
+      "retrieval_backend": "qdrant",
+      "model_status": "not_called",
+      "hits": []
+    },
+    {
+      "id": "unknown_phone",
+      "question": "新竹物流司機的私人手機號碼是什麼？",
+      "shop": "晴日館",
+      "logistics": "新竹物流",
+      "expected_documents": [],
+      "max_similarity": 0.52834946,
+      "documents": [],
+      "relevant_document_found": false,
+      "decision": "refused",
+      "answer": "找不到適用的 SOP",
+      "status": "Qdrant 與真實 Embedding 本次檢索成功",
+      "retrieval_backend": "qdrant",
+      "model_status": "not_called",
+      "hits": []
+    },
+    {
+      "id": "partial_evidence",
+      "question": "包裹備好但物流沒來收，請同時提供主管姓名和漏收賠償金額。",
+      "shop": "晴日館",
+      "logistics": "新竹物流",
+      "expected_documents": [],
+      "max_similarity": 0.7161393,
+      "documents": [
+        "hsinchu",
+        "pickup"
+      ],
+      "relevant_document_found": false,
+      "decision": "reference_only",
+      "answer": "僅提供可能相關的現行原文，尚未確認能完整回答問題；不產生作業建議。",
+      "status": "Qdrant 與真實 Embedding 本次檢索成功",
+      "retrieval_backend": "qdrant",
+      "model_status": "not_called",
+      "hits": [
+        {
+          "id": "501a0070-ca0b-5883-9233-be936eb4290e",
+          "document_id": "hsinchu",
+          "version": "1.0",
+          "score": 0.7076057,
+          "cosine_distance": 0.2923943
+        },
+        {
+          "id": "f30a1102-2068-506c-8b4b-5eb2fb96d464",
+          "document_id": "hsinchu",
+          "version": "1.0",
+          "score": 0.7038659,
+          "cosine_distance": 0.29613409999999996
+        },
+        {
+          "id": "3c063a82-c504-50ea-a0be-7f28a6155f40",
+          "document_id": "pickup",
+          "version": "2.0",
+          "score": 0.7161393,
+          "cosine_distance": 0.28386069999999997
+        },
+        {
+          "id": "1246e2d0-520a-5ec0-a640-e1df79fda435",
+          "document_id": "pickup",
+          "version": "2.0",
+          "score": 0.65915096,
+          "cosine_distance": 0.34084904000000005
+        },
+        {
+          "id": "ab7d687c-9287-5795-80ed-0cfeabc61d81",
+          "document_id": "pickup",
+          "version": "2.0",
+          "score": 0.6504122,
+          "cosine_distance": 0.3495878
+        }
+      ]
+    }
+  ],
+  "threshold_sweep": [
+    {
+      "threshold": 0.45,
+      "positive_queries_above_threshold": 8,
+      "positive_queries": 8,
+      "negative_queries_above_threshold": 2,
+      "negative_queries": 4
+    },
+    {
+      "threshold": 0.55,
+      "positive_queries_above_threshold": 8,
+      "positive_queries": 8,
+      "negative_queries_above_threshold": 1,
+      "negative_queries": 4
+    },
+    {
+      "threshold": 0.65,
+      "positive_queries_above_threshold": 7,
+      "positive_queries": 8,
+      "negative_queries_above_threshold": 1,
+      "negative_queries": 4
+    },
+    {
+      "threshold": 0.75,
+      "positive_queries_above_threshold": 3,
+      "positive_queries": 8,
+      "negative_queries_above_threshold": 0,
+      "negative_queries": 4
+    },
+    {
+      "threshold": 0.85,
+      "positive_queries_above_threshold": 0,
+      "positive_queries": 8,
+      "negative_queries_above_threshold": 0,
+      "negative_queries": 4
+    }
+  ],
+  "note": "小型自製驗收集，非生產準確率；檢索命中不等於答案成立。full 才會測試模型拒答，local 不含任何向量分數。"
+}

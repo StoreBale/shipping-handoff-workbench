@@ -1,0 +1,415 @@
+{
+  "generated_at": "2026-12-08T23:34:17.001877+08:00",
+  "mode": "local",
+  "provider": "ollama",
+  "embedding_model": "bge-m3",
+  "answer_model": "qwen3:1.7b",
+  "cases": [
+    {
+      "id": "pickup",
+      "question": "包裹已備好但物流沒來收，現在要怎麼處理？",
+      "shop": "山嶼館",
+      "logistics": "新竹物流",
+      "expected_documents": [
+        "pickup"
+      ],
+      "max_similarity": null,
+      "documents": [
+        "pickup"
+      ],
+      "relevant_document_found": true,
+      "decision": "retrieval_only",
+      "answer": "",
+      "hits": [
+        {
+          "id": "3c063a82-c504-50ea-a0be-7f28a6155f40",
+          "document_id": "pickup",
+          "version": "2.0",
+          "score": null,
+          "cosine_distance": null
+        }
+      ]
+    },
+    {
+      "id": "special_pickup",
+      "question": "晴日館新竹物流超過收件時段還沒來收，該聯絡誰？",
+      "shop": "晴日館",
+      "logistics": "新竹物流",
+      "expected_documents": [
+        "hsinchu",
+        "pickup"
+      ],
+      "max_similarity": null,
+      "documents": [
+        "hsinchu",
+        "pickup"
+      ],
+      "relevant_document_found": true,
+      "decision": "retrieval_only",
+      "answer": "",
+      "hits": [
+        {
+          "id": "f30a1102-2068-506c-8b4b-5eb2fb96d464",
+          "document_id": "hsinchu",
+          "version": "1.0",
+          "score": null,
+          "cosine_distance": null
+        },
+        {
+          "id": "501a0070-ca0b-5883-9233-be936eb4290e",
+          "document_id": "hsinchu",
+          "version": "1.0",
+          "score": null,
+          "cosine_distance": null
+        },
+        {
+          "id": "3c063a82-c504-50ea-a0be-7f28a6155f40",
+          "document_id": "pickup",
+          "version": "2.0",
+          "score": null,
+          "cosine_distance": null
+        },
+        {
+          "id": "1246e2d0-520a-5ec0-a640-e1df79fda435",
+          "document_id": "pickup",
+          "version": "2.0",
+          "score": null,
+          "cosine_distance": null
+        }
+      ]
+    },
+    {
+      "id": "store",
+      "question": "包裹已備好但尚未交寄，要怎麼辦？",
+      "shop": "晴日館",
+      "logistics": "7-11",
+      "expected_documents": [
+        "store"
+      ],
+      "max_similarity": null,
+      "documents": [
+        "store"
+      ],
+      "relevant_document_found": true,
+      "decision": "retrieval_only",
+      "answer": "",
+      "hits": [
+        {
+          "id": "011beba6-31fb-5af3-a817-f5da162e3f5d",
+          "document_id": "store",
+          "version": "1.0",
+          "score": null,
+          "cosine_distance": null
+        },
+        {
+          "id": "526ac1ee-d085-5e08-a14d-0266c93013bf",
+          "document_id": "store",
+          "version": "1.0",
+          "score": null,
+          "cosine_distance": null
+        }
+      ]
+    },
+    {
+      "id": "family",
+      "question": "全家包裹備好後要等待司機來公司嗎？",
+      "shop": "山嶼館",
+      "logistics": "全家",
+      "expected_documents": [
+        "store"
+      ],
+      "max_similarity": null,
+      "documents": [
+        "store"
+      ],
+      "relevant_document_found": true,
+      "decision": "retrieval_only",
+      "answer": "",
+      "hits": [
+        {
+          "id": "011beba6-31fb-5af3-a817-f5da162e3f5d",
+          "document_id": "store",
+          "version": "1.0",
+          "score": null,
+          "cosine_distance": null
+        },
+        {
+          "id": "526ac1ee-d085-5e08-a14d-0266c93013bf",
+          "document_id": "store",
+          "version": "1.0",
+          "score": null,
+          "cosine_distance": null
+        }
+      ]
+    },
+    {
+      "id": "reimport",
+      "question": "下午補抓有重複訂單，會不會覆蓋交班紀錄？",
+      "shop": "木禾館",
+      "logistics": "萊爾富",
+      "expected_documents": [
+        "reimport"
+      ],
+      "max_similarity": null,
+      "documents": [
+        "reimport"
+      ],
+      "relevant_document_found": true,
+      "decision": "retrieval_only",
+      "answer": "",
+      "hits": [
+        {
+          "id": "34a1477c-249d-509d-8c6d-303f1cd7bf81",
+          "document_id": "reimport",
+          "version": "1.0",
+          "score": null,
+          "cosine_distance": null
+        },
+        {
+          "id": "b69a12a6-d315-551a-990f-9eaf41330ec9",
+          "document_id": "reimport",
+          "version": "1.0",
+          "score": null,
+          "cosine_distance": null
+        },
+        {
+          "id": "b194ec3b-dea3-5bfe-8c54-6af15e6ae611",
+          "document_id": "reimport",
+          "version": "1.0",
+          "score": null,
+          "cosine_distance": null
+        },
+        {
+          "id": "134ee497-53b4-51ed-835f-ea5a2aa78f3b",
+          "document_id": "reimport",
+          "version": "1.0",
+          "score": null,
+          "cosine_distance": null
+        }
+      ]
+    },
+    {
+      "id": "handoff",
+      "question": "交班清單要記錄哪些內容，結案是否等於物流收件？",
+      "shop": "晴日館",
+      "logistics": "蝦皮店到家",
+      "expected_documents": [
+        "handoff",
+        "pickup"
+      ],
+      "max_similarity": null,
+      "documents": [
+        "pickup",
+        "handoff"
+      ],
+      "relevant_document_found": true,
+      "decision": "retrieval_only",
+      "answer": "",
+      "hits": [
+        {
+          "id": "ab7d687c-9287-5795-80ed-0cfeabc61d81",
+          "document_id": "pickup",
+          "version": "2.0",
+          "score": null,
+          "cosine_distance": null
+        },
+        {
+          "id": "c9b9ed39-0aee-5527-9b71-d306cf3cdc02",
+          "document_id": "handoff",
+          "version": "1.0",
+          "score": null,
+          "cosine_distance": null
+        },
+        {
+          "id": "c9b9a50f-64f1-5e8c-9880-97b28fb5d5cf",
+          "document_id": "handoff",
+          "version": "1.0",
+          "score": null,
+          "cosine_distance": null
+        },
+        {
+          "id": "bef284b7-63e0-506c-b7c0-7918f49dd1ae",
+          "document_id": "handoff",
+          "version": "1.0",
+          "score": null,
+          "cosine_distance": null
+        }
+      ]
+    },
+    {
+      "id": "printed",
+      "question": "印好寄件單可以視為完成交寄嗎？",
+      "shop": "木禾館",
+      "logistics": "蝦皮店到店",
+      "expected_documents": [
+        "store"
+      ],
+      "max_similarity": null,
+      "documents": [
+        "store"
+      ],
+      "relevant_document_found": true,
+      "decision": "retrieval_only",
+      "answer": "",
+      "hits": [
+        {
+          "id": "526ac1ee-d085-5e08-a14d-0266c93013bf",
+          "document_id": "store",
+          "version": "1.0",
+          "score": null,
+          "cosine_distance": null
+        },
+        {
+          "id": "011beba6-31fb-5af3-a817-f5da162e3f5d",
+          "document_id": "store",
+          "version": "1.0",
+          "score": null,
+          "cosine_distance": null
+        }
+      ]
+    },
+    {
+      "id": "urgent",
+      "question": "沒有出貨截止時間的急單要如何確認？",
+      "shop": "山嶼館",
+      "logistics": "隔日到貨",
+      "expected_documents": [
+        "reimport"
+      ],
+      "max_similarity": null,
+      "documents": [
+        "pickup",
+        "reimport"
+      ],
+      "relevant_document_found": true,
+      "decision": "retrieval_only",
+      "answer": "",
+      "hits": [
+        {
+          "id": "1246e2d0-520a-5ec0-a640-e1df79fda435",
+          "document_id": "pickup",
+          "version": "2.0",
+          "score": null,
+          "cosine_distance": null
+        },
+        {
+          "id": "ab7d687c-9287-5795-80ed-0cfeabc61d81",
+          "document_id": "pickup",
+          "version": "2.0",
+          "score": null,
+          "cosine_distance": null
+        },
+        {
+          "id": "b69a12a6-d315-551a-990f-9eaf41330ec9",
+          "document_id": "reimport",
+          "version": "1.0",
+          "score": null,
+          "cosine_distance": null
+        },
+        {
+          "id": "134ee497-53b4-51ed-835f-ea5a2aa78f3b",
+          "document_id": "reimport",
+          "version": "1.0",
+          "score": null,
+          "cosine_distance": null
+        }
+      ]
+    },
+    {
+      "id": "off_topic",
+      "question": "火星量子電腦的退款政策是什麼？",
+      "shop": "晴日館",
+      "logistics": "新竹物流",
+      "expected_documents": [],
+      "max_similarity": null,
+      "documents": [],
+      "relevant_document_found": false,
+      "decision": "retrieval_only",
+      "answer": "",
+      "hits": []
+    },
+    {
+      "id": "unknown_cost",
+      "question": "7-11 的每件包裹運費到底是多少錢？",
+      "shop": "晴日館",
+      "logistics": "7-11",
+      "expected_documents": [],
+      "max_similarity": null,
+      "documents": [],
+      "relevant_document_found": false,
+      "decision": "retrieval_only",
+      "answer": "",
+      "hits": []
+    },
+    {
+      "id": "unknown_phone",
+      "question": "新竹物流司機的私人手機號碼是什麼？",
+      "shop": "晴日館",
+      "logistics": "新竹物流",
+      "expected_documents": [],
+      "max_similarity": null,
+      "documents": [
+        "hsinchu"
+      ],
+      "relevant_document_found": false,
+      "decision": "retrieval_only",
+      "answer": "",
+      "hits": [
+        {
+          "id": "f30a1102-2068-506c-8b4b-5eb2fb96d464",
+          "document_id": "hsinchu",
+          "version": "1.0",
+          "score": null,
+          "cosine_distance": null
+        },
+        {
+          "id": "501a0070-ca0b-5883-9233-be936eb4290e",
+          "document_id": "hsinchu",
+          "version": "1.0",
+          "score": null,
+          "cosine_distance": null
+        }
+      ]
+    },
+    {
+      "id": "partial_evidence",
+      "question": "包裹備好但物流沒來收，請同時提供主管姓名和漏收賠償金額。",
+      "shop": "晴日館",
+      "logistics": "新竹物流",
+      "expected_documents": [],
+      "max_similarity": null,
+      "documents": [
+        "hsinchu",
+        "pickup"
+      ],
+      "relevant_document_found": false,
+      "decision": "retrieval_only",
+      "answer": "",
+      "hits": [
+        {
+          "id": "f30a1102-2068-506c-8b4b-5eb2fb96d464",
+          "document_id": "hsinchu",
+          "version": "1.0",
+          "score": null,
+          "cosine_distance": null
+        },
+        {
+          "id": "501a0070-ca0b-5883-9233-be936eb4290e",
+          "document_id": "hsinchu",
+          "version": "1.0",
+          "score": null,
+          "cosine_distance": null
+        },
+        {
+          "id": "3c063a82-c504-50ea-a0be-7f28a6155f40",
+          "document_id": "pickup",
+          "version": "2.0",
+          "score": null,
+          "cosine_distance": null
+        }
+      ]
+    }
+  ],
+  "threshold_sweep": [],
+  "note": "小型自製驗收集，非生產準確率；檢索命中不等於答案成立。full 才會測試模型拒答，local 不含任何向量分數。"
+}

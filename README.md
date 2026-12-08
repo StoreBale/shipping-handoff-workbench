@@ -6,17 +6,28 @@
 
 ## 立即操作
 
-已安裝本專案套件的 Windows：雙擊 `start_demo.cmd`，瀏覽器開啟 http://127.0.0.1:8501 。目前開發機使用 Python 3.13.6 及 Streamlit 1.64.0；實際驗證版本見 `docs/TEST_RESULTS.md`。
+已安裝本專案套件的 Windows：雙擊 `start_demo.cmd`，瀏覽器開啟 http://127.0.0.1:8501 。目前專案使用 Python 3.13.6、專屬 `.venv` 與 Streamlit 1.68.0，主要依賴固定在 `requirements.txt`；實際驗證版本見 `docs/TEST_RESULTS.md`。
 
 新電腦第一次安裝（需連線）：
 
 ```powershell
-py -3.13 -m venv .venv
-.\.venv\Scripts\python -m pip install -r requirements.txt
-.\.venv\Scripts\python -m streamlit run main.py
+powershell -ExecutionPolicy Bypass -File .\setup.ps1
+.\start_demo.cmd
 ```
 
-若使用 venv，可改以該環境的 Python 啟動；`start_demo.cmd` 優先使用已完成安裝的 `.venv`，否則使用系統 Python 3.13。
+啟動固定使用專案 `.venv`，缺環境會要求先跑 setup，不再悄悄切到系統 Python。setup 的 pip 使用 isolated 排除開發工具注入的 PIP_NO_INDEX，保留完整 HTTPS 憑證驗證。修改 Python 模組或 Secrets 後，先關閉原本啟動視窗，再重新啟動，避免開發程序保留舊模組或舊環境設定。
+
+本機完整服務（需已安裝並啟動 Docker Desktop）：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\setup_services.ps1
+```
+
+建立僅綁定 localhost 的 Qdrant、n8n、Ollama，隨機產生 `.env` 的機密、匯入並發布帶 Header Auth 的 workflow、下載 bge-m3 與 qwen3:1.7b，再索引 SOP。此指令明確切換 `.streamlit/secrets.toml` 為本機設定，舊檔先備份到被 Git 排除的 `data/local-services/`。首次需下載數 GB 容器映像及約 2.6 GB 模型，時間依網路而定；之後快取與資料保存在 Docker volumes。
+
+網站 http://127.0.0.1:8501 、n8n 管理介面 http://127.0.0.1:5678 、Qdrant http://127.0.0.1:6333 、Ollama http://127.0.0.1:11434 。n8n 首次開管理介面需自行設定本機 owner 帳號，這不影響已配置的 Header Auth Webhook。用網站「檢查服務連線」確認實際狀態；n8n 會實際送零筆模擬資料測認證，不只檢查 URL 是否填寫。
+
+停止服務：`docker compose --profile local-rag stop`；再次啟動：`docker compose --profile local-rag up -d`。不要使用 `down -v`，會刪除本專案保存的 SOP 向量、workflow 與模型。此 Compose 是 localhost 開發環境，n8n 使用 HTTP cookie 設定，不可直接拿去做公開部署。
 
 1. 「匯入訂單」→ 上午模擬資料 → 載入本次模擬快照 → 看預覽 → 確認寫入 SQLite。
 2. 「今日待處理」→ 看已逾期／即將逾期、收件異常與門市交寄；可依賣場、物流及類型篩選。
@@ -35,7 +46,7 @@ py -3.13 -m venv .venv
 | `core.py` | SQLite、交易式匯入預覽、複合唯一鍵、來源更新順序、獨立交班歷史；`judge()` 集中判斷 |
 | `settings.json` / `validation.py` | 物流方式、當次收件時段、急單門檻、賣場物流覆寫及格式檢查 |
 | `demo.py` / `mock_api.py` | 三賣場上午／下午自製模擬來源 |
-| `rag.py` / `sops/` | Markdown 步驟切段、固定 UUID、有效版本、真實向量索引及有原文引用的回答 |
+| `rag.py` / `rag_rules.py` / `rag_policy.json` / `sops/` | 切段、向量索引、拒答閘門、版本與業務衝突、分數分層及完整引用核對 |
 | `services.py` / `n8n/` | Header Auth、HTTP 逾時、回傳驗證、分組 workflow 與本機預覽 |
 | `tests/` | 不需真實金鑰的驗收測試、Streamlit AppTest、實際 Code 節點 JS 測試 |
 
@@ -68,14 +79,25 @@ py -3.13 mock_api.py
 
 ## 真實 RAG 設定與 SOP 更新
 
-連線功能已實作，未提供憑證時不會假裝完成。UI 選擇真實查詢時才呼叫 OpenAI Embeddings、Qdrant 和 Responses API。離線關鍵字查詢標示為本機文件模式，並非向量 RAG。
+完整拒答、衝突、相似度與距離標準見 [`docs/RAG_RULES.md`](docs/RAG_RULES.md)。初始門檻：Cosine similarity < 0.55 拒用，0.55 到未滿 0.75 只查原文，≥ 0.75 才允許模型選證據；都不是正確率。實際設定與校準狀態會顯示在檢索資訊。
+
+### 本機 API：不需雲端金鑰
+
+`setup_services.ps1` 使用 Ollama 的真實 `/api/embed`，bge-m3 產生文件及問題向量，存入真實 Qdrant；qwen3:1.7b 透過 `/api/chat` 選取證據。不是用隨機向量或關鍵字假裝向量檢索。所有模型預下載後，可在足夠記憶體的電腦離線執行；面試筆電若無 Docker 或記憶體不足，仍可使用輕量的本機文件查詢。
+
+網頁與 CLI 都讀取 `.streamlit/secrets.toml`，明確設定的環境變數優先。RAG_PROVIDER 使用 ollama 或 openai，供應者＋Embedding 模型決定 collection 名稱，不能混用。Ollama 冷啟動及模型選取最多等待 90 秒，n8n 仍固定 20 秒；UI 顯示實際失敗或等待狀態。
+
+### OpenAI API：部署時另行設定
+
+UI 選擇真實查詢時才呼叫設定的模型 API 與 Qdrant。未提供 OpenAI 憑證時不會假裝完成；本機 Ollama 成功不代表已驗證 OpenAI。離線關鍵字查詢標示為本機文件模式，並非向量 RAG。
 
 1. 建立 OpenAI API key 與 Qdrant collection 所在的服務。Qdrant 可用本機 Docker 或雲端；本機例：`docker run -p 6333:6333 -v qdrant_storage:/qdrant/storage qdrant/qdrant`。
 2. 網頁：複製 `.streamlit/secrets.example.toml` 為 `.streamlit/secrets.toml`，填入 OPENAI_API_KEY、QDRANT_URL、QDRANT_API_KEY。真實金鑰檔已被 Git 排除。
-3. 索引 CLI 使用環境變數（不自動讀 Streamlit Secrets），在自己的 PowerShell 安全設定相同值後執行：
+3. 索引 CLI 也會讀取本機 Secrets。若要暫時以環境變數覆寫，在自己的 PowerShell 安全設定相同值後執行：
 
 ```powershell
 $env:EMBEDDING_MODEL = "text-embedding-3-small"
+$env:RAG_PROVIDER = "openai"
 $env:QDRANT_URL = "http://localhost:6333"
 # OPENAI_API_KEY / QDRANT_API_KEY 請於本機設定，勿寫進 Git 或截圖
 py -3.13 rag.py index
@@ -85,9 +107,9 @@ py -3.13 rag.py index
 
 SOP 前置 metadata 使用 JSON（包在 `---` 中），包含文件 ID、標題、版本、賣場、物流、作業方式、適用訂單狀態、生效起迄時間。`*` 是明確標註的通用範圍。以標題和編號步驟切段，每段保留原文、章節、檔案來源及位置；文件 ID＋版本＋章節＋步驟位置生成固定 UUID，重跑為 upsert。文件與問題一律呼叫同一 EMBEDDING_MODEL，模型名稱的雜湊決定 collection 名稱，避免混用向量。
 
-查詢訂單先由 SQLite 找唯一包裹；多包或跨平台同號先要求補充資訊。不帶編號時必須指定賣場和物流。先篩選 published、目前生效、賣場、物流、模式及訂單狀態，再將符合的固定段落 ID 放入 Qdrant filter。專用段落優先，同文件兩個有效版本重疊時要求人工確認。查詢收到的 payload 必須與本機現行 SOP 一致，避免修改文件卻忘記重新索引時引用舊文。
+查詢訂單先由 SQLite 找唯一包裹；多包或跨平台同號先要求補充資訊。不帶編號時必須指定賣場和物流；若現行 SOP 依來源狀態分流，還須補訂單編號。先篩選 published、目前生效、賣場、物流、模式及訂單狀態，再將符合的固定段落 ID 放入 Qdrant filter。專用段落優先，但同文件版本重疊或同一 decision_rules 有不同作法時停止建議並要求人工確認。payload 必須與本機現行 SOP、供應者及模型一致，避免修改文件卻忘記重新索引時引用舊文。
 
-更新 SOP：新增版本檔、設定舊版 effective_to 與新版 effective_from（結束時間不含當刻）、更新 Git，使用**與部署相同模型及 Qdrant 位置**重新執行 `rag.py index`，再驗證新舊版本查詢。舊點不自動刪除，但不在本機有效 ID 清單中的點不可能被本程式引用。`RAG_MIN_SCORE=0.35` 是示範門檻，正式試用需以實際問題集校準。沒有適用段落不呼叫模型，顯示找不到適用的 SOP；服務失敗標明狀態並回本機文件查詢；模型失敗仍顯示原文。模型摘要始終需人員對照原文，不作為訂單事實或交接證據。
+更新 SOP：新增版本檔、設定舊版 effective_to 與新版 effective_from（結束時間不含當刻）、更新 Git，使用**與部署相同供應者、模型及 Qdrant 位置**重新執行 `.venv\Scripts\python rag.py index`，再驗證新舊版本查詢。舊點不自動刪除，但不在本機有效 ID 清單中的點不可能被本程式引用。沒有適用段落或相似度未達門檻不呼叫模型；服務失敗標明狀態並回本機文件查詢；模型失敗只提供原文參考。模型只選取結構化的證據 ID，Python 核對後直接取用完整原文並排版引用，不展示未經驗證的自由改寫。引用存在仍不保證語意正確，須由人員查核，不作為訂單事實或交接證據。
 
 ## n8n 異常交班
 
@@ -124,3 +146,5 @@ GitHub Actions 位於 `.github/workflows/tests.yml`，使用 Python 3.13，不�
 筆電面試前安裝 Python 3.13 及套件、複製整份專案，實際斷網跑一次。離線仍可匯入內建資料／CSV、SQLite 查單、Python 規則、交班及本機 SOP 原文；不要勾選真實 RAG 或 n8n。可準備安裝包：在**相同 Windows 架構與 Python 版本**先執行 `python -m pip download -r requirements.txt -d wheelhouse`，筆電用 `python -m pip install --no-index --find-links wheelhouse -r requirements.txt`。wheelhouse 不提交 Git。開發機的 `.venv` 不可直接複製到另一台電腦當安裝方式。
 
 測試狀態見 [`docs/TEST_RESULTS.md`](docs/TEST_RESULTS.md)，三分鐘面試稿見 [`docs/INTERVIEW.md`](docs/INTERVIEW.md)。
+
+真實瀏覽器重跑（需已安裝 Chrome）：先以 `.venv\Scripts\python -m pip install -r requirements-dev.txt` 安裝開發驗證工具，啟動網站及本機服務後，執行 `.venv\Scripts\python scripts/browser_check.py --live`。不加 `--live` 只測離線功能。畫面會保存到不提交 Git 的 `artifacts/browser/`。

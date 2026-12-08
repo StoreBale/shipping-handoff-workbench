@@ -1,0 +1,10 @@
+{
+  "checked_at": "2026-12-08T23:44:25.881336+08:00",
+  "service": "real local n8n",
+  "nonzero_count": 10,
+  "groups": 8,
+  "zero_count": 0,
+  "invalid_auth_status": 403,
+  "invalid_body_status": 400,
+  "passed": true
+}
