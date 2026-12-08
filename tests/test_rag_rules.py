@@ -139,7 +139,7 @@ def test_model_cannot_reverse_original_sop_steps():
 
 def test_model_json_contract_and_deterministic_citations():
     chunk = hit()
-    selection = {"outcome": "supported", "evidence": [{"chunk_id": chunk["id"]}]}
+    selection = {"outcome": "supported", "evidence": [{"chunk_id": "E1"}]}
     response = {"status": "completed", "output": [{"content": [{"type": "output_text", "text": json.dumps(selection)}]}]}
     with patch("app.api.request", return_value=response) as call:
         outcome, selected = summarize("物流沒來收", [chunk])
@@ -181,3 +181,30 @@ def test_bad_embeddings_are_rejected(response):
     with patch.dict("os.environ", {"OPENAI_API_KEY": "test"}), patch("app.api.request", return_value=response):
         with pytest.raises(RuntimeError, match="Embedding 回應"):
             embed(["問題"])
+
+@pytest.mark.parametrize('missing', [False, True])
+def test_selected_workflow_requires_every_current_step(db, missing):
+    steps = [dict(c,score=.9,band='answer_candidate') for c in documents() if c['document_id']=='hsinchu']
+    hits = steps[:1] if missing else steps
+    with patch('app.rag.remote_search',return_value=hits), patch('app.rag.summarize',return_value=('supported',steps[:1])):
+        result=ask(db,'物流沒來收怎麼處理',load_settings(),order_id='DEMO-001',online=True)
+    assert result['model_selected_evidence']==[steps[0]['id']]
+    if missing:
+        assert result['decision']=='reference_only' and not result['selected_evidence']
+    else:
+        assert result['decision']=='answered'
+        assert result['selected_evidence']==[s['id'] for s in steps]
+
+
+def test_one_incomplete_workflow_downgrades_whole_answer():
+    from app.rag_rules import complete_workflows
+    special=[c for c in documents() if c['document_id']=='hsinchu']
+    generic=[c for c in documents() if c['document_id']=='pickup' and c['version']=='2.0']
+    assert complete_workflows([special[0],generic[0]],special+generic[:1],special+generic) is None
+
+
+def test_wrong_version_cannot_complete_current_workflow():
+    from app.rag_rules import complete_workflows
+    steps=[c for c in documents() if c['document_id']=='pickup' and c['version']=='2.0']
+    old=[c for c in documents() if c['document_id']=='pickup' and c['version']=='1.0']
+    assert complete_workflows(steps[:1],steps[:1]+old,steps) is None

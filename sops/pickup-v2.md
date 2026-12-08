@@ -1,5 +1,5 @@
 ---
-{"document_id":"pickup","title":"公司收件異常處理","version":"2.0","shop":"*","logistics":"*","mode":"pickup","order_status":"*","status":"published","effective_from":"2026-01-01T00:00:00+08:00","effective_to":null,"decision_rules":{"pickup_no_show_followup":"same_shift"}}
+{"document_id":"pickup","title":"公司收件異常處理","version":"2.0","shop":"*","logistics":"*","mode":"pickup","order_status":"*","status":"published","effective_from":"2026-01-01T00:00:00+08:00","effective_to":null,"decision_rules":{"pickup_no_show_followup":"same_shift"},"staff_steps":["包裹已備好但物流沒來收，先核對本次收件日期、設定時段與回執。時段未結束就等待；缺日期或時段先請窗口補充，不認定物流失約。","時段已結束且無收件紀錄，當班聯絡物流窗口，記下聯絡時間、回覆和下次確認時間。接近截止請主管確認替代方案，不自行換物流。","設為處理中，交班留下包裹、問題、目前狀態與下一步。取得實際收件時間或回執才算交接完成；安排出貨、印單都不算。"]}
 ---
 ## 物流未到場與收件確認
 1. 包裹已備好但物流沒來收時，先核對本次收件日期、設定時段及收件回執。時段尚未結束，保持等待收件；缺少日期或時段，請窗口補充，不直接認定物流失約。

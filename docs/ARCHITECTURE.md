@@ -11,7 +11,12 @@ FORMEN/
 ├─ main.py                 Streamlit／Cloud 入口
 ├─ run_pycharm.py          PyCharm 右鍵 Run 入口
 ├─ app/                    應用程式，只依功能分類
-│  ├─ ui.py                六個網頁頁面、按鈕、表格
+│  ├─ ui.py                網頁入口、導航、環境與資料庫
+│  ├─ ui_operations.py     今日待辦、資料匯入、交班清單
+│  ├─ ui_chat.py           聊天、原文與查詢條件
+│  ├─ ui_settings.py       中文出貨規則表單
+│  ├─ ui_components.py     包裹清單、時間、證據與交班表單
+│  ├─ chat.py              對話條件、補問、換單及事實分流
 │  ├─ api.py               HTTP、Embedding、模型、Qdrant、n8n API
 │  ├─ database.py          SQLite 資料表、查單、交班歷史
 │  ├─ order_import.py      CSV、匯入預覽、去重與來源更新順序
@@ -50,6 +55,7 @@ FORMEN/
 | 資料儲存 | `app/database.py` | 包裹唯一識別與交班歷史分開保存，查單不靠模型記憶 |
 | 匯入處理 | `app/order_import.py` | 在交易中預覽；重複資料不新增，較舊來源時間不覆蓋新狀態 |
 | 業務規則 | `app/shipping_rules.py` | 公司收件與門市交寄分開，判斷回傳原因與下一步 |
+| 對話流程 | `app/chat.py` | 缺條件在對話中補問，未知新單號不能沿用前單；實際狀態從 SQLite 與規則取得 |
 | RAG 流程 | `app/rag.py` | 先查 SQLite，再限定 SOP 範圍，檢索後才決定是否呼叫模型 |
 | AI 控制規則 | `app/rag_rules.py` | 分數不是正確率；缺證據拒答，衝突交人工，模型不能編原文 |
 | SOP 管理 | `app/sop_documents.py` | 固定段落 ID、現行版本、賣場物流及狀態適用條件 |
@@ -74,7 +80,7 @@ flowchart LR
   API --> Vector[Embedding 與 Qdrant]
   API --> Model[模型選證據 ID]
   Model --> Guard[拒答與證據核對]
-  Guard --> Answer[Python 顯示完整原文]
+  Guard --> Answer[Python 顯示人工編寫員工步驟與原文]
 ```
 
 ## 面試時建議順序

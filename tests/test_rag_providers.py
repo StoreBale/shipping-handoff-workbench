@@ -20,7 +20,7 @@ def test_local_embedding_api_and_collection_isolation():
 
 def test_local_model_selection_api():
     chunk = documents()[0]
-    selection = {"outcome": "supported", "evidence": [{"chunk_id": chunk["id"]}]}
+    selection = {"outcome": "supported", "evidence": [{"chunk_id": "E1"}]}
     data = {"done": True, "message": {"content": json.dumps(selection)}}
     with patch.dict("os.environ", {"RAG_PROVIDER": "ollama", "ANSWER_MODEL": "qwen3:1.7b"}), patch("app.api.request", return_value=data) as call:
         outcome, selected = summarize("交班怎麼做", [chunk])
@@ -66,3 +66,11 @@ def test_missing_local_model_is_not_claimed_available():
     with patch.dict("os.environ", {"RAG_PROVIDER": "ollama", "EMBEDDING_MODEL": "bge-m3"}), patch("app.api.request", return_value={"models": []}):
         with pytest.raises(RuntimeError, match="尚未下載"):
             embedding_revision()
+
+@pytest.mark.parametrize('fake', ['E99','not-in-this-request'])
+def test_short_alias_cannot_reference_unretrieved_chunk(fake):
+    from app.rag_rules import EvidenceError
+    chunk = documents()[0]
+    response = json.dumps({'outcome':'supported','evidence':[{'chunk_id':fake}]})
+    with patch('app.rag.model_response', return_value=response), pytest.raises(EvidenceError):
+        summarize('交班', [chunk])

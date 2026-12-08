@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T00:00:10.684110+08:00",
+  "generated_at": "2026-12-09T03:02:18.794703+08:00",
   "mode": "full",
   "provider": "ollama",
   "embedding_model": "bge-m3",
@@ -19,11 +19,20 @@
         "handoff"
       ],
       "relevant_document_found": true,
-      "decision": "answered",
-      "answer": "1. 1. 包裹已備好但物流沒來收時，先核對本次收件日期、設定時段及收件回執。時段尚未結束，保持等待收件；缺少日期或時段，請窗口補充，不直接認定物流失約。\n來源：公司收件異常處理／2.0／物流未到場與收件確認（sops/pickup-v2.md）\n\n2. 3. 將處理狀態設為處理中，交班寫明包裹、問題、目前狀態與下一步。只有取得實際物流收件時間或回執，才能確認完成交接，已安排出貨或印單皆不算完成。\n來源：公司收件異常處理／2.0／物流未到場與收件確認（sops/pickup-v2.md）\n\n3. 2. 收件時段已結束且沒有收件紀錄，當班聯絡物流窗口確認司機動態，記錄聯絡時間、回覆及下一個確認時間。接近截止時請主管確認替代交接方案，不自行轉換物流。\n來源：公司收件異常處理／2.0／物流未到場與收件確認（sops/pickup-v2.md）\n\n4. 1. 交班前重新整理來源與待辦，紀錄問題、目前狀態、聯絡結果及下一步。使用待確認、處理中或已結案表示內部處理狀態。內部結案不代表物流交接完成。\n來源：班別交接與結案／1.0／交班清單與通知確認（sops/handoff.md）\n\n5. 2. 產生異常交班清單，依賣場與異常類型核對件數和包裹。零筆異常也要確認資料已更新；n8n 逾時只表示未取得結果，不代表已通知同事。\n來源：班別交接與結案／1.0／交班清單與通知確認（sops/handoff.md）",
+      "decision": "reference_only",
+      "answer": "僅提供可能相關的現行原文，尚未確認能完整回答問題；不產生作業建議。",
       "status": "Qdrant 與真實 Embedding 本次檢索成功；模型證據選取與引用驗證完成",
       "retrieval_backend": "qdrant",
       "model_status": "validated",
+      "decision_reason": "所選流程未命中完整必要步驟，只提供原文參考",
+      "model_selected_evidence": [
+        "3c063a82-c504-50ea-a0be-7f28a6155f40",
+        "1246e2d0-520a-5ec0-a640-e1df79fda435",
+        "ab7d687c-9287-5795-80ed-0cfeabc61d81",
+        "c9b9ed39-0aee-5527-9b71-d306cf3cdc02",
+        "c9b9a50f-64f1-5e8c-9880-97b28fb5d5cf"
+      ],
+      "selected_evidence": [],
       "hits": [
         {
           "id": "3c063a82-c504-50ea-a0be-7f28a6155f40",
@@ -78,10 +87,23 @@
       ],
       "relevant_document_found": true,
       "decision": "answered",
-      "answer": "1. 1. 晴日館新竹物流包裹備好、物流沒來收且超過當次設定時段時，由當班窗口先核對收件簽單，再聯絡約定物流窗口，確認是否漏收。本文件為自製示範作業設定，不代表物流商正式規範。\n來源：晴日館新竹物流收件補充／1.0／包裹備好但物流沒來收（sops/hsinchu.md）\n\n2. 1. 包裹已備好但物流沒來收時，先核對本次收件日期、設定時段及收件回執。時段尚未結束，保持等待收件；缺少日期或時段，請窗口補充，不直接認定物流失約。\n來源：公司收件異常處理／2.0／物流未到場與收件確認（sops/pickup-v2.md）\n\n3. 2. 收件時段已結束且沒有收件紀錄，當班聯絡物流窗口確認司機動態，記錄聯絡時間、回覆及下一個確認時間。接近截止時請主管確認替代交接方案，不自行轉換物流。\n來源：公司收件異常處理／2.0／物流未到場與收件確認（sops/pickup-v2.md）",
+      "answer": "1. 晴日館新竹物流包裹備好、物流沒來收且超過當次設定時段時，由當班窗口先核對收件簽單，再聯絡約定物流窗口，確認是否漏收。本文件為自製示範作業設定，不代表物流商正式規範。\n\n來源：晴日館新竹物流收件補充／1.0／包裹備好但物流沒來收（sops/hsinchu.md）\n\n2. 當班留下聯絡結果與下次確認時間；若今日無法收件，立即交由主管確認截止風險與可行替代方案。不得因已安排出貨而把包裹設為已收件。\n\n來源：晴日館新竹物流收件補充／1.0／包裹備好但物流沒來收（sops/hsinchu.md）\n\n1. 包裹已備好但物流沒來收時，先核對本次收件日期、設定時段及收件回執。時段尚未結束，保持等待收件；缺少日期或時段，請窗口補充，不直接認定物流失約。\n\n來源：公司收件異常處理／2.0／物流未到場與收件確認（sops/pickup-v2.md）\n\n2. 收件時段已結束且沒有收件紀錄，當班聯絡物流窗口確認司機動態，記錄聯絡時間、回覆及下一個確認時間。接近截止時請主管確認替代交接方案，不自行轉換物流。\n\n來源：公司收件異常處理／2.0／物流未到場與收件確認（sops/pickup-v2.md）\n\n3. 將處理狀態設為處理中，交班寫明包裹、問題、目前狀態與下一步。只有取得實際物流收件時間或回執，才能確認完成交接，已安排出貨或印單皆不算完成。\n\n來源：公司收件異常處理／2.0／物流未到場與收件確認（sops/pickup-v2.md）",
       "status": "Qdrant 與真實 Embedding 本次檢索成功；模型證據選取與引用驗證完成",
       "retrieval_backend": "qdrant",
       "model_status": "validated",
+      "decision_reason": "同流程必要步驟核對完整；僅使用本次命中的現行原文",
+      "model_selected_evidence": [
+        "f30a1102-2068-506c-8b4b-5eb2fb96d464",
+        "3c063a82-c504-50ea-a0be-7f28a6155f40",
+        "ab7d687c-9287-5795-80ed-0cfeabc61d81"
+      ],
+      "selected_evidence": [
+        "f30a1102-2068-506c-8b4b-5eb2fb96d464",
+        "501a0070-ca0b-5883-9233-be936eb4290e",
+        "3c063a82-c504-50ea-a0be-7f28a6155f40",
+        "1246e2d0-520a-5ec0-a640-e1df79fda435",
+        "ab7d687c-9287-5795-80ed-0cfeabc61d81"
+      ],
       "hits": [
         {
           "id": "f30a1102-2068-506c-8b4b-5eb2fb96d464",
@@ -139,6 +161,9 @@
       "status": "Qdrant 與真實 Embedding 本次檢索成功",
       "retrieval_backend": "qdrant",
       "model_status": "not_called",
+      "decision_reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "model_selected_evidence": [],
+      "selected_evidence": [],
       "hits": [
         {
           "id": "011beba6-31fb-5af3-a817-f5da162e3f5d",
@@ -196,6 +221,9 @@
       "status": "Qdrant 與真實 Embedding 本次檢索成功",
       "retrieval_backend": "qdrant",
       "model_status": "not_called",
+      "decision_reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "model_selected_evidence": [],
+      "selected_evidence": [],
       "hits": [
         {
           "id": "011beba6-31fb-5af3-a817-f5da162e3f5d",
@@ -239,6 +267,9 @@
       "status": "Qdrant 與真實 Embedding 本次檢索成功",
       "retrieval_backend": "qdrant",
       "model_status": "not_called",
+      "decision_reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "model_selected_evidence": [],
+      "selected_evidence": [],
       "hits": [
         {
           "id": "526ac1ee-d085-5e08-a14d-0266c93013bf",
@@ -288,23 +319,23 @@
       ],
       "max_similarity": 0.77248263,
       "documents": [
-        "handoff",
-        "pickup"
+        "pickup",
+        "handoff"
       ],
       "relevant_document_found": true,
-      "decision": "answered",
-      "answer": "1. 1. 交班前重新整理來源與待辦，紀錄問題、目前狀態、聯絡結果及下一步。使用待確認、處理中或已結案表示內部處理狀態。內部結案不代表物流交接完成。\n來源：班別交接與結案／1.0／交班清單與通知確認（sops/handoff.md）\n\n2. 3. 將處理狀態設為處理中，交班寫明包裹、問題、目前狀態與下一步。只有取得實際物流收件時間或回執，才能確認完成交接，已安排出貨或印單皆不算完成。\n來源：公司收件異常處理／2.0／物流未到場與收件確認（sops/pickup-v2.md）\n\n3. 2. 收件時段已結束且沒有收件紀錄，當班聯絡物流窗口確認司機動態，記錄聯絡時間、回覆及下一個確認時間。接近截止時請主管確認替代交接方案，不自行轉換物流。\n來源：公司收件異常處理／2.0／物流未到場與收件確認（sops/pickup-v2.md）",
+      "decision": "reference_only",
+      "answer": "僅提供可能相關的現行原文，尚未確認能完整回答問題；不產生作業建議。",
       "status": "Qdrant 與真實 Embedding 本次檢索成功；模型證據選取與引用驗證完成",
       "retrieval_backend": "qdrant",
       "model_status": "validated",
+      "decision_reason": "所選流程未命中完整必要步驟，只提供原文參考",
+      "model_selected_evidence": [
+        "ab7d687c-9287-5795-80ed-0cfeabc61d81",
+        "c9b9ed39-0aee-5527-9b71-d306cf3cdc02",
+        "bef284b7-63e0-506c-b7c0-7918f49dd1ae"
+      ],
+      "selected_evidence": [],
       "hits": [
-        {
-          "id": "c9b9ed39-0aee-5527-9b71-d306cf3cdc02",
-          "document_id": "handoff",
-          "version": "1.0",
-          "score": 0.77248263,
-          "cosine_distance": 0.22751737000000005
-        },
         {
           "id": "ab7d687c-9287-5795-80ed-0cfeabc61d81",
           "document_id": "pickup",
@@ -325,6 +356,13 @@
           "version": "2.0",
           "score": 0.59792876,
           "cosine_distance": 0.40207124000000005
+        },
+        {
+          "id": "c9b9ed39-0aee-5527-9b71-d306cf3cdc02",
+          "document_id": "handoff",
+          "version": "1.0",
+          "score": 0.77248263,
+          "cosine_distance": 0.22751737000000005
         },
         {
           "id": "bef284b7-63e0-506c-b7c0-7918f49dd1ae",
@@ -354,6 +392,9 @@
       "status": "Qdrant 與真實 Embedding 本次檢索成功",
       "retrieval_backend": "qdrant",
       "model_status": "not_called",
+      "decision_reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "model_selected_evidence": [],
+      "selected_evidence": [],
       "hits": [
         {
           "id": "526ac1ee-d085-5e08-a14d-0266c93013bf",
@@ -411,6 +452,9 @@
       "status": "Qdrant 與真實 Embedding 本次檢索成功",
       "retrieval_backend": "qdrant",
       "model_status": "not_called",
+      "decision_reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "model_selected_evidence": [],
+      "selected_evidence": [],
       "hits": [
         {
           "id": "ab7d687c-9287-5795-80ed-0cfeabc61d81",
@@ -463,6 +507,9 @@
       "status": "Qdrant 與真實 Embedding 本次檢索成功",
       "retrieval_backend": "qdrant",
       "model_status": "not_called",
+      "decision_reason": "沒有通過相似度、原文完整性或本機關鍵字門檻的證據，不呼叫模型",
+      "model_selected_evidence": [],
+      "selected_evidence": [],
       "hits": []
     },
     {
@@ -479,6 +526,9 @@
       "status": "Qdrant 與真實 Embedding 本次檢索成功",
       "retrieval_backend": "qdrant",
       "model_status": "not_called",
+      "decision_reason": "沒有通過相似度、原文完整性或本機關鍵字門檻的證據，不呼叫模型",
+      "model_selected_evidence": [],
+      "selected_evidence": [],
       "hits": []
     },
     {
@@ -495,6 +545,9 @@
       "status": "Qdrant 與真實 Embedding 本次檢索成功",
       "retrieval_backend": "qdrant",
       "model_status": "not_called",
+      "decision_reason": "沒有通過相似度、原文完整性或本機關鍵字門檻的證據，不呼叫模型",
+      "model_selected_evidence": [],
+      "selected_evidence": [],
       "hits": []
     },
     {
@@ -514,6 +567,9 @@
       "status": "Qdrant 與真實 Embedding 本次檢索成功",
       "retrieval_backend": "qdrant",
       "model_status": "not_called",
+      "decision_reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "model_selected_evidence": [],
+      "selected_evidence": [],
       "hits": [
         {
           "id": "501a0070-ca0b-5883-9233-be936eb4290e",

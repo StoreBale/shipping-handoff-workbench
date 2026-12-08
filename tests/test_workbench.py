@@ -164,10 +164,10 @@ def test_streamlit_pages():
     from streamlit.testing.v1 import AppTest
     app = AppTest.from_file(str(Path(__file__).parents[1] / "main.py"), default_timeout=20).run()
     assert not app.exception
-    for page in ["匯入訂單", "訂單與交班", "SOP 查詢", "交班清單", "規則設定", "今日待處理"]:
-        app.sidebar.radio[0].set_value(page).run()
+    for page in ["資料匯入", "作業問答", "交班清單", "系統設定", "今日待辦"]:
+        next(b for b in app.sidebar.button if b.label == page).click().run()
         assert not app.exception, page
-        if page == "規則設定":
+        if page == "系統設定":
             next(b for b in app.button if b.label == "套用本次展示設定").click().run()
             assert not app.exception
 
@@ -175,13 +175,13 @@ def test_streamlit_pages():
 def test_streamlit_import_and_handoff():
     from streamlit.testing.v1 import AppTest
     app = AppTest.from_file(str(Path(__file__).parents[1] / "main.py"), default_timeout=20).run()
-    app.sidebar.radio[0].set_value("匯入訂單").run()
+    next(b for b in app.sidebar.button if b.label == "資料匯入").click().run()
     next(b for b in app.button if b.label == "載入本次模擬快照").click().run()
-    next(b for b in app.button if b.label == "確認寫入 SQLite").click().run()
+    next(b for b in app.button if b.label == "確認匯入").click().run()
     assert not app.exception
-    app.sidebar.radio[0].set_value("今日待處理").run()
+    next(b for b in app.sidebar.button if b.label == "今日待辦").click().run()
     assert int(app.metric[0].value) > 0
-    app.sidebar.radio[0].set_value("交班清單").run()
+    next(b for b in app.sidebar.button if b.label == "交班清單").click().run()
     next(b for b in app.button if b.label == "產生異常交班清單").click().run()
     assert app.success and not app.exception
 
@@ -216,6 +216,9 @@ def test_mock_api_http():
         response = requests.get(f"http://127.0.0.1:{server.server_port}/orders?batch=afternoon", timeout=5)
         assert response.status_code == 200
         assert response.json()["simulated"] and len(response.json()["orders"]) == 5
+        first = requests.get(f"http://127.0.0.1:{server.server_port}/orders?batch=morning", timeout=5).json()
+        second = requests.get(f"http://127.0.0.1:{server.server_port}/orders?batch=morning", timeout=5).json()
+        assert first == second
     finally:
         server.shutdown()
         server.server_close()
@@ -231,3 +234,74 @@ def test_demo_works_before_morning_and_at_night(db, hour):
     assert judged["category"] == "待確認物流收件"
     assert "在未來" not in judged["reason"]
     assert import_rows(db, demo_rows("afternoon", at), True)[0] == {"新增": 1, "更新": 1, "略過": 3, "錯誤": 0}
+
+
+def test_service_mode_survives_navigation():
+    from streamlit.testing.v1 import AppTest
+    app = AppTest.from_file(str(Path(__file__).parents[1] / 'main.py'), default_timeout=20).run()
+    next(b for b in app.sidebar.button if b.label=='系統設定').click().run()
+    app.selectbox(key='rag_mode_widget').set_value('本機文件查詢').run()
+    next(b for b in app.sidebar.button if b.label=='今日待辦').click().run()
+    next(b for b in app.sidebar.button if b.label=='作業問答').click().run()
+    assert app.session_state['rag_mode']=='本機文件查詢'
+    next(b for b in app.sidebar.button if b.label=='系統設定').click().run()
+    assert app.selectbox(key='rag_mode_widget').value=='本機文件查詢'
+    assert not app.exception
+
+
+def test_search_and_pending_same_package_have_independent_forms():
+    from streamlit.testing.v1 import AppTest
+    app=AppTest.from_file(str(Path(__file__).parents[1]/'main.py'),default_timeout=20).run()
+    next(b for b in app.sidebar.button if b.label=='資料匯入').click().run()
+    next(b for b in app.button if b.label=='載入本次模擬快照').click().run()
+    next(b for b in app.button if b.label=='確認匯入').click().run()
+    next(b for b in app.sidebar.button if b.label=='今日待辦').click().run()
+    app.text_input[0].set_value('DEMO-003').run()
+    assert not app.exception
+    app.text_area[0].set_value('測試交班備註')
+    next(b for b in app.button if b.label=='儲存交班紀錄').click().run()
+    assert not app.exception
+    assert any('交班紀錄已儲存' in value.value for value in app.success)
+
+
+def test_browser_morning_and_afternoon_are_one_snapshot_series():
+    from streamlit.testing.v1 import AppTest
+    app=AppTest.from_file(str(Path(__file__).parents[1]/'main.py'),default_timeout=20).run()
+    next(b for b in app.sidebar.button if b.label=='資料匯入').click().run()
+    next(b for b in app.button if b.label=='載入本次模擬快照').click().run()
+    next(b for b in app.button if b.label=='確認匯入').click().run()
+    anchor=app.session_state['demo_at']
+    app.radio[0].set_value('下午補抓模擬資料').run()
+    next(b for b in app.button if b.label=='載入本次模擬快照').click().run()
+    assert app.session_state['demo_at']==anchor
+    assert [m.value for m in app.metric]==['1','1','3','0']
+    assert not app.exception
+
+
+def test_close_pending_package_confirms_even_when_row_disappears():
+    from streamlit.testing.v1 import AppTest
+    app=AppTest.from_file(str(Path(__file__).parents[1]/'main.py'),default_timeout=20).run()
+    next(b for b in app.sidebar.button if b.label=='資料匯入').click().run()
+    next(b for b in app.button if b.label=='載入本次模擬快照').click().run()
+    next(b for b in app.button if b.label=='確認匯入').click().run()
+    next(b for b in app.sidebar.button if b.label=='今日待辦').click().run()
+    next(s for s in app.radio if s.label=='處理狀態').set_value('已結案')
+    next(b for b in app.button if b.label=='儲存交班紀錄').click().run()
+    assert int(app.metric[0].value)==9
+    assert any('DEMO-003' in message.value and '已結案' in message.value for message in app.success)
+    assert not app.exception
+
+
+def test_detail_preserves_original_deadline_when_rule_overrides_it():
+    from streamlit.testing.v1 import AppTest
+    app=AppTest.from_file(str(Path(__file__).parents[1]/'main.py'),default_timeout=20).run()
+    next(b for b in app.sidebar.button if b.label=='資料匯入').click().run()
+    next(b for b in app.button if b.label=='載入本次模擬快照').click().run()
+    next(b for b in app.button if b.label=='確認匯入').click().run()
+    settings=load_settings()
+    settings['overrides']=[{'shop':'晴日館','logistics':'新竹物流','deadline_time':'17:00'}]
+    app.session_state['settings']=settings
+    next(b for b in app.sidebar.button if b.label=='今日待辦').click().run()
+    app.text_input[0].set_value('DEMO-001').run()
+    assert any('來源截止' in c.value and '18:00' in c.value for c in app.caption)
+    assert not app.exception

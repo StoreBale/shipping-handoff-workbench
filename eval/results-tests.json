@@ -1,0 +1,8 @@
+{
+  "generated_at": "2026-12-09T03:25:00.725461+08:00",
+  "command": "python -m pytest -q",
+  "passed": true,
+  "output": "........................................................................ [ 61%]\n..............................................                           [100%]\n118 passed in 9.36s",
+  "dependencies": "No broken requirements found.",
+  "services": "No real keys or external services required"
+}

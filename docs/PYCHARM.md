@@ -51,7 +51,7 @@ docker compose --env-file n8n/.env -f n8n/compose.yaml up -d
 powershell -ExecutionPolicy Bypass -File .\setup_services.ps1
 ```
 
-這會下載模型，建立本機設定、workflow 與 SOP 索引；既有 Secrets 先備份。網站側欄的「檢查服務連線」可以查看實際狀態。
+這會下載模型，建立本機設定、workflow 與 SOP 索引；既有 Secrets 先備份。網站「系統設定 → 服務與查核 → 檢查服務連線」可以查看實際狀態。
 
 ## 常見啟動狀況
 

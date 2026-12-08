@@ -31,15 +31,20 @@ def evaluate(mode):
                 status = answer["status"]
                 backend = answer["retrieval_backend"]
                 model_status = answer["model_status"]
+                decision_reason = answer["decision_reason"]
+                model_evidence = answer["model_selected_evidence"]
+                final_evidence = answer["selected_evidence"]
             else:
                 hits = local_search(case["question"], candidates, audit) if mode == "local" else remote_search(case["question"], candidates, audit)
                 decision, answer_text = "retrieval_only", ""
                 status, backend, model_status = mode, ("local" if mode == "local" else "qdrant"), "not_called"
+                decision_reason, model_evidence, final_evidence = "僅評估檢索", [], []
             valid = [r["score"] for r in audit if r.get("integrity_passed")]
             results.append(dict(case, max_similarity=max(valid) if valid else None,
                                 documents=list(dict.fromkeys(h["document_id"] for h in hits)),
                                 relevant_document_found=bool(set(case["expected_documents"]) & {h["document_id"] for h in hits}),
                                 decision=decision, answer=answer_text, status=status, retrieval_backend=backend, model_status=model_status,
+                                decision_reason=decision_reason, model_selected_evidence=model_evidence, selected_evidence=final_evidence,
                                 hits=[{k: h.get(k) for k in ["id", "document_id", "version", "score", "cosine_distance"]} for h in hits]))
             print(case["id"], decision, results[-1]["max_similarity"], flush=True)
     finally:

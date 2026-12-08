@@ -10,6 +10,9 @@ def documents():
         text = path.read_text(encoding="utf-8")
         _, metadata, body = text.split("---", 2)
         meta = json.loads(metadata)
+        staff_steps = meta.pop("staff_steps", None)
+        if staff_steps is not None and (not isinstance(staff_steps, list) or any(not isinstance(s, str) or not s.strip() for s in staff_steps)):
+            raise ValueError(f"SOP 員工步驟必須是非空文字清單：{path.name}")
         required = ["document_id", "title", "version", "shop", "logistics", "mode", "order_status", "status", "effective_from"]
         if any(not isinstance(meta.get(k), str) or not meta[k].strip() for k in required):
             raise ValueError(f"SOP metadata 缺漏或格式錯誤：{path.name}")
@@ -27,9 +30,15 @@ def documents():
             for i, paragraph in enumerate(re.split(r"\n(?=\d+\. )", content.strip())):
                 if paragraph:
                     chunk = dict(meta, section=title, text=paragraph, source=f"sops/{path.name}", position=i, step_order=step_order)
+                    if staff_steps is not None:
+                        if step_order >= len(staff_steps):
+                            raise ValueError(f"SOP 員工步驟與原文數量不符：{path.name}")
+                        chunk["staff_text"] = staff_steps[step_order]
                     step_order += 1
                     chunk["id"] = str(uuid.uuid5(uuid.NAMESPACE_URL, f"{meta['document_id']}:{meta['version']}:{title}:{i}"))
                     chunks.append(chunk)
+        if staff_steps is not None and step_order != len(staff_steps):
+            raise ValueError(f"SOP 員工步驟與原文數量不符：{path.name}")
     return chunks
 
 

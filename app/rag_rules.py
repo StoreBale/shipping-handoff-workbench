@@ -75,6 +75,21 @@ def verify_selection(selection, hits):
     return selected
 
 
+def complete_workflows(selected, hits, candidates):
+    """章節是一個人工定義的流程；缺任一步就不能宣稱流程完整。"""
+    def key(chunk):
+        return chunk["document_id"], chunk["version"], chunk["section"]
+    workflows = list(dict.fromkeys(key(c) for c in selected))
+    complete = []
+    for workflow in workflows:
+        required = {c["id"] for c in candidates if key(c) == workflow}
+        retrieved = [h for h in hits if key(h) == workflow]
+        if not required or {h["id"] for h in retrieved} != required:
+            return None
+        complete.extend(sorted(retrieved, key=lambda h: h["step_order"]))
+    return complete
+
+
 def render_evidence(hits):
     return "\n\n".join(f"{h['text']}\n\n來源：{h['title']}／{h['version']}／{h['section']}（{h['source']}）"
                         for h in hits)

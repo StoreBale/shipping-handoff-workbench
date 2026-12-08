@@ -15,6 +15,13 @@ def now():
     return datetime.now(TZ)
 
 
+def readable_reason(text):
+    labels = dict(zip(FIELDS, ["平台", "賣場", "訂單編號", "包裹識別碼", "物流", "來源狀態", "出貨截止時間", "來源更新時間", "備貨時間", "印單時間", "安排出貨時間", "物流收件時間", "門市交寄時間", "收件日期"]))
+    for key in sorted(labels, key=len, reverse=True):
+        text = text.replace(key, labels[key])
+    return text
+
+
 def dt(value):
     if not value:
         return None

@@ -3,6 +3,7 @@ import json
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs, urlparse
 from app.demo import demo_rows
+from app.common import now
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -12,7 +13,10 @@ class Handler(BaseHTTPRequestHandler):
             self.send_error(404)
             return
         batch = parse_qs(url.query).get("batch", ["morning"])[0]
-        data = json.dumps({"simulated": True, "orders": demo_rows(batch)}, ensure_ascii=False).encode()
+        anchor = getattr(self.server, "demo_at", None)
+        if anchor is None or anchor.date() != now().date():
+            anchor = self.server.demo_at = now()
+        data = json.dumps({"simulated": True, "orders": demo_rows(batch, anchor)}, ensure_ascii=False).encode()
         self.send_response(200)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.end_headers()

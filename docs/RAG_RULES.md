@@ -17,6 +17,7 @@
 | 分數門檻 | 搜尋一定有最近的點，但可能都不相關 | 低分拒答、中間分只供原文參考、高分才可交給模型；高分也不能跳過其他閘門 |
 | 問題完整性 | 問了收件流程，同時要求 SOP 未載的賠償金額 | 模型須判斷整個問題是否有依據；有未支持的子題回 insufficient，不自行補金額 |
 | 原文引用驗證 | 模型捏造文件、改寫關鍵否定詞或只截半句 | 模型只可選本次 chunk_id；Python 直接取用完整原文，不接受模型產生的新文字或截句 |
+| 完整流程 | 模型只選到核對，漏掉聯絡與交班 | 以文件、版本、章節比對必要步驟；本次命中缺一步就降為原文參考，不能從未檢索文件偷偷補答案 |
 | 文字語意衝突 | 維護者尚未標註的文字矛盾 | 模型可回 conflict，必須附至少兩段本次原文；停止作業建議，交人員確認 |
 | 服務故障 | 模型、向量服務斷線或回傳無效格式 | 清楚顯示失敗；本機模式只供查原文，不偽裝為向量回答成功 |
 
@@ -45,9 +46,13 @@ Qdrant collection 固定使用 Cosine。檢索前確認 collection metric 與本
 
 ## 回答形式與限制
 
-模型只能輸出結構化 JSON：`outcome` 為 supported／insufficient／conflict，`evidence` 只有 chunk_id。Python 驗證 ID 後，直接取用本次完整原文及已知的文件名、版本、章節與來源排版，模型不能自行編造文字或引用資訊。supported 沒有證據、insufficient 卻帶建議、conflict 只有一段、重複引用、引用不屬於本次檢索，或擅自增加 answer／quote 等自由文字欄位，都會拒絕展示答案。
+模型輸入使用 E1、E2 等本次專用短代號，避免本機模型花時間抄寫 UUID；通過引用驗證後才映回固定段落 ID。未知代號不能映射。模型只能輸出結構化 JSON：`outcome` 為 supported／insufficient／conflict，`evidence` 只有 chunk_id。Python 驗證 ID 後，直接取用本次完整原文及已知的文件名、版本、章節與來源排版，模型不能自行編造文字或引用資訊。supported 沒有證據、insufficient 卻帶建議、conflict 只有一段、重複引用、引用不屬於本次檢索，或擅自增加 answer／quote 等自由文字欄位，都會拒絕展示答案。
 
-這個版本刻意採用「模型選取完整原文、Python 按原始步驟排序」的保守形式，避免自由改寫帶入未支持的事實。引用逐字吻合只能證明來源存在，不能單獨證明語意相關、問題完整或作法正確；高相似度與模型 supported 也不是正確率保證。訂單狀態、截止風險與完成交接以 SQLite／Python 為準，不能把模型選取當成物流證據。
+每份現行 SOP 的 `staff_steps` 是人工編寫、逐步對應的員工文字，不是模型自由改寫。原文和員工文字一併納入 payload 完整性檢查；更新後需重建索引。
+
+模型 supported 仍需通過完整流程檢查：以 `(document_id, version, section)` 識別流程，將模型選到章節的全部現行步驟，與本次 hits 的步驟 ID 比對。全部命中才可依原始順序顯示；任一已選章節缺一步，整體降為 reference_only。只可使用本次 hits，不能把 candidates 裡未檢索到的原文補成答案。`model_selected_evidence` 記模型原選，`selected_evidence` 記核對後同流程必要步驟。章節是否真能代表完整流程，仍由文件維護者確認。
+
+這個版本刻意採用「模型選流程、Python 核對完整步驟並顯示員工版與原文」的保守形式，避免自由改寫帶入未支持的事實。引用逐字吻合只能證明來源存在，不能單獨證明語意相關、問題完整或作法正確；高相似度與模型 supported 也不是正確率保證。訂單狀態、截止風險與完成交接以 SQLite／Python 為準，不能把模型選取當成物流證據。
 
 模型只選取證據，Python 將專用文件優先，並依文件原始的章節及步驟順序顯示；不採用模型回傳的步驟排序。這避免把「交班」排在「核對與聯絡」之前。原文不合併改寫，因此專用與通用文件可能有重複說明，保留來源供查核。
 
@@ -64,3 +69,9 @@ Qdrant collection 固定使用 Cosine。檢索前確認 collection metric 與本
 `eval/rag_cases.json` 有正例、無關問題、未知運費、私人手機號碼與部分有依據的混合問題。retrieval 模式記錄**實際**相似度，並列出不同門檻下正例／負例的通過數；不把未跑出的分數填成範例。full 才會測試模型最終拒答。這是小型自製驗收集，不能推論生產準確率；正式試用需保留獨立測試集，蒐集常見誤答、同義問法與新舊 SOP 衝突，重新校準並人工查核。
 
 技術尺度參考：[Qdrant Collection 距離設定](https://qdrant.tech/documentation/manage-data/collections/)、[Query points](https://api.qdrant.tech/api-reference/search/query-points/)、[OpenAI Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs)、[Ollama Structured Outputs](https://docs.ollama.com/capabilities/structured-outputs)。分數門檻是本作品的作業政策，並非上述服務保證的統一標準。
+
+## 員工聊天與查核位置
+
+員工在「作業問答」直接輸入問題。多包裹會用聊天選項補問；未知新編號不沿用前一單，物流衝突不覆寫 SQLite。取消或已交接包裹不再提供該單的催收／交寄步驟。查狀態、期限、是否急單與結案時，資料來自 SQLite 和 Python。一般交班與重複匯入問題只查全通用文件，不默認物流。
+
+引用名稱與版本隨回答顯示，原文與本次查詢條件可展開；完整分數、拒答原因、模型狀態和證據 ID 位於「系統設定 → 服務與查核 → 聊天檢索紀錄」。服務模式也在此切換，跨頁後保留；員工不需填 API、Embedding 或向量庫欄位。

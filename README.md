@@ -4,6 +4,8 @@
 
 以三個自製賣場、七種物流模擬多賣場出貨與班別交接。此作品將訂單事實、可查核規則、SOP 檢索及交班自動化分開，讓 AI 僅整理適用原文。名稱與資料皆為中性模擬，不代表任何公司或物流商的正式流程，也未整合真實賣場 API。
 
+![今日待辦：逾期、急單與物流交接](docs/images/today.png)
+
 ## 立即操作
 
 已安裝本專案套件的 Windows：雙擊 `start_demo.cmd`，瀏覽器開啟 http://127.0.0.1:8501 。目前專案使用 Python 3.13.6、專屬 `.venv` 與 Streamlit 1.68.0，主要依賴固定在 `requirements.txt`；實際驗證版本見 `docs/TEST_RESULTS.md`。
@@ -27,18 +29,20 @@ powershell -ExecutionPolicy Bypass -File .\setup_services.ps1
 
 建立僅綁定 localhost 的 Qdrant、Ollama，以及獨立 Compose 專案的 n8n；產生 `.env` 與 `n8n/.env` 的機密、匯入並發布帶 Header Auth 的 workflow、下載 bge-m3 與 qwen3:1.7b，再索引 SOP。此指令明確切換 `.streamlit/secrets.toml` 為本機設定，舊檔先備份到被 Git 排除的 `data/local-services/`。首次需下載數 GB 容器映像及約 2.6 GB 模型，時間依網路而定；之後快取與資料保存在 Docker volumes。
 
-網站 http://127.0.0.1:8501 、n8n 管理介面 http://127.0.0.1:5678 、Qdrant http://127.0.0.1:6333 、Ollama http://127.0.0.1:11434 。n8n 首次開管理介面需自行設定本機 owner 帳號，這不影響已配置的 Header Auth Webhook。用網站「檢查服務連線」確認實際狀態；n8n 會實際送零筆模擬資料測認證，不只檢查 URL 是否填寫。
+網站 http://127.0.0.1:8501 、n8n 管理介面 http://127.0.0.1:5678 、Qdrant http://127.0.0.1:6333 、Ollama http://127.0.0.1:11434 。n8n 首次開管理介面需自行設定本機 owner 帳號，這不影響已配置的 Header Auth Webhook。用網站「系統設定 → 服務與查核 → 檢查服務連線」確認實際狀態；n8n 會實際送零筆模擬資料測認證，不只檢查 URL 是否填寫。
 
 n8n 在 Docker Desktop 中位於獨立的 `n8n-automation` 群組，容器名為 `n8n`，與 `shipping-handoff` 工作台群組分開。日常只開 n8n，可雙擊 `start_n8n.cmd`；不要為了啟動而重跑會匯入範本的建置腳本。容器、自動啟動、資料保存與 workflow 管理見 [n8n Docker 說明](docs/N8N_DOCKER.md)。
 
 停止工作台：`docker compose --profile local-rag stop`；再次啟動：`docker compose --profile local-rag up -d`，這些指令不包含 n8n。n8n 改用 `start_n8n.cmd` 獨立啟動，資料保存在外部 volume `n8n_automation_data`。工作台不要使用 `down -v`，會刪除其 SOP 向量與模型。這些是 localhost 開發設定，n8n 使用 HTTP cookie，不可直接拿去做公開部署。
 
-1. 「匯入訂單」→ 上午模擬資料 → 載入本次模擬快照 → 看預覽 → 確認寫入 SQLite。
-2. 「今日待處理」→ 看已逾期／即將逾期、收件異常與門市交寄；可依賣場、物流及類型篩選。
-3. 「訂單與交班」→ 選包裹 → 記錄處理中與下一步 → 儲存交班紀錄。
+1. 「資料匯入」→ 上午模擬資料 → 載入本次模擬快照 → 看預覽 → 確認匯入。
+2. 「今日待辦」→ 看已逾期／即將逾期、收件異常與門市交寄；可依賣場、物流及類型篩選。
+3. 展開首頁「查單與交班」→ 輸入訂單、選包裹 → 記錄處理中與下一步 → 儲存交班紀錄。
 4. 再匯入下午補抓：應新增 1、更新 1、略過 3、錯誤 0；原來交班紀錄保留。重複匯入上午檔不增加訂單。
-5. 「SOP 查詢」→ 查 `DEMO-001` 的「包裹已備好但物流沒來收」；再清空訂單、選晴日館／7-11 比較不同作法。`DEMO-002` 有兩包，須填 P1 或 P2。
-6. 「交班清單」→ 本機預覽 → 產生異常交班清單 → 人工確認 → 匯出 CSV 與通知草稿。
+5. 「作業問答」直接輸入「DEMO-001 包裹已備好但物流沒來收，怎麼處理？」；再問「晴日館 7-11 怎麼交寄？」比較流程。輸入「DEMO-002 交寄了嗎？」會在對話中補問 P1／P2，不必先填條件表單。
+6. 「交班清單」→ 產生異常交班清單 → 展開分組核對 → 匯出 CSV 與通知草稿。服務方式放在「系統設定 → 服務與查核」。
+
+三個主要工作區為今日待辦、作業問答與交班清單；管理區放資料匯入及系統設定。聊天預設只顯示回答、訂單條件和來源，原文可展開；完整檢索診斷集中在系統設定。無證據不回答、流程缺必要步驟降為原文參考，衝突交人工確認。見 [介面與功能審查](docs/UI_REVIEW.md)。
 
 模擬資料以當天日期生成；`DEMO-001` 預約前一天收件，可穩定展示收件逾時；`DEMO-003` 為已逾期，`DEMO-002/P1` 為 45 分鐘後到期。完成交接或取消的包裹排除待出貨；內部結案也會關閉待辦，但訂單明細仍保留原始證據。
 
@@ -46,7 +50,8 @@ n8n 在 Docker Desktop 中位於獨立的 `n8n-automation` 群組，容器名為
 
 | 檔案 | 業務問題與責任 |
 |---|---|
-| `main.py` / `run_pycharm.py` / `app/ui.py` | 啟動入口與六頁 Streamlit 操作 |
+| `main.py` / `run_pycharm.py` / `app/ui*.py` | 啟動入口、導航、作業頁面、中文設定表單與共用元件 |
+| `app/chat.py` | 對話條件、換單、多包裹補問與 SQLite 事實分流；不取代 RAG 證據閘門 |
 | `app/database.py` / `app/order_import.py` | SQLite、交易式匯入預覽、複合唯一鍵、來源更新順序、獨立交班歷史 |
 | `app/shipping_rules.py` / `app/orders.py` | `judge()` 集中判斷出貨，再組成今日待辦 |
 | `app/api.py` | HTTP、Embedding、模型、Qdrant、n8n 的核心 API 連線 |
@@ -62,7 +67,7 @@ n8n 在 Docker Desktop 中位於獨立的 `n8n-automation` 群組，容器名為
 
 ### 作業設定
 
-預設新竹物流、蝦皮店到家、隔日到貨為公司收件，其餘指定物流為門市交寄，都是**專案示範設定**。急單門檻預設兩小時；「規則設定」可套用本次工作階段並下載設定，替換 `settings.json` 後隨 Git 部署。優先順序為物流對照，再以賣場＋物流覆寫。例：
+預設新竹物流、蝦皮店到家、隔日到貨為公司收件，其餘指定物流為門市交寄，都是**專案示範設定**。急單門檻預設兩小時；「系統設定 → 出貨規則」可用中文表單修改物流、時段與賣場覆寫，套用本次工作階段並下載，替換 `settings.json` 後隨 Git 部署。優先順序為物流對照，再以賣場＋物流覆寫。例：
 
 ```json
 {"shop":"晴日館","logistics":"新竹物流","urgent_hours":3,"pickup_start":"13:00","pickup_end":"15:00","deadline_time":"17:00"}
@@ -76,7 +81,7 @@ CSV 範例：`samples/morning.csv`、`samples/afternoon.csv`；完整欄位說�
 
 ```powershell
 py -3.13 mock_api.py
-# 第二個終端啟動 Streamlit；選擇匯入訂單 → 模擬 API
+# 第二個終端啟動 Streamlit；選擇資料匯入 → 模擬 API
 # GET http://127.0.0.1:8765/orders?batch=morning
 # GET http://127.0.0.1:8765/orders?batch=afternoon
 ```
@@ -139,7 +144,7 @@ GitHub Actions 位於 `.github/workflows/tests.yml`，使用 Python 3.13，不�
 1. 登入 Streamlit Community Cloud，授權存取此 GitHub repo。
 2. Create app → 選 repo、**main** 分支、`main.py`；Advanced settings 選 Python 3.13。
 3. Secrets 預設 `APP_MODE="public_demo"`。需要真實服務才填上範例中的金鑰與 URL；不要把金鑰貼進公開討論或程式碼。
-4. Deploy，確認六頁可操作，再執行上面的展示步驟。之後 push 到 main，Cloud 會依連結分支更新，Actions 同時跑測試。SOP 更新要另外執行向量重新索引，不是只 push 就完成。
+4. Deploy，確認五個頁面可操作，再執行上面的展示步驟。之後 push 到 main，Cloud 會依連結分支更新，Actions 同時跑測試。SOP 更新要另外執行向量重新索引，不是只 push 就完成。
 
 參考：[Streamlit 部署與 Secrets](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app)、[OpenAI Embeddings](https://developers.openai.com/api/reference/resources/embeddings/methods/create)、[Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create)、[Qdrant Query](https://api.qdrant.tech/api-reference/search/query-points/)、[n8n Webhook](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook/)。這些為技術介接參考；SOP 與業務流程均為自製。
 
