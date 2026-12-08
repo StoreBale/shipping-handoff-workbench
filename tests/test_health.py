@@ -1,18 +1,18 @@
 from unittest.mock import patch
-from health import check_services
-from rag import collection
+from app.health import check_services
+from app.api import collection
 
 
 def test_health_distinguishes_configuration_and_connection():
     with patch.dict("os.environ", {"RAG_PROVIDER": "ollama", "EMBEDDING_MODEL": "bge-m3", "ANSWER_MODEL": "qwen3:1.7b", "QDRANT_URL": "http://localhost:6333"}):
         responses = [{"result": {"collections": [{"name": collection()}]}}, {"models": [{"name": "bge-m3:latest"}, {"name": "qwen3:1.7b"}]}]
-        with patch("health.request", side_effect=responses), patch("health.send_handoff", return_value={"count": 0}):
+        with patch("app.health.request", side_effect=responses), patch("app.health.send_handoff", return_value={"count": 0}):
             result = check_services()
     assert all(c["ok"] for c in result["checks"].values())
 
 
 def test_health_reports_actual_failures():
-    with patch.dict("os.environ", {"RAG_PROVIDER": "ollama", "QDRANT_URL": "http://localhost:6333"}), patch("health.request", side_effect=RuntimeError("服務中斷")), patch("health.send_handoff", side_effect=RuntimeError("憑證拒絕")):
+    with patch.dict("os.environ", {"RAG_PROVIDER": "ollama", "QDRANT_URL": "http://localhost:6333"}), patch("app.health.request", side_effect=RuntimeError("服務中斷")), patch("app.health.send_handoff", side_effect=RuntimeError("憑證拒絕")):
         result = check_services()
     assert not any(c["ok"] for c in result["checks"].values())
     assert result["checks"]["n8n"]["message"] == "憑證拒絕"

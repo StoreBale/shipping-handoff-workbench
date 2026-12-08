@@ -1,8 +1,16 @@
 # 驗收紀錄
 
-最後驗收：2026-12-09（Asia/Taipei）。專案專屬 `.venv`：Python 3.13.6、Streamlit 1.68.0、requests 2.34.2、pytest 9.2.0、tzdata 2026.6。`.venv\Scripts\python -m pytest -q --tb=short`：**76 passed in 6.25s**；`pip check` 無相依錯誤。`setup.ps1` 與 `setup_services.ps1` 皆已實際重跑成功。
+最後驗收：2026-12-09（Asia/Taipei）。專案專屬 `.venv`：Python 3.13.6、Streamlit 1.68.0、requests 2.34.2、pytest 9.2.0、tzdata 2026.6。`.venv\Scripts\python -m pytest -q --tb=short`：**76 passed in 8.92s**；`pip check` 無相依錯誤。`setup.ps1` 與 `setup_services.ps1` 皆已實際重跑成功。
 
 GitHub Actions 執行相同不需金鑰的測試：[最新 main 執行結果](https://github.com/StoreBale/shipping-handoff-workbench/actions)。真實服務測試不放進 CI，避免雲端測試依賴本機容器或憑證。
+
+## PyCharm 與模組分類回歸
+
+2026-12-09 將混合模組拆成 `app/api.py`、`database.py`、`order_import.py`、`shipping_rules.py`、`rag.py`、`rag_rules.py`、`handoff.py` 與 `ui.py` 等功能檔案。分類前後同一套 **76 項測試皆通過**；分類後最新結果為 **76 passed in 8.92s**，並補查網頁實際套用規則設定的延遲匯入。
+
+已實際使用 `.venv\Scripts\python run_pycharm.py` 啟動網站，確認專案根目錄與 `.run/Workbench.run.xml` 格式正確。PyCharm IDE 按鈕操作未由代理程式執行；使用者可依 [`PYCHARM.md`](PYCHARM.md) 選取現有 interpreter。API 分類後的本機模型、Qdrant、n8n 連線檢查仍通過。
+
+分類後真實 Chrome 的 RAG／n8n 流程重驗通過。過程曾有一次本機模型 90 秒逾時並正確退回原文；核對拆檔前後的模型 URL、payload 與 timeout 完全一致後，再次執行成功，未將逾時的 fallback 計為成功回答。
 
 ## 本機規則與網頁已測
 

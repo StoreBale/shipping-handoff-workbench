@@ -1,15 +1,17 @@
 import json
 from unittest.mock import patch
 import pytest
-from core import TZ
+from app.common import TZ
 from datetime import datetime
-from rag import applicable, collection, documents, embed, embedding_revision, local_search, summarize
-from rag_rules import EvidenceError, verify_selection
+from app.sop_documents import applicable, documents
+from app.api import collection, embed, embedding_revision
+from app.rag import local_search, summarize
+from app.rag_rules import EvidenceError, verify_selection
 
 
 def test_local_embedding_api_and_collection_isolation():
     openai_collection = collection()
-    with patch.dict("os.environ", {"RAG_PROVIDER": "ollama", "EMBEDDING_MODEL": "bge-m3"}), patch("rag.request", return_value={"model": "bge-m3", "embeddings": [[0.1, 0.2]]}) as call:
+    with patch.dict("os.environ", {"RAG_PROVIDER": "ollama", "EMBEDDING_MODEL": "bge-m3"}), patch("app.api.request", return_value={"model": "bge-m3", "embeddings": [[0.1, 0.2]]}) as call:
         assert embed(["交班問題"]) == [[0.1, 0.2]]
         assert call.call_args.args[1].endswith("/api/embed")
         assert call.call_args.kwargs["json"]["truncate"] is False
@@ -20,7 +22,7 @@ def test_local_model_selection_api():
     chunk = documents()[0]
     selection = {"outcome": "supported", "evidence": [{"chunk_id": chunk["id"]}]}
     data = {"done": True, "message": {"content": json.dumps(selection)}}
-    with patch.dict("os.environ", {"RAG_PROVIDER": "ollama", "ANSWER_MODEL": "qwen3:1.7b"}), patch("rag.request", return_value=data) as call:
+    with patch.dict("os.environ", {"RAG_PROVIDER": "ollama", "ANSWER_MODEL": "qwen3:1.7b"}), patch("app.api.request", return_value=data) as call:
         outcome, selected = summarize("交班怎麼做", [chunk])
     assert outcome == "supported" and selected == [chunk]
     assert call.call_args.args[1].endswith("/api/chat")
@@ -29,10 +31,10 @@ def test_local_model_selection_api():
 
 def test_local_model_truncation_and_invalid_json():
     with patch.dict("os.environ", {"RAG_PROVIDER": "ollama"}):
-        with patch("rag.request", return_value={"done": True, "done_reason": "length"}):
+        with patch("app.api.request", return_value={"done": True, "done_reason": "length"}):
             with pytest.raises(RuntimeError, match="未完成"):
                 summarize("交班", documents()[:1])
-        with patch("rag.request", return_value={"done": True, "message": {"content": "沒有引用直接回答"}}):
+        with patch("app.api.request", return_value={"done": True, "message": {"content": "沒有引用直接回答"}}):
             with pytest.raises(EvidenceError):
                 summarize("交班", documents()[:1])
 
@@ -56,11 +58,11 @@ def test_duplicate_id_is_not_two_conflict_evidence():
 
 
 def test_local_embedding_revision_is_real_model_digest():
-    with patch.dict("os.environ", {"RAG_PROVIDER": "ollama", "EMBEDDING_MODEL": "bge-m3"}), patch("rag.request", return_value={"models": [{"name": "bge-m3:latest", "digest": "sha256:model-version"}]}):
+    with patch.dict("os.environ", {"RAG_PROVIDER": "ollama", "EMBEDDING_MODEL": "bge-m3"}), patch("app.api.request", return_value={"models": [{"name": "bge-m3:latest", "digest": "sha256:model-version"}]}):
         assert embedding_revision() == "sha256:model-version"
 
 
 def test_missing_local_model_is_not_claimed_available():
-    with patch.dict("os.environ", {"RAG_PROVIDER": "ollama", "EMBEDDING_MODEL": "bge-m3"}), patch("rag.request", return_value={"models": []}):
+    with patch.dict("os.environ", {"RAG_PROVIDER": "ollama", "EMBEDDING_MODEL": "bge-m3"}), patch("app.api.request", return_value={"models": []}):
         with pytest.raises(RuntimeError, match="尚未下載"):
             embedding_revision()

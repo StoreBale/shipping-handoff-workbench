@@ -3,8 +3,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from health import check_services
-from services import load_local_config
+from app.health import check_services
+from app.config import load_local_config
 
 load_local_config()
 result = check_services()

@@ -2,7 +2,7 @@
 import json
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs, urlparse
-from demo import demo_rows
+from app.demo import demo_rows
 
 
 class Handler(BaseHTTPRequestHandler):

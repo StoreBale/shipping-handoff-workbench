@@ -5,9 +5,14 @@ from pathlib import Path
 import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from core import connect, import_rows, load_settings, now, worklist
-from demo import demo_rows
-from services import config, handoff_payload, load_local_config, send_handoff
+from app.database import connect
+from app.order_import import import_rows
+from app.config import load_settings
+from app.common import now
+from app.orders import worklist
+from app.demo import demo_rows
+from app.config import config, load_local_config
+from app.handoff import handoff_payload, send_handoff
 
 load_local_config()
 db = connect(":memory:")

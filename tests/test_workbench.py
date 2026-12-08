@@ -4,11 +4,16 @@ import json
 from pathlib import Path
 import pytest
 import requests
-from core import (TZ, add_note, connect, history, import_rows, judge, load_settings,
-                  orders, worklist)
-from demo import demo_rows
-from rag import applicable, ask, context, documents, remote_search
-from services import handoff_payload, local_handoff, send_handoff
+from app.common import TZ
+from app.database import add_note, connect, history, orders
+from app.order_import import import_rows
+from app.shipping_rules import judge
+from app.config import load_settings
+from app.orders import worklist
+from app.demo import demo_rows
+from app.sop_documents import applicable, documents
+from app.rag import ask, context, remote_search
+from app.handoff import handoff_payload, local_handoff, send_handoff
 
 AT = datetime(2026, 12, 8, 17, tzinfo=TZ)
 
@@ -114,7 +119,7 @@ def test_version_conflict():
 
 def test_rag_offline_fallback(db):
     import_rows(db, demo_rows(at=AT), True)
-    with patch("rag.remote_search", side_effect=RuntimeError("測試服務中斷")):
+    with patch("app.rag.remote_search", side_effect=RuntimeError("測試服務中斷")):
         result = ask(db, "物流沒來收", load_settings(), order_id="DEMO-001", online=True)
     assert "已改本機" in result["status"] and result["hits"]
 
@@ -123,7 +128,7 @@ def test_qdrant_filters_and_stale_text():
     candidate = documents()[0]
     info = {"result": {"config": {"params": {"vectors": {"distance": "Cosine", "size": 1}}}}}
     points = {"result": {"points": [{"id": candidate["id"], "score": 0.8, "payload": dict(candidate, text="舊原文")}]}}
-    with patch("rag.embed", return_value=[[0.1]]), patch("rag.qdrant", side_effect=[info, points]) as call:
+    with patch("app.rag.embed", return_value=[[0.1]]), patch("app.rag.qdrant", side_effect=[info, points]) as call:
         assert remote_search("交班", [candidate]) == []
         assert call.call_args.args[2]["filter"]["must"][0]["match"]["any"] == [candidate["id"]]
 
@@ -131,14 +136,14 @@ def test_qdrant_filters_and_stale_text():
 def test_n8n_zero_and_timeout():
     empty = {"simulated": True, "orders": []}
     with patch.dict("os.environ", {"N8N_WEBHOOK_URL": "http://localhost/test", "N8N_HEADER_TOKEN": "test"}):
-        with patch("services.requests.request") as http:
+        with patch("app.api.requests.request") as http:
             http.return_value.json.return_value = local_handoff(empty)
             assert send_handoff(empty)["count"] == 0
             assert http.call_args.kwargs["headers"]["X-Workbench-Key"] == "test"
-        with patch("services.requests.request", side_effect=requests.Timeout):
+        with patch("app.api.requests.request", side_effect=requests.Timeout):
             with pytest.raises(RuntimeError, match="逾時"):
                 send_handoff(empty)
-        with patch("services.request", return_value={"count": 1, "groups": [], "generated_at": "today"}):
+        with patch("app.api.request", return_value={"count": 1, "groups": [], "generated_at": "today"}):
             with pytest.raises(RuntimeError, match="不符"):
                 send_handoff(empty)
 
@@ -162,6 +167,9 @@ def test_streamlit_pages():
     for page in ["匯入訂單", "訂單與交班", "SOP 查詢", "交班清單", "規則設定", "今日待處理"]:
         app.sidebar.radio[0].set_value(page).run()
         assert not app.exception, page
+        if page == "規則設定":
+            next(b for b in app.button if b.label == "套用本次展示設定").click().run()
+            assert not app.exception
 
 
 def test_streamlit_import_and_handoff():
@@ -179,7 +187,7 @@ def test_streamlit_import_and_handoff():
 
 
 def test_settings_validation():
-    from validation import validate_settings
+    from app.validation import validate_settings
     settings = load_settings()
     validate_settings(settings)
     with pytest.raises(ValueError):

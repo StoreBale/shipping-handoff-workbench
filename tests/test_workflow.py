@@ -4,7 +4,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import pytest
-from core import now
+from app.common import now
 
 
 def run_code(body):

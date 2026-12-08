@@ -4,7 +4,7 @@ import argparse
 import secrets
 import shutil
 from pathlib import Path
-from core import ROOT
+from app.common import ROOT
 
 
 def bootstrap(configure_local=False):

@@ -1,8 +1,8 @@
 """可獨立測試的 RAG 閘門：證據、衝突、相似度、模型引用。"""
 import json
 import math
-from core import ROOT
-from services import config
+from app.common import ROOT
+from app.config import config
 
 
 class EvidenceError(RuntimeError):

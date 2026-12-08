@@ -8,6 +8,8 @@
 
 已安裝本專案套件的 Windows：雙擊 `start_demo.cmd`，瀏覽器開啟 http://127.0.0.1:8501 。目前專案使用 Python 3.13.6、專屬 `.venv` 與 Streamlit 1.68.0，主要依賴固定在 `requirements.txt`；實際驗證版本見 `docs/TEST_RESULTS.md`。
 
+**PyCharm：**選擇專案 `.venv\Scripts\python.exe`，右鍵執行 `run_pycharm.py`，或選預設的 **Shipping Workbench** 執行設定。完整步驟見 [PyCharm 啟動說明](docs/PYCHARM.md)，分類及面試導讀見 [程式架構](docs/ARCHITECTURE.md)。
+
 新電腦第一次安裝（需連線）：
 
 ```powershell
@@ -42,12 +44,14 @@ powershell -ExecutionPolicy Bypass -File .\setup_services.ps1
 
 | 檔案 | 業務問題與責任 |
 |---|---|
-| `main.py` | 六頁 Streamlit 操作：今日待辦、匯入、交班、SOP、清單、設定 |
-| `core.py` | SQLite、交易式匯入預覽、複合唯一鍵、來源更新順序、獨立交班歷史；`judge()` 集中判斷 |
-| `settings.json` / `validation.py` | 物流方式、當次收件時段、急單門檻、賣場物流覆寫及格式檢查 |
-| `demo.py` / `mock_api.py` | 三賣場上午／下午自製模擬來源 |
-| `rag.py` / `rag_rules.py` / `rag_policy.json` / `sops/` | 切段、向量索引、拒答閘門、版本與業務衝突、分數分層及完整引用核對 |
-| `services.py` / `n8n/` | Header Auth、HTTP 逾時、回傳驗證、分組 workflow 與本機預覽 |
+| `main.py` / `run_pycharm.py` / `app/ui.py` | 啟動入口與六頁 Streamlit 操作 |
+| `app/database.py` / `app/order_import.py` | SQLite、交易式匯入預覽、複合唯一鍵、來源更新順序、獨立交班歷史 |
+| `app/shipping_rules.py` / `app/orders.py` | `judge()` 集中判斷出貨，再組成今日待辦 |
+| `app/api.py` | HTTP、Embedding、模型、Qdrant、n8n 的核心 API 連線 |
+| `settings.json` / `app/config.py` / `app/validation.py` | 作業設定、後端 Secrets、環境變數及格式檢查 |
+| `app/demo.py` / `mock_api.py` | 三賣場上午／下午自製模擬來源 |
+| `app/rag.py` / `app/rag_rules.py` / `app/sop_documents.py` | 切段、索引、拒答、版本與業務衝突、分數分層及證據核對 |
+| `app/handoff.py` / `n8n/` | 交班清單、回傳驗證、分組 workflow 與本機預覽 |
 | `tests/` | 不需真實金鑰的驗收測試、Streamlit AppTest、實際 Code 節點 JS 測試 |
 
 所有時間解讀與顯示以 Asia/Taipei 為準。來源狀態文字與 `prepared_at`、`label_printed_at`、`arranged_at`、`collected_at`、`dropped_at` 分開；只有交寄／收件證據且無資料矛盾，才顯示完成交接。公司收件要已備貨、當次時段已結束且無收件證據，才標記待確認收件；時段內為等待收件，日期或時段不足為時段待確認。門市物流已備貨未交寄則列待門市交寄。缺截止時間顯示期限待確認；狀態矛盾、必要欄位缺漏、物流未對照皆列明原因。取消且證據矛盾另列確認，不放入待出貨。
@@ -122,7 +126,7 @@ SOP 前置 metadata 使用 JSON（包在 `---` 中），包含文件 ID、標題
 
 ### 未來 09:00 排程
 
-本交付不建立排程。在可持續運作且時區為 Asia/Taipei 的 n8n 加 Schedule Trigger，09:00 先取得**當天來源資料**，交給常駐的 Python 工作服務匯入同一個持久資料庫、執行相同 `core.py` 規則，再進入分組流程。尚需建立有身分驗證的來源與 Python 服務；不要直接從 n8n 重寫判斷，也不要只讀昨天 CSV。若來源日期或各賣場最後同步日期不是當天，回傳「資料尚未更新」，不能將零筆誤當正常。Streamlit Cloud 的互動程式與面試筆電皆不保證 09:00 持續運作，不適合作為排程主機。
+本交付不建立排程。在可持續運作且時區為 Asia/Taipei 的 n8n 加 Schedule Trigger，09:00 先取得**當天來源資料**，交給常駐的 Python 工作服務匯入同一個持久資料庫、執行相同 `app/shipping_rules.py` 規則，再進入分組流程。尚需建立有身分驗證的來源與 Python 服務；不要直接從 n8n 重寫判斷，也不要只讀昨天 CSV。若來源日期或各賣場最後同步日期不是當天，回傳「資料尚未更新」，不能將零筆誤當正常。Streamlit Cloud 的互動程式與面試筆電皆不保證 09:00 持續運作，不適合作為排程主機。
 
 ## GitHub 與 Streamlit Community Cloud
 

@@ -1,7 +1,8 @@
 """按需檢查實際服務；不把『有填設定』當作『連線成功』。"""
-from core import now
-from rag import collection, embedding_model
-from services import config, request, send_handoff
+from app.common import now
+from app.api import collection, embedding_model, request
+from app.config import config
+from app.handoff import send_handoff
 
 
 def check_services():
