@@ -41,6 +41,7 @@ powershell -ExecutionPolicy Bypass -File .\setup.ps1
 
 ```powershell
 docker compose --profile local-rag up -d
+docker compose --env-file n8n/.env -f n8n/compose.yaml up -d
 .\.venv\Scripts\python scripts/check_services.py
 ```
 

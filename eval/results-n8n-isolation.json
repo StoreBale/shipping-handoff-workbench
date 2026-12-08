@@ -1,0 +1,14 @@
+{
+  "checked_at": "2026-12-09T01:37:20.236766+08:00",
+  "n8n_container": "n8n",
+  "n8n_project": "n8n-automation",
+  "workbench_project": "shipping-handoff",
+  "workbench_services_stopped_and_restored": [
+    "ollama",
+    "qdrant"
+  ],
+  "n8n_running_during_workbench_stop": true,
+  "n8n_not_restarted": true,
+  "webhook_with_header_auth_during_workbench_stop": true,
+  "data_volume": "n8n_automation_data"
+}

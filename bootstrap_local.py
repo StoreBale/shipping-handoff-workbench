@@ -13,6 +13,10 @@ def bootstrap(configure_local=False):
         values = {key: secrets.token_urlsafe(32) for key in ["QDRANT_API_KEY", "N8N_ENCRYPTION_KEY", "N8N_HEADER_TOKEN"]}
         env.write_text("\n".join(f"{k}={v}" for k, v in values.items()) + "\n", encoding="utf-8")
     values = dict(line.split("=", 1) for line in env.read_text(encoding="utf-8").splitlines() if line and not line.startswith("#"))
+    # n8n 有自己的部署設定；保留既有加密金鑰，才能讀取原 credentials。
+    n8n_env = ROOT / "n8n/.env"
+    if not n8n_env.exists():
+        n8n_env.write_text(f'N8N_ENCRYPTION_KEY={values["N8N_ENCRYPTION_KEY"]}\n', encoding="utf-8")
     folder = ROOT / "data/local-services"
     folder.mkdir(parents=True, exist_ok=True)
     credentials = [{"id": "shipping-demo-header", "name": "Shipping Demo Header Auth", "type": "httpHeaderAuth",

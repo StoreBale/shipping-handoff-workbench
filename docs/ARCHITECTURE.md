@@ -31,7 +31,7 @@ FORMEN/
 ├─ rag.py                  SOP 向量索引的指令入口
 ├─ evaluate_rag.py         自製問題集的評估入口
 ├─ sops/                   自製 SOP 原文與新舊版本
-├─ n8n/                    可匯入 workflow 與分組程式
+├─ n8n/                    獨立 Compose 專案、workflow 與分組程式
 ├─ samples/                CSV 範例與欄位說明
 ├─ tests/                  不需真實金鑰的測試
 ├─ eval/                   標記問題集與實測結果

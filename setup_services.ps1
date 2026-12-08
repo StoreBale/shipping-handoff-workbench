@@ -10,6 +10,10 @@ if ($LASTEXITCODE -ne 0) { throw 'Docker 引擎未啟動，請先開啟 Docker D
 if ($LASTEXITCODE -ne 0) { throw '本機設定建立失敗。' }
 docker compose --profile local-rag up -d --quiet-pull
 if ($LASTEXITCODE -ne 0) { throw '本機服務啟動失敗，請檢查連接埠與 Docker 日誌。' }
+docker volume create n8n_automation_data
+if ($LASTEXITCODE -ne 0) { throw 'n8n 資料 volume 建立失敗。' }
+docker compose --env-file n8n/.env -f n8n/compose.yaml up -d --quiet-pull
+if ($LASTEXITCODE -ne 0) { throw '獨立 n8n 啟動失敗。' }
 
 $ready = $false
 for ($attempt = 0; $attempt -lt 30; $attempt++) {
@@ -21,11 +25,11 @@ for ($attempt = 0; $attempt -lt 30; $attempt++) {
 }
 if (-not $ready) { throw 'n8n 尚未就緒，稍後重跑此指令；不會刪除已保存資料。' }
 
-docker compose exec -T n8n n8n import:credentials --input=/files/credentials.json
+docker compose --env-file n8n/.env -f n8n/compose.yaml exec -T n8n n8n import:credentials --input=/files/credentials.json
 if ($LASTEXITCODE -ne 0) { throw 'n8n 憑證匯入失敗。' }
-docker compose exec -T n8n n8n import:workflow --input=/files/workflow.json
+docker compose --env-file n8n/.env -f n8n/compose.yaml exec -T n8n n8n import:workflow --input=/files/workflow.json
 if ($LASTEXITCODE -ne 0) { throw 'n8n workflow 匯入失敗。' }
-docker compose exec -T n8n n8n publish:workflow --id=shipping-demo-handoff
+docker compose --env-file n8n/.env -f n8n/compose.yaml exec -T n8n n8n publish:workflow --id=shipping-demo-handoff
 if ($LASTEXITCODE -ne 0) { throw 'n8n workflow 發布失敗。' }
 
 docker compose exec -T ollama ollama pull bge-m3

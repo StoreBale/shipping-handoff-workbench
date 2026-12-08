@@ -25,13 +25,13 @@ powershell -ExecutionPolicy Bypass -File .\setup.ps1
 powershell -ExecutionPolicy Bypass -File .\setup_services.ps1
 ```
 
-建立僅綁定 localhost 的 Qdrant、n8n、Ollama，隨機產生 `.env` 的機密、匯入並發布帶 Header Auth 的 workflow、下載 bge-m3 與 qwen3:1.7b，再索引 SOP。此指令明確切換 `.streamlit/secrets.toml` 為本機設定，舊檔先備份到被 Git 排除的 `data/local-services/`。首次需下載數 GB 容器映像及約 2.6 GB 模型，時間依網路而定；之後快取與資料保存在 Docker volumes。
+建立僅綁定 localhost 的 Qdrant、Ollama，以及獨立 Compose 專案的 n8n；產生 `.env` 與 `n8n/.env` 的機密、匯入並發布帶 Header Auth 的 workflow、下載 bge-m3 與 qwen3:1.7b，再索引 SOP。此指令明確切換 `.streamlit/secrets.toml` 為本機設定，舊檔先備份到被 Git 排除的 `data/local-services/`。首次需下載數 GB 容器映像及約 2.6 GB 模型，時間依網路而定；之後快取與資料保存在 Docker volumes。
 
 網站 http://127.0.0.1:8501 、n8n 管理介面 http://127.0.0.1:5678 、Qdrant http://127.0.0.1:6333 、Ollama http://127.0.0.1:11434 。n8n 首次開管理介面需自行設定本機 owner 帳號，這不影響已配置的 Header Auth Webhook。用網站「檢查服務連線」確認實際狀態；n8n 會實際送零筆模擬資料測認證，不只檢查 URL 是否填寫。
 
-n8n 與 PyCharm 分開運行。日常只開 n8n，可雙擊 `start_n8n.cmd`；不要為了啟動而重跑會匯入範本的建置腳本。容器、自動啟動、資料保存與 workflow 管理見 [n8n Docker 說明](docs/N8N_DOCKER.md)。
+n8n 在 Docker Desktop 中位於獨立的 `n8n-automation` 群組，容器名為 `n8n`，與 `shipping-handoff` 工作台群組分開。日常只開 n8n，可雙擊 `start_n8n.cmd`；不要為了啟動而重跑會匯入範本的建置腳本。容器、自動啟動、資料保存與 workflow 管理見 [n8n Docker 說明](docs/N8N_DOCKER.md)。
 
-停止服務：`docker compose --profile local-rag stop`；再次啟動：`docker compose --profile local-rag up -d`。不要使用 `down -v`，會刪除本專案保存的 SOP 向量、workflow 與模型。此 Compose 是 localhost 開發環境，n8n 使用 HTTP cookie 設定，不可直接拿去做公開部署。
+停止工作台：`docker compose --profile local-rag stop`；再次啟動：`docker compose --profile local-rag up -d`，這些指令不包含 n8n。n8n 改用 `start_n8n.cmd` 獨立啟動，資料保存在外部 volume `n8n_automation_data`。工作台不要使用 `down -v`，會刪除其 SOP 向量與模型。這些是 localhost 開發設定，n8n 使用 HTTP cookie，不可直接拿去做公開部署。
 
 1. 「匯入訂單」→ 上午模擬資料 → 載入本次模擬快照 → 看預覽 → 確認寫入 SQLite。
 2. 「今日待處理」→ 看已逾期／即將逾期、收件異常與門市交寄；可依賣場、物流及類型篩選。

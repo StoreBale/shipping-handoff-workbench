@@ -40,6 +40,14 @@ GitHub Actions 執行相同不需金鑰的測試：[最新 main 執行結果](ht
 
 ## 真實本機服務已驗證
 
+### n8n 獨立管理驗收
+
+2026-12-09 已將 n8n 從 `shipping-handoff` 移至獨立的 `n8n-automation` Compose 專案，容器名 `n8n`。停止來源後先備份，將全部資料離線複製到外部 volume `n8n_automation_data`，並核對所有檔案內容相同；原 volume 與私有遷移備份保留。帳號設定狀態和既有 Header Auth Webhook 驗證通過，未重新匯入使用者 workflow。
+
+實際停止工作台 Qdrant／Ollama 時，n8n 容器保持運行、啟動時間未改變、Webhook 零筆回傳正常，最後已恢復原本運作的工作台服務。證據：[`eval/results-n8n-isolation.json`](../eval/results-n8n-isolation.json)。
+
+遷移首輪曾因 healthz 先於管理 API 就緒而自動恢復原容器；補上完整 API 就緒檢查後完成切換，沒有刪除來源資料。
+
 Qdrant v1.20.3、n8n 3.5.4、Ollama 0.40.21。Compose 固定到已測映像 digest；綁定 localhost，使用專案獨立 volumes 與隨機後端憑證。Ollama 限制單一模型、單一推論、4 CPU、6 GB 記憶體。
 
 | 真實介接 | 證據 |
