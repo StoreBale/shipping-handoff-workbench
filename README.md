@@ -29,6 +29,8 @@ powershell -ExecutionPolicy Bypass -File .\setup_services.ps1
 
 網站 http://127.0.0.1:8501 、n8n 管理介面 http://127.0.0.1:5678 、Qdrant http://127.0.0.1:6333 、Ollama http://127.0.0.1:11434 。n8n 首次開管理介面需自行設定本機 owner 帳號，這不影響已配置的 Header Auth Webhook。用網站「檢查服務連線」確認實際狀態；n8n 會實際送零筆模擬資料測認證，不只檢查 URL 是否填寫。
 
+n8n 與 PyCharm 分開運行。日常只開 n8n，可雙擊 `start_n8n.cmd`；不要為了啟動而重跑會匯入範本的建置腳本。容器、自動啟動、資料保存與 workflow 管理見 [n8n Docker 說明](docs/N8N_DOCKER.md)。
+
 停止服務：`docker compose --profile local-rag stop`；再次啟動：`docker compose --profile local-rag up -d`。不要使用 `down -v`，會刪除本專案保存的 SOP 向量、workflow 與模型。此 Compose 是 localhost 開發環境，n8n 使用 HTTP cookie 設定，不可直接拿去做公開部署。
 
 1. 「匯入訂單」→ 上午模擬資料 → 載入本次模擬快照 → 看預覽 → 確認寫入 SQLite。
