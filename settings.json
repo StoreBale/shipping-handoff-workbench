@@ -1,0 +1,14 @@
+{
+  "demo_setting": "急單門檻 2 小時為示範設定；收件時段為自訂作業設定",
+  "urgent_hours": 2,
+  "logistics": {
+    "新竹物流": {"mode": "pickup", "pickup_start": "14:00", "pickup_end": "16:00"},
+    "蝦皮店到家": {"mode": "pickup", "pickup_start": "14:00", "pickup_end": "16:00"},
+    "隔日到貨": {"mode": "pickup", "pickup_start": "13:00", "pickup_end": "15:00"},
+    "7-11": {"mode": "store"},
+    "全家": {"mode": "store"},
+    "萊爾富": {"mode": "store"},
+    "蝦皮店到店": {"mode": "store"}
+  },
+  "overrides": []
+}

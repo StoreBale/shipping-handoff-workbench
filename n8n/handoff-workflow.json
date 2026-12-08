@@ -1,0 +1,84 @@
+{
+  "name": "模擬出貨異常交班",
+  "nodes": [
+    {
+      "id": "webhook",
+      "name": "Handoff Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "shipping-handoff-demo",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "shipping-handoff",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      }
+    },
+    {
+      "id": "group",
+      "name": "Validate and Group",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// n8n Code node: Run Once for All Items。此檔與 workflow 中的 jsCode 相同。\nconst body = $input.first().json.body;\nfunction error(message) {\n  return [{json: {status: 400, error: message}}];\n}\nif (!body || body.simulated !== true || !Array.isArray(body.orders) ||\n    typeof body.generated_at !== 'string' || Number.isNaN(Date.parse(body.generated_at))) {\n  return error('需要 simulated=true、generated_at 與 orders 陣列');\n}\nconst required = ['platform', 'shop', 'order_id', 'package_id', 'logistics', 'category', 'reason', 'next_step', 'internal_status'];\nconst groups = new Map();\nconst seen = new Set();\nfor (const row of body.orders) {\n  if (!row || required.some(k => typeof row[k] !== 'string' || !row[k].trim()) ||\n      !row.order_id.startsWith('DEMO-') || !['待確認', '處理中'].includes(row.internal_status) ||\n      typeof row.deadline !== 'string' || (row.deadline && Number.isNaN(Date.parse(row.deadline))) || typeof row.note !== 'string') {\n    return error('訂單必要欄位、模擬編號、時間或交班狀態不正確');\n  }\n  const id = JSON.stringify([row.platform, row.shop, row.order_id, row.package_id]);\n  if (seen.has(id)) return error('重複包裹識別碼');\n  seen.add(id);\n  const key = JSON.stringify([row.shop, row.category]);\n  if (!groups.has(key)) groups.set(key, {shop: row.shop, category: row.category, count: 0, orders: []});\n  // 白名單輸出，避免其他來源欄位流出。\n  const safe = Object.fromEntries([...required, 'deadline', 'effective_deadline', 'note'].map(k => [k, row[k] || '']));\n  groups.get(key).orders.push(safe);\n  groups.get(key).count++;\n}\nconst generated = new Date(Date.now() + 8 * 3600000).toISOString().replace('Z', '+08:00');\nreturn [{json: {status: 200, count: body.orders.length, groups: [...groups.values()], generated_at: generated}}];\n"
+      }
+    },
+    {
+      "id": "respond",
+      "name": "Respond",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        520,
+        0
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {
+          "responseCode": "={{ $json.status }}"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Handoff Webhook": {
+      "main": [
+        [
+          {
+            "node": "Validate and Group",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate and Group": {
+      "main": [
+        [
+          {
+            "node": "Respond",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "pinData": {},
+  "tags": []
+}

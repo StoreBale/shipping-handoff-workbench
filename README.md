@@ -1,0 +1,124 @@
+# 出貨交接與異常工作台
+
+以三個自製賣場、七種物流模擬多賣場出貨與班別交接。此作品將訂單事實、可查核規則、SOP 檢索及交班自動化分開，讓 AI 僅整理適用原文。名稱與資料皆為中性模擬，不代表任何公司或物流商的正式流程，也未整合真實賣場 API。
+
+## 立即操作
+
+已安裝本專案套件的 Windows：雙擊 `start_demo.cmd`，瀏覽器開啟 http://127.0.0.1:8501 。目前開發機使用 Python 3.13.6 及 Streamlit 1.64.0；實際驗證版本見 `docs/TEST_RESULTS.md`。
+
+新電腦第一次安裝（需連線）：
+
+```powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\python -m pip install -r requirements.txt
+.\.venv\Scripts\python -m streamlit run main.py
+```
+
+若使用 venv，可改以該環境的 Python 啟動；`start_demo.cmd` 優先使用已完成安裝的 `.venv`，否則使用系統 Python 3.13。
+
+1. 「匯入訂單」→ 上午模擬資料 → 載入本次模擬快照 → 看預覽 → 確認寫入 SQLite。
+2. 「今日待處理」→ 看已逾期／即將逾期、收件異常與門市交寄；可依賣場、物流及類型篩選。
+3. 「訂單與交班」→ 選包裹 → 記錄處理中與下一步 → 儲存交班紀錄。
+4. 再匯入下午補抓：應新增 1、更新 1、略過 3、錯誤 0；原來交班紀錄保留。重複匯入上午檔不增加訂單。
+5. 「SOP 查詢」→ 查 `DEMO-001` 的「包裹已備好但物流沒來收」；再清空訂單、選晴日館／7-11 比較不同作法。`DEMO-002` 有兩包，須填 P1 或 P2。
+6. 「交班清單」→ 本機預覽 → 產生異常交班清單 → 人工確認 → 匯出 CSV 與通知草稿。
+
+模擬資料以當天日期生成；`DEMO-001` 預約前一天收件，可穩定展示收件逾時；`DEMO-003` 為已逾期，`DEMO-002/P1` 為 45 分鐘後到期。完成交接或取消的包裹排除待出貨；內部結案也會關閉待辦，但訂單明細仍保留原始證據。
+
+## 程式導讀與規則對應
+
+| 檔案 | 業務問題與責任 |
+|---|---|
+| `main.py` | 六頁 Streamlit 操作：今日待辦、匯入、交班、SOP、清單、設定 |
+| `core.py` | SQLite、交易式匯入預覽、複合唯一鍵、來源更新順序、獨立交班歷史；`judge()` 集中判斷 |
+| `settings.json` / `validation.py` | 物流方式、當次收件時段、急單門檻、賣場物流覆寫及格式檢查 |
+| `demo.py` / `mock_api.py` | 三賣場上午／下午自製模擬來源 |
+| `rag.py` / `sops/` | Markdown 步驟切段、固定 UUID、有效版本、真實向量索引及有原文引用的回答 |
+| `services.py` / `n8n/` | Header Auth、HTTP 逾時、回傳驗證、分組 workflow 與本機預覽 |
+| `tests/` | 不需真實金鑰的驗收測試、Streamlit AppTest、實際 Code 節點 JS 測試 |
+
+所有時間解讀與顯示以 Asia/Taipei 為準。來源狀態文字與 `prepared_at`、`label_printed_at`、`arranged_at`、`collected_at`、`dropped_at` 分開；只有交寄／收件證據且無資料矛盾，才顯示完成交接。公司收件要已備貨、當次時段已結束且無收件證據，才標記待確認收件；時段內為等待收件，日期或時段不足為時段待確認。門市物流已備貨未交寄則列待門市交寄。缺截止時間顯示期限待確認；狀態矛盾、必要欄位缺漏、物流未對照皆列明原因。取消且證據矛盾另列確認，不放入待出貨。
+
+唯一鍵是平台＋賣場＋訂單＋包裹。相同或較舊來源時間略過；相同時間但內容不同顯示待確認，不自行選擇來源。缺唯一鍵無法歸戶，留在匯入錯誤／待確認清單；不建立猜測包裹。新快照為完整作業快照，但空白時間不自動撤銷既有備貨／交接證據。交班歷史另外 append，不受來源匯入覆蓋。
+
+### 作業設定
+
+預設新竹物流、蝦皮店到家、隔日到貨為公司收件，其餘指定物流為門市交寄，都是**專案示範設定**。急單門檻預設兩小時；「規則設定」可套用本次工作階段並下載設定，替換 `settings.json` 後隨 Git 部署。優先順序為物流對照，再以賣場＋物流覆寫。例：
+
+```json
+{"shop":"晴日館","logistics":"新竹物流","urgent_hours":3,"pickup_start":"13:00","pickup_end":"15:00","deadline_time":"17:00"}
+```
+
+放入 `overrides` 陣列。`deadline_time` 選填，僅覆寫來源截止日期的時分；原始 deadline 保留，介面分別顯示來源及判斷使用時間。缺截止日期不推算。收件時段限同日，當次日期由包裹 `pickup_date` 提供。設定需由實際作業窗口確認後才適用於內部試用。
+
+### CSV 與模擬 API
+
+CSV 範例：`samples/morning.csv`、`samples/afternoon.csv`；完整欄位說明：[`samples/FIELDS.md`](samples/FIELDS.md)。固定檔案保留建立時日期，若要每天展示，使用網頁當日下載或執行 `py -3.13 demo.py` 重新生成。未知欄位不保存。
+
+```powershell
+py -3.13 mock_api.py
+# 第二個終端啟動 Streamlit；選擇匯入訂單 → 模擬 API
+# GET http://127.0.0.1:8765/orders?batch=morning
+# GET http://127.0.0.1:8765/orders?batch=afternoon
+```
+
+模擬 API 固定綁定 localhost，公開網站可用內建模擬資料或 CSV；Cloud 不能讀取你筆電的 localhost API。可於後端設定 `MOCK_API_URL` 指向受控模擬服務。
+
+## 真實 RAG 設定與 SOP 更新
+
+連線功能已實作，未提供憑證時不會假裝完成。UI 選擇真實查詢時才呼叫 OpenAI Embeddings、Qdrant 和 Responses API。離線關鍵字查詢標示為本機文件模式，並非向量 RAG。
+
+1. 建立 OpenAI API key 與 Qdrant collection 所在的服務。Qdrant 可用本機 Docker 或雲端；本機例：`docker run -p 6333:6333 -v qdrant_storage:/qdrant/storage qdrant/qdrant`。
+2. 網頁：複製 `.streamlit/secrets.example.toml` 為 `.streamlit/secrets.toml`，填入 OPENAI_API_KEY、QDRANT_URL、QDRANT_API_KEY。真實金鑰檔已被 Git 排除。
+3. 索引 CLI 使用環境變數（不自動讀 Streamlit Secrets），在自己的 PowerShell 安全設定相同值後執行：
+
+```powershell
+$env:EMBEDDING_MODEL = "text-embedding-3-small"
+$env:QDRANT_URL = "http://localhost:6333"
+# OPENAI_API_KEY / QDRANT_API_KEY 請於本機設定，勿寫進 Git 或截圖
+py -3.13 rag.py index
+```
+
+4. 在 UI 勾選真實查詢；成功時檢索資訊顯示實際使用的條件、文件、版本、原文及向量分數。ANSWER_MODEL 預設 gpt-4.1-mini，可在後端改為有存取權限的模型。
+
+SOP 前置 metadata 使用 JSON（包在 `---` 中），包含文件 ID、標題、版本、賣場、物流、作業方式、適用訂單狀態、生效起迄時間。`*` 是明確標註的通用範圍。以標題和編號步驟切段，每段保留原文、章節、檔案來源及位置；文件 ID＋版本＋章節＋步驟位置生成固定 UUID，重跑為 upsert。文件與問題一律呼叫同一 EMBEDDING_MODEL，模型名稱的雜湊決定 collection 名稱，避免混用向量。
+
+查詢訂單先由 SQLite 找唯一包裹；多包或跨平台同號先要求補充資訊。不帶編號時必須指定賣場和物流。先篩選 published、目前生效、賣場、物流、模式及訂單狀態，再將符合的固定段落 ID 放入 Qdrant filter。專用段落優先，同文件兩個有效版本重疊時要求人工確認。查詢收到的 payload 必須與本機現行 SOP 一致，避免修改文件卻忘記重新索引時引用舊文。
+
+更新 SOP：新增版本檔、設定舊版 effective_to 與新版 effective_from（結束時間不含當刻）、更新 Git，使用**與部署相同模型及 Qdrant 位置**重新執行 `rag.py index`，再驗證新舊版本查詢。舊點不自動刪除，但不在本機有效 ID 清單中的點不可能被本程式引用。`RAG_MIN_SCORE=0.35` 是示範門檻，正式試用需以實際問題集校準。沒有適用段落不呼叫模型，顯示找不到適用的 SOP；服務失敗標明狀態並回本機文件查詢；模型失敗仍顯示原文。模型摘要始終需人員對照原文，不作為訂單事實或交接證據。
+
+## n8n 異常交班
+
+1. 匯入 [`n8n/handoff-workflow.json`](n8n/handoff-workflow.json)。流程為 Webhook → Validate and Group → Respond。
+2. Webhook authentication 保持 Header Auth，建立 Header Auth credential：Name `X-Workbench-Key`，Value 為自行產生的長隨機值；為 Webhook 節點選取該 credential。JSON 不含憑證，未綁定時不能正常接受請求。
+3. 啟用／Publish workflow，複製 Production URL。測試時可暫用 Test URL，且 n8n 要在 listen 狀態。
+4. 在後端 Secrets 設定 `N8N_WEBHOOK_URL` 及 `N8N_HEADER_TOKEN`（與 credential Value 相同）。遠端必須 HTTPS；localhost 可 HTTP。
+5. UI 選 n8n Webhook → 產生異常交班清單。Python 傳送已由規則判斷的未取消、未結案待辦；n8n 只驗證欄位、去重檢查及按賣場／類型分組，不重新猜測物流狀態。回傳 count、groups、generated_at；零筆回傳 0 及空 groups。欄位錯誤 HTTP 400，未授權由 n8n Header Auth 拒絕。Python 最長等待 20 秒，逾時清除舊結果並顯示錯誤。
+6. 人員確認回傳結果，匯出 CSV 及通知草稿；本作品不自動發信。若 workflow Code 有變更，修改 `n8n/group.js`，執行 `py -3.13 n8n/build_workflow.py` 後重新匯入。
+
+### 未來 09:00 排程
+
+本交付不建立排程。在可持續運作且時區為 Asia/Taipei 的 n8n 加 Schedule Trigger，09:00 先取得**當天來源資料**，交給常駐的 Python 工作服務匯入同一個持久資料庫、執行相同 `core.py` 規則，再進入分組流程。尚需建立有身分驗證的來源與 Python 服務；不要直接從 n8n 重寫判斷，也不要只讀昨天 CSV。若來源日期或各賣場最後同步日期不是當天，回傳「資料尚未更新」，不能將零筆誤當正常。Streamlit Cloud 的互動程式與面試筆電皆不保證 09:00 持續運作，不適合作為排程主機。
+
+## GitHub 與 Streamlit Community Cloud
+
+GitHub Actions 位於 `.github/workflows/tests.yml`，使用 Python 3.13，不需要任何真實服務金鑰；執行 pytest 與 Streamlit AppTest。Node 可用時也會執行 workflow 的實際 Code 節點；若無 Node 會標示 skip。
+
+首次部署需使用者完成：
+
+1. 登入 Streamlit Community Cloud，授權存取此 GitHub repo。
+2. Create app → 選 repo、**main** 分支、`main.py`；Advanced settings 選 Python 3.13。
+3. Secrets 預設 `APP_MODE="public_demo"`。需要真實服務才填上範例中的金鑰與 URL；不要把金鑰貼進公開討論或程式碼。
+4. Deploy，確認六頁可操作，再執行上面的展示步驟。之後 push 到 main，Cloud 會依連結分支更新，Actions 同時跑測試。SOP 更新要另外執行向量重新索引，不是只 push 就完成。
+
+參考：[Streamlit 部署與 Secrets](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app)、[OpenAI Embeddings](https://developers.openai.com/api/reference/resources/embeddings/methods/create)、[Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create)、[Qdrant Query](https://api.qdrant.tech/api-reference/search/query-points/)、[n8n Webhook](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook/)。這些為技術介接參考；SOP 與業務流程均為自製。
+
+## 公開展示、內部試用與離線筆電
+
+公開模式只接受 DEMO- 模擬編號，每個瀏覽器 session 使用獨立暫存 SQLite，刷新工作階段可能重置；非永久保存。名稱、電話、地址沒有資料庫欄位；CSV 未知欄位會捨棄，但請在上傳前移除個資，不在備註填個資。公開網址不能連到內部真實資料或具有真實資料權限的 Webhook。
+
+內部試用必須部署於有 SSO、VPN 或反向代理限制存取的環境，APP_MODE 設為 internal，DATABASE_PATH 指向可持久化磁碟。本程式尚未實作登入與角色權限，不能裸露公開網址作正式系統。正式試用前與窗口確認訂單來源、平台／賣場／物流對照、來源時間品質、結案權限及證據撤銷流程。備份使用 SQLite backup API 或停機一致性備份，並測試還原；多人高併發使用時評估資料庫遷移。Cloud 暫存磁碟不作正式資料庫。
+
+筆電面試前安裝 Python 3.13 及套件、複製整份專案，實際斷網跑一次。離線仍可匯入內建資料／CSV、SQLite 查單、Python 規則、交班及本機 SOP 原文；不要勾選真實 RAG 或 n8n。可準備安裝包：在**相同 Windows 架構與 Python 版本**先執行 `python -m pip download -r requirements.txt -d wheelhouse`，筆電用 `python -m pip install --no-index --find-links wheelhouse -r requirements.txt`。wheelhouse 不提交 Git。開發機的 `.venv` 不可直接複製到另一台電腦當安裝方式。
+
+測試狀態見 [`docs/TEST_RESULTS.md`](docs/TEST_RESULTS.md)，三分鐘面試稿見 [`docs/INTERVIEW.md`](docs/INTERVIEW.md)。

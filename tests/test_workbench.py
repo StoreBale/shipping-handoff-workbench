@@ -1,0 +1,212 @@
+from datetime import datetime, timedelta
+from unittest.mock import patch
+import json
+from pathlib import Path
+import pytest
+import requests
+from core import (TZ, add_note, connect, history, import_rows, judge, load_settings,
+                  orders, worklist)
+from demo import demo_rows
+from rag import applicable, ask, context, documents, remote_search
+from services import handoff_payload, local_handoff, send_handoff
+
+AT = datetime(2026, 12, 8, 17, tzinfo=TZ)
+
+
+@pytest.fixture
+def db(tmp_path):
+    conn = connect(tmp_path / "test.db")
+    yield conn
+    conn.close()
+
+
+def test_preview_duplicate_old_and_notes(db):
+    rows = demo_rows(at=AT)
+    preview, _ = import_rows(db, rows)
+    assert preview["新增"] == 13 and not orders(db)
+    assert import_rows(db, rows, True)[0]["新增"] == 13
+    add_note(db, orders(db)[1]["id"], "處理中", "聯絡物流")
+    assert import_rows(db, rows, True)[0]["略過"] == 13
+    counts, _ = import_rows(db, demo_rows("afternoon", AT), True)
+    assert counts == {"新增": 1, "更新": 1, "略過": 3, "錯誤": 0}
+    updated = [r for r in orders(db) if r["order_id"] == "DEMO-002" and r["package_id"] == "P1"][0]
+    assert updated["source_status"] == "已交寄"
+    assert history(db, updated["id"])[0]["note"] == "聯絡物流"
+    assert len([r for r in orders(db) if r["order_id"] == "DEMO-002"]) == 2
+
+
+def test_in_file_duplicate(db):
+    row = demo_rows(at=AT)[0]
+    assert import_rows(db, [row, row])[0] == {"新增": 1, "更新": 0, "略過": 1, "錯誤": 0}
+    assert orders(db) == []
+
+
+def test_missing_fields_and_bad_time(db):
+    row = demo_rows(at=AT)[0]
+    counts, details = import_rows(db, [dict(row, package_id=""), dict(row, deadline="bad")], True)
+    assert counts["錯誤"] == 2 and "待確認" in details[0]["原因"]
+    import_rows(db, [dict(row, logistics="", source_updated_at="")], True)
+    assert judge(orders(db)[0], load_settings(), AT)["category"] == "交接資料不足"
+
+
+def test_rule_evidence_pickup_store_and_cancel():
+    settings = load_settings()
+    row = demo_rows(at=AT)[0]
+    assert judge(row, settings, AT)["category"] == "待確認物流收件"
+    today = dict(row, pickup_date="2026-12-08")
+    assert judge(today, settings, AT.replace(hour=15))["category"] == "等待收件"
+    assert judge(dict(today, pickup_date=""), settings, AT)["category"] == "時段待確認"
+    store = dict(row, logistics="7-11", deadline=(AT+timedelta(hours=1)).isoformat())
+    result = judge(store, settings, AT)
+    assert result["category"] == "待門市交寄" and result["urgency"] == "即將逾期"
+    assert judge(dict(store, deadline=""), settings, AT)["urgency"] == "期限待確認"
+    assert judge(dict(store, source_status="已交寄"), settings, AT)["category"] == "交接資料不足"
+    assert judge(dict(store, dropped_at=AT.isoformat()), settings, AT)["category"] == "已完成交接"
+    assert judge(dict(store, arranged_at=AT.isoformat(), label_printed_at=AT.isoformat()), settings, AT)["pending"]
+    assert not judge(dict(store, source_status="已取消"), settings, AT)["pending"]
+    assert judge(dict(store, collected_at=AT.isoformat()), settings, AT)["category"] == "交接資料不足"
+
+
+def test_future_and_ordering_evidence():
+    row = demo_rows(at=AT)[1]
+    assert "在未來" in judge(dict(row, dropped_at=(AT+timedelta(hours=1)).isoformat()), load_settings(), AT)["reason"]
+    assert "早於備貨" in judge(dict(row, dropped_at="2026-12-08T07:00:00+08:00"), load_settings(), AT)["reason"]
+
+
+def test_shop_logistics_override():
+    row = demo_rows(at=AT)[1]
+    settings = load_settings()
+    settings["overrides"] = [{"shop": row["shop"], "logistics": row["logistics"], "urgent_hours": 0}]
+    assert judge(row, settings, AT)["urgency"] == "一般"
+    settings["overrides"][0]["deadline_time"] = "16:00"
+    result = judge(row, settings, AT)
+    assert result["urgency"] == "已逾期" and result["deadline"] == row["deadline"]
+    assert "16:00" in result["effective_deadline"]
+    assert judge(dict(row, deadline=""), settings, AT)["urgency"] == "期限待確認"
+
+
+def test_rag_logistics_versions_and_special_sop(db):
+    import_rows(db, demo_rows(at=AT), True)
+    settings = load_settings()
+    pickup = ask(db, "包裹備好但物流沒來收", settings, order_id="DEMO-001")
+    store = ask(db, "包裹備好但物流沒來收", settings, shop="晴日館", logistics="7-11")
+    assert pickup["hits"][0]["document_id"] == "hsinchu"
+    assert any(h["document_id"] == "store" for h in store["hits"])
+    assert not any(h["document_id"] == "pickup" for h in store["hits"])
+    assert all(h["version"] == "2.0" for h in pickup["hits"] if h["document_id"] == "pickup")
+    assert ask(db, "火星量子退款", settings, order_id="DEMO-001")["answer"] == "找不到適用的 SOP"
+    with pytest.raises(ValueError, match="多筆"):
+        context(db, "DEMO-002")
+    with pytest.raises(ValueError, match="找不到"):
+        context(db, "DEMO-999")
+    with pytest.raises(ValueError, match="同時選擇"):
+        context(db, "")
+
+
+def test_version_conflict():
+    chunks = documents()
+    one = next(c for c in chunks if c["document_id"] == "pickup" and c["version"] == "2.0")
+    with pytest.raises(ValueError, match="衝突"):
+        applicable([one, dict(one, version="3.0")], {"shop": "晴日館", "logistics": "新竹物流", "mode": "pickup", "source_status": "已備貨"}, AT)
+    assert len({c["id"] for c in chunks}) == len(chunks)
+    assert documents() == chunks
+
+
+def test_rag_offline_fallback(db):
+    import_rows(db, demo_rows(at=AT), True)
+    with patch("rag.remote_search", side_effect=RuntimeError("測試服務中斷")):
+        result = ask(db, "物流沒來收", load_settings(), order_id="DEMO-001", online=True)
+    assert "已改本機" in result["status"] and result["hits"]
+
+
+def test_qdrant_filters_and_stale_text():
+    candidate = documents()[0]
+    with patch("rag.embed", return_value=[[0.1]]), patch("rag.qdrant", return_value={"result": {"points": [{"id": candidate["id"], "score": 0.8, "payload": dict(candidate, text="舊原文")}]}}) as call:
+        assert remote_search("交班", [candidate]) == []
+        assert call.call_args.args[2]["filter"]["must"][0]["match"]["any"] == [candidate["id"]]
+
+
+def test_n8n_zero_and_timeout():
+    empty = {"simulated": True, "orders": []}
+    with patch.dict("os.environ", {"N8N_WEBHOOK_URL": "http://localhost/test", "N8N_HEADER_TOKEN": "test"}):
+        with patch("services.requests.request") as http:
+            http.return_value.json.return_value = local_handoff(empty)
+            assert send_handoff(empty)["count"] == 0
+            assert http.call_args.kwargs["headers"]["X-Workbench-Key"] == "test"
+        with patch("services.requests.request", side_effect=requests.Timeout):
+            with pytest.raises(RuntimeError, match="逾時"):
+                send_handoff(empty)
+        with patch("services.request", return_value={"count": 1, "groups": [], "generated_at": "today"}):
+            with pytest.raises(RuntimeError, match="不符"):
+                send_handoff(empty)
+
+
+def test_handoff_grouping_close_and_cancel(db):
+    import_rows(db, demo_rows(at=AT), True)
+    rows = worklist(db, load_settings(), AT)
+    pending = [r for r in rows if r["pending"] and not r["cancelled"]]
+    add_note(db, pending[0]["id"], "已結案", "主管確認")
+    payload = handoff_payload(worklist(db, load_settings(), AT))
+    result = local_handoff(payload)
+    assert result["count"] == len(pending) - 1
+    assert sum(g["count"] for g in result["groups"]) == result["count"]
+    assert result["generated_at"].endswith("+08:00")
+
+
+def test_streamlit_pages():
+    from streamlit.testing.v1 import AppTest
+    app = AppTest.from_file(str(Path(__file__).parents[1] / "main.py"), default_timeout=20).run()
+    assert not app.exception
+    for page in ["匯入訂單", "訂單與交班", "SOP 查詢", "交班清單", "規則設定", "今日待處理"]:
+        app.sidebar.radio[0].set_value(page).run()
+        assert not app.exception, page
+
+
+def test_streamlit_import_and_handoff():
+    from streamlit.testing.v1 import AppTest
+    app = AppTest.from_file(str(Path(__file__).parents[1] / "main.py"), default_timeout=20).run()
+    app.sidebar.radio[0].set_value("匯入訂單").run()
+    next(b for b in app.button if b.label == "載入本次模擬快照").click().run()
+    next(b for b in app.button if b.label == "確認寫入 SQLite").click().run()
+    assert not app.exception
+    app.sidebar.radio[0].set_value("今日待處理").run()
+    assert int(app.metric[0].value) > 0
+    app.sidebar.radio[0].set_value("交班清單").run()
+    next(b for b in app.button if b.label == "產生異常交班清單").click().run()
+    assert app.success and not app.exception
+
+
+def test_settings_validation():
+    from validation import validate_settings
+    settings = load_settings()
+    validate_settings(settings)
+    with pytest.raises(ValueError):
+        validate_settings(dict(settings, urgent_hours=-1))
+    settings["logistics"]["新竹物流"]["pickup_end"] = "12:00"
+    with pytest.raises(ValueError, match="早於"):
+        validate_settings(settings)
+
+
+def test_equal_timestamp_conflict(db):
+    row = demo_rows(at=AT)[0]
+    import_rows(db, [row], True)
+    counts, details = import_rows(db, [dict(row, source_status="不同來源")], True)
+    assert counts["略過"] == 1 and "內容不同" in details[0]["原因"]
+    assert orders(db)[0]["source_status"] == row["source_status"]
+
+
+def test_mock_api_http():
+    from http.server import HTTPServer
+    from threading import Thread
+    from mock_api import Handler
+    server = HTTPServer(("127.0.0.1", 0), Handler)
+    thread = Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        response = requests.get(f"http://127.0.0.1:{server.server_port}/orders?batch=afternoon", timeout=5)
+        assert response.status_code == 200
+        assert response.json()["simulated"] and len(response.json()["orders"]) == 5
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join()
