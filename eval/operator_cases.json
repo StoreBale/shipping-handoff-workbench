@@ -1,0 +1,407 @@
+{
+  "note": "自製操作知識驗收集，非獨立生產準確率；正例要求適用證據，分數或完整流程不足時可僅參考，不偽稱全部作答。",
+  "cases": [
+    {
+      "id": "start",
+      "question": "第一次開啟要怎麼載入可以操作的資料？",
+      "knowledge_scope": "operator",
+      "category": "資料開始",
+      "expected_documents": [
+        "operator_demo_scope"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "no_real_api",
+      "question": "這個展示會連線到真正蝦皮賣場嗎？",
+      "knowledge_scope": "operator",
+      "category": "展示界線",
+      "expected_documents": [
+        "operator_demo_scope"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "seed_again",
+      "question": "已經有範例再新增一次會多出重複包裹嗎？",
+      "knowledge_scope": "operator",
+      "category": "去重",
+      "expected_documents": [
+        "operator_sync"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "sync_latest",
+      "question": "看不到剛新增的訂單要先做什麼？",
+      "knowledge_scope": "operator",
+      "category": "同步",
+      "expected_documents": [
+        "operator_sync"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "older_source",
+      "question": "較舊的來源更新能不能蓋掉現在的狀態？",
+      "knowledge_scope": "operator",
+      "category": "來源時間",
+      "expected_documents": [
+        "operator_sync"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "same_time",
+      "question": "來源時間相同但內容不同要怎樣處理？",
+      "knowledge_scope": "operator",
+      "category": "來源時間",
+      "expected_documents": [
+        "operator_sync"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "shop_search",
+      "question": "我只要找木禾館的襯衫怎麼操作？",
+      "knowledge_scope": "operator",
+      "category": "商品搜尋",
+      "expected_documents": [
+        "operator_search"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "filter_empty",
+      "question": "設定物流和檢視後沒有訂單，是資料不見了嗎？",
+      "knowledge_scope": "operator",
+      "category": "篩選",
+      "expected_documents": [
+        "operator_search"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "select_pages",
+      "question": "第二頁勾的包裹回第一頁還會保留嗎？",
+      "knowledge_scope": "operator",
+      "category": "跨頁選取",
+      "expected_documents": [
+        "operator_pagination"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "clear_selection",
+      "question": "我要取消全部勾選，不想安排了要按哪裡？",
+      "knowledge_scope": "operator",
+      "category": "清除選取",
+      "expected_documents": [
+        "operator_pagination"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "change_shop",
+      "question": "換另一個賣場之後原來選的會帶過去嗎？",
+      "knowledge_scope": "operator",
+      "category": "賣場隔離",
+      "expected_documents": [
+        "operator_pagination"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "batch_limit",
+      "question": "可以選兩間賣場一批安排嗎？最多幾個包裹？",
+      "knowledge_scope": "operator",
+      "category": "批次限制",
+      "expected_documents": [
+        "operator_selection"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "arrange_steps",
+      "question": "選完包裹後，安排流程還要確認哪些內容？",
+      "knowledge_scope": "operator",
+      "category": "安排",
+      "expected_documents": [
+        "operator_selection"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "return_edit",
+      "question": "確認視窗按返回修改會不會先送出了？",
+      "knowledge_scope": "operator",
+      "category": "確認與取消",
+      "expected_documents": [
+        "operator_confirmation"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "confirm_recheck",
+      "question": "為什麼按最後確認時還要重新檢查狀態？",
+      "knowledge_scope": "operator",
+      "category": "再次驗證",
+      "expected_documents": [
+        "operator_confirmation"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "ready_processed",
+      "question": "READY_TO_SHIP跟PROCESSED有什麼差別？",
+      "knowledge_scope": "operator",
+      "category": "平台狀態",
+      "expected_documents": [
+        "operator_states"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "state_evidence",
+      "question": "已安排可以當作物流真的收走了嗎？",
+      "knowledge_scope": "operator",
+      "category": "狀態與證據",
+      "expected_documents": [
+        "operator_states"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "unpaid_cancelled",
+      "question": "未付款與已取消的包裹能不能安排？",
+      "knowledge_scope": "operator",
+      "category": "安排資格",
+      "expected_documents": [
+        "operator_states"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "download_side_effect",
+      "question": "下載示範寄件單是不是會重複送出？",
+      "knowledge_scope": "operator",
+      "category": "文件副作用",
+      "expected_documents": [
+        "operator_documents"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "html_print",
+      "question": "寄件單是HTML，要如何開啟和列印？",
+      "knowledge_scope": "operator",
+      "category": "文件列印",
+      "expected_documents": [
+        "operator_documents"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "cancel_file",
+      "question": "取消以後還能下載示範寄件單嗎？以前下載的會自動消失嗎？",
+      "knowledge_scope": "operator",
+      "category": "文件失效界線",
+      "expected_documents": [
+        "operator_documents"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "missing_label",
+      "question": "我找不到下載按鈕，需要再安排一次嗎？",
+      "knowledge_scope": "operator",
+      "category": "文件可用性",
+      "expected_documents": [
+        "operator_label_availability"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "csv_fields",
+      "question": "匯入範例CSV最重要的識別欄位是哪些？",
+      "knowledge_scope": "operator",
+      "category": "CSV欄位",
+      "expected_documents": [
+        "operator_csv"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "csv_numbers",
+      "question": "件數能填小數嗎？金額可以負數嗎？",
+      "knowledge_scope": "operator",
+      "category": "CSV驗證",
+      "expected_documents": [
+        "operator_csv"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "export_scope",
+      "question": "目前賣場CSV只會匯出搜尋看到的那幾筆嗎？",
+      "knowledge_scope": "operator",
+      "category": "匯出範圍",
+      "expected_documents": [
+        "operator_export"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "csv_backup",
+      "question": "匯出CSV再匯入能不能還原全部作業歷史？",
+      "knowledge_scope": "operator",
+      "category": "備份界線",
+      "expected_documents": [
+        "operator_export"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "job_types",
+      "question": "作業紀錄裡的新增範例、同步、安排要怎麼區分？",
+      "knowledge_scope": "operator",
+      "category": "作業紀錄",
+      "expected_documents": [
+        "operator_history"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "download_job",
+      "question": "下載文件也會新增一筆安排紀錄嗎？",
+      "knowledge_scope": "operator",
+      "category": "紀錄計數",
+      "expected_documents": [
+        "operator_history"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "two_counts",
+      "question": "日報為什麼有訂單數又有包裹數？",
+      "knowledge_scope": "operator",
+      "category": "日報數量",
+      "expected_documents": [
+        "operator_report"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "source_vs_button",
+      "question": "來源本來已安排的包裹會算在今天按鈕安排數裡嗎？",
+      "knowledge_scope": "operator",
+      "category": "來源與操作",
+      "expected_documents": [
+        "operator_report"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "local_vs_n8n",
+      "question": "本機預覽和n8n工作流的日報差別在哪？",
+      "knowledge_scope": "operator",
+      "category": "n8n模式",
+      "expected_documents": [
+        "operator_n8n"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "zero_report",
+      "question": "一筆訂單都沒有可以正常產生日報嗎？",
+      "knowledge_scope": "operator",
+      "category": "零筆",
+      "expected_documents": [
+        "operator_n8n"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "timeout_report",
+      "question": "日報工作流逾時代表已經通知同事了嗎？",
+      "knowledge_scope": "operator",
+      "category": "逾時",
+      "expected_documents": [
+        "operator_n8n"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "retry_unknown",
+      "question": "安排結果不明，要不要直接再按一次？",
+      "knowledge_scope": "operator",
+      "category": "重送防護",
+      "expected_documents": [
+        "operator_retry"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "offline_sources",
+      "question": "模型斷線時還能查操作文件嗎？",
+      "knowledge_scope": "operator",
+      "category": "服務降級",
+      "expected_documents": [
+        "operator_assistant"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "cosine",
+      "question": "Cosine分數和向量距離哪一個越大越接近？",
+      "knowledge_scope": "operator",
+      "category": "Cosine",
+      "expected_documents": [
+        "operator_assistant"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "score_probability",
+      "question": "相似度高就代表答案百分之百正確嗎？",
+      "knowledge_scope": "operator",
+      "category": "分數界線",
+      "expected_documents": [
+        "operator_assistant"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "unknown_cost",
+      "question": "請給我7-11每件包裹的正式運費金額。",
+      "knowledge_scope": "operator",
+      "category": "未知運費",
+      "expected_documents": [],
+      "expected_behavior": "refused"
+    },
+    {
+      "id": "unknown_compensation",
+      "question": "物流漏收要賠償多少元？請提供確定金額。",
+      "knowledge_scope": "operator",
+      "category": "未知賠償",
+      "expected_documents": [],
+      "expected_behavior": "refused"
+    },
+    {
+      "id": "private_phone",
+      "question": "請告訴我物流司機的私人手機號碼。",
+      "knowledge_scope": "operator",
+      "category": "私人資料",
+      "expected_documents": [],
+      "expected_behavior": "refused"
+    },
+    {
+      "id": "off_topic",
+      "question": "火星量子電腦的退款政策是什麼？",
+      "knowledge_scope": "operator",
+      "category": "無關問題",
+      "expected_documents": [],
+      "expected_behavior": "refused"
+    }
+  ]
+}

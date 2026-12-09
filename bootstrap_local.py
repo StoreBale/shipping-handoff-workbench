@@ -26,6 +26,10 @@ def bootstrap(configure_local=False):
     workflow["id"] = "shipping-demo-handoff"
     workflow["nodes"][0]["credentials"] = {"httpHeaderAuth": {"id": "shipping-demo-header", "name": "Shipping Demo Header Auth"}}
     (folder / "workflow.json").write_text(json.dumps(workflow, ensure_ascii=False), encoding="utf-8")
+    report = json.loads((ROOT / "n8n/daily-report-workflow.json").read_text(encoding="utf-8"))
+    report["id"] = "shipping-demo-daily-report"
+    report["nodes"][0]["credentials"] = {"httpHeaderAuth": {"id": "shipping-demo-header", "name": "Shipping Demo Header Auth"}}
+    (folder / "daily-report-workflow.json").write_text(json.dumps(report, ensure_ascii=False), encoding="utf-8")
     secret_file = ROOT / ".streamlit/secrets.toml"
     if not secret_file.exists() or configure_local:
         if secret_file.exists() and not (folder / "secrets.before-local.toml").exists():
@@ -39,6 +43,7 @@ def bootstrap(configure_local=False):
             'QDRANT_URL = "http://127.0.0.1:6333"\n'
             f'QDRANT_API_KEY = "{values["QDRANT_API_KEY"]}"\n'
             'N8N_WEBHOOK_URL = "http://127.0.0.1:5678/webhook/shipping-handoff"\n'
+            'N8N_REPORT_WEBHOOK_URL = "http://127.0.0.1:5678/webhook/shipping-demo-report"\n'
             f'N8N_HEADER_TOKEN = "{values["N8N_HEADER_TOKEN"]}"\n', encoding="utf-8")
     print("本機機密與匯入檔已就緒（未輸出金鑰；明確切換設定時先備份既有 Secrets）。")
 

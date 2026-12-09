@@ -1,77 +1,117 @@
-# RAG 證據、拒答與衝突規則
+# RAG 證據、Cosine 距離與效能規則
 
-本系統將「是否適用」「檢索相關性」「能否引用」「能否回答」分開。找到向量近鄰不代表有業務證據；任何一層不通過，都不能產生肯定的作業建議。
+本專案是使用模擬訂單的操作展示。問答協助查使用方法，訂單狀態、可否安排及文件是否可下載仍由 SQLite 與 Python 決定；聊天不執行安排、取消或通知。
 
-## 可查核的業務閘門
+## 知識範圍與文件管理
 
-| 規則 | 實際業務問題 | 系統行為 |
+操作知識位於 `sops/operator-*.md`：**16 份文件、40 個段落**，每章一個小流程、兩個完整短步驟，`staff_steps` 與原文逐步對應。涵蓋開始、同步、去重、搜尋、跨頁勾選、核對安排、六種狀態、HTML 文件、CSV、作業紀錄、日報、n8n、服務降級及 Cosine。連同延伸物流文件與保留的新舊版，索引來源共56段；真正查詢仍先排除過期或不適用文件。
+
+操作題指定 `knowledge_scope="operator"`，只讓 `operator_` 文件進入候選，不混入舊交班 SOP。純操作 FAQ 不必先填賣場物流；未知而無條件的問題也可查此範圍，無依據就拒答。明確物流問題仍依賣場、物流等條件查對應 SOP。
+
+若提供訂單編號，先由 SQLite 確認資料及唯一包裹；有多包就補問，不把未知新單號當成上一單。來源快照與本機安排紀錄分開，`demo_operations.list_demo_orders()` 每輪重新取得有效狀態。PROCESSED只表示已安排，不代替物流收件或門市交寄證據。
+
+| 問題 | 依據 | 界線 |
 |---|---|---|
-| 唯一包裹 | 同一訂單可能有多包，甚至跨平台同號 | 先查 SQLite；不唯一要求平台／賣場／包裹資訊，不猜測 |
-| 條件一致 | 使用者選超商，但訂單其實由公司收件 | 使用者物流與 SQLite 不同時提示衝突；不自動換物流 |
-| 訂單證據一致 | 來源說已交寄卻沒有交寄時間 | Python 先攔截，顯示來源矛盾，模型不能補一個已交寄結論 |
-| 明確適用範圍 | 不同物流用錯 SOP | 只允許賣場、物流、作業模式與來源狀態明確符合，`*` 為維護者標註的通用範圍 |
-| 資訊不足先問 | SOP 依來源狀態分流，但只提供賣場物流 | 要求訂單編號確認狀態；不默認任何一種狀態 |
-| 現行版本 | 舊版要求隔日追蹤，新版要求當班處理 | published 且 effective_from ≤ 現在 < effective_to；同文件有效版本重疊要求人工確認 |
-| 業務作法衝突 | 兩份現行文件要求不同處理時間 | `decision_rules` 同一鍵出現不同值就停止；不因專用文件分數較高而隱藏矛盾 |
-| 索引完整性 | SOP 已修改，或本機模型 tag 換了權重，索引仍是舊資料 | payload 必須與本機 metadata／完整原文／供應者／模型一致，本機另核對實際模型 digest，否則拒用該點並要求重建索引 |
-| 分數門檻 | 搜尋一定有最近的點，但可能都不相關 | 低分拒答、中間分只供原文參考、高分才可交給模型；高分也不能跳過其他閘門 |
-| 問題完整性 | 問了收件流程，同時要求 SOP 未載的賠償金額 | 模型須判斷整個問題是否有依據；有未支持的子題回 insufficient，不自行補金額 |
-| 原文引用驗證 | 模型捏造文件、改寫關鍵否定詞或只截半句 | 模型只可選本次 chunk_id；Python 直接取用完整原文，不接受模型產生的新文字或截句 |
-| 完整流程 | 模型只選到核對，漏掉聯絡與交班 | 以文件、版本、章節比對必要步驟；本次命中缺一步就降為原文參考，不能從未檢索文件偷偷補答案 |
-| 文字語意衝突 | 維護者尚未標註的文字矛盾 | 模型可回 conflict，必須附至少兩段本次原文；停止作業建議，交人員確認 |
-| 服務故障 | 模型、向量服務斷線或回傳無效格式 | 清楚顯示失敗；本機模式只供查原文，不偽裝為向量回答成功 |
+| 勾選後怎麼安排？ | 現行操作 SOP | 必須核對同平台同賣場1–50包，不自動執行 |
+| DEMO-001現在可以安排嗎？ | SQLite有效狀態 | 模型不決定實際安排資格 |
+| DEMO-001可以下載嗎？ | SQLite的`label_available` | 不捏造文件存在 |
+| 下載會再次出貨嗎？ | 文件下載規則 | HTML下載不重新安排 |
+| 正式運費、賠償或私人電話？ | 本知識庫沒有所求依據 | 不填假政策、數字或個資 |
 
-`decision_rules` 範例：現行收件文件與新竹補充都標 `pickup_no_show_followup: same_shift`；舊版標 `next_day` 但已過期，因此不造成現行衝突。未來文件若將同一決策寫成其他作法，需要維護者同步標註。這是可檢查的顯式規則，**不是能自動看懂所有自然語言矛盾的保證**。模型語意偵測只能補助，也會漏判；必要時仍須人工確認。
+舊 auto ship 可取得官方PDF；本展示只有醒目標示DEMO的HTML文件，沒有真實收件資訊或官方條碼，不可實際交寄。
 
-## 分數與距離標準
+每段保存文件ID、版本、章節、原文、員工步驟、賣場、物流、狀態、生效時間、來源及固定UUID。只採用 published 且目前生效、範圍明確適用的版本。同文件有效版本重疊，或`decision_rules`同一決策出現不同作法，就交人工確認。
 
-Qdrant collection 固定使用 Cosine。檢索前確認 collection metric 與本次向量維度；若被改成 Euclid、Dot 或其他維度，停止使用，不能把不同尺度的數字套入同一門檻。
+## Embedding、同義問法與索引
 
-相似度 `s = dot(q, d) / (norm(q) × norm(d))`，範圍 −1 到 1，越大越接近。介面另顯示 `cosine_distance = 1 − s`，範圍 0 到 2，越小越接近。這是本系統從相似度換算的距離，並非 Qdrant 額外回傳的第二種分數。0.8 不是 80% 正確率。
+文件與問題使用同一個Embedding模型。文件輸入為「標題＋章節＋完整原文＋可選aliases」；沒有aliases或空清單時，保持原本的標題、章節與原文字串。aliases必須是非空文字組成的清單，格式錯誤會在呼叫Embedding或Qdrant前停止。
 
-初始示範設定在 `rag_policy.json`：
+aliases是人工整理的自然問法，協助檢索，不是新的業務證據；回答仍取原文或一對一員工步驟。本機關鍵字查詢也比對aliases，但排除「是什麼／如何」等問句套語，避免無關問題靠套語湊滿命中數。
 
-| Cosine similarity | 換算距離 | 行為 |
+段落UUID依文件、版本、章節與段落位置固定。`python rag.py index`先整批upsert，成功後才清除此專案collection中已不在Markdown清單的舊草稿點，不碰其他collection。文件、標題、章節或aliases更新後都須重建索引。
+
+檢索回傳的payload須與目前原文、員工步驟、metadata、Embedding供應者與模型一致；本機另核對實際模型digest。索引未更新就拒用，不能以舊向量搭配新文字回答。
+
+## Cosine相似度與距離
+
+Qdrant使用Cosine，查詢前確認metric與向量維度。不同metric或維度不能套用本門檻。
+
+- 相似度 `s = dot(q,d) / (norm(q) × norm(d))`，範圍−1到1，越大越接近。
+- 本系統顯示的距離 `d = 1 − s`，範圍0到2，越小越接近。
+- 距離由相似度換算，不是Qdrant額外回傳的另一個獨立分數。0.8不代表80%正確率。
+
+預設政策在`rag_policy.json`，實際值以本次查詢資訊為準：
+
+| 相似度 | 換算距離 | 行為 |
 |---|---|---|
-| s < 0.55 | d > 0.45 | 拒用向量結果，不呼叫模型 |
-| 0.55 ≤ s < 0.75 | 0.25 < d ≤ 0.45 | 僅顯示現行原文參考，不產生模型答案 |
-| s ≥ 0.75 | d ≤ 0.25 | 允許模型選取證據；仍須完整引用驗證及問題充分性檢查 |
-| NaN、無限值、超出 −1..1、非數字 | 無效 | 拒用該點，不做距離運算 |
+| s < 0.55 | d > 0.45 | 拒用該段，不以它啟動模型 |
+| 0.55 ≤ s < 0.75 | 0.25 < d ≤ 0.45 | 可作原文參考或完整流程的配套步驟，不能單獨啟動模型 |
+| s ≥ 0.75 | d ≤ 0.25 | 可作該操作流程的作答錨點，仍須完整性與引用核對 |
+| NaN、無限值、非數字或超出−1..1 | 無效 | 拒用，不計算距離 |
 
-門檻由後端設定，不能為了讓某一題出現答案而臨時調低。Embedding 模型或文件切段改變後須重新評估。OpenAI 與本機 bge-m3 使用不同 collection，即使都用 Cosine，也不能假設同一門檻有相同表現。環境變數 `RAG_MIN_SCORE` 與 `RAG_ANSWER_MIN_SCORE` 可覆寫；必須滿足 0 ≤ 前者 ≤ 後者 ≤ 1。檢索資訊保留本次實際值、供應者、模型與校準狀態。
+`RAG_MIN_SCORE`與`RAG_ANSWER_MIN_SCORE`可由後端覆寫，須滿足0 ≤ 前者 ≤ 後者 ≤ 1。這些是示範政策，不是服務商統一保證；換Embedding模型、切段或表徵後須重新評估，不能為提高示範回答率而臨時調低。
 
-本機關鍵字模式使用至少兩個命中字詞及查詢詞覆蓋率至少 0.2，純粹縮小原文清單，不產生向量分數。單一常見詞不算足夠證據；即使命中也只是 reference_only。
+**min與anchor是不同角色。** 0.55是每段進入檢索候選的最低門檻；0.75是每個操作流程至少要有的一個高分錨點。不是所有步驟都要0.75，也不能因某個流程有高分，就讓另一個只有中間分數的流程一併進模型。
 
-作答閘門看候選中的最高分：至少一段達 0.75 才啟用模型。此時會一併提供其他達 0.55 的候選作為上下文，避免步驟切段後只留下「先核對」，卻切掉較低分的「如何聯絡及交班」。每個輸出步驟仍須逐字引用，模型若認為整題證據不足必須拒答；中間分數本身不能單獨啟用模型。
+## 完整流程、引用與拒答
 
-## 回答形式與限制
+操作流程以`(document_id, version, section)`識別。送模型前，只保留本次命中完整必要步驟、且該流程至少一段達anchor的章節。其他達min的片段可供原文查閱，但不交給模型拼湊成答案。沒有合格完整流程就維持reference_only。
 
-模型輸入使用 E1、E2 等本次專用短代號，避免本機模型花時間抄寫 UUID；通過引用驗證後才映回固定段落 ID。未知代號不能映射。模型只能輸出結構化 JSON：`outcome` 為 supported／insufficient／conflict，`evidence` 只有 chunk_id。Python 驗證 ID 後，直接取用本次完整原文及已知的文件名、版本、章節與來源排版，模型不能自行編造文字或引用資訊。supported 沒有證據、insufficient 卻帶建議、conflict 只有一段、重複引用、引用不屬於本次檢索，或擅自增加 answer／quote 等自由文字欄位，都會拒絕展示答案。
+模型看到本次段落與E1、E2等短代號，只能輸出結構化選取：`outcome`為supported／insufficient／conflict，`evidence`只有chunk_id。程式驗證後才映回固定UUID。捏造或重複引用、額外自由文字欄位、拒答卻帶建議、衝突卻不足兩段，均停止展示模型答案。
 
-每份現行 SOP 的 `staff_steps` 是人工編寫、逐步對應的員工文字，不是模型自由改寫。原文和員工文字一併納入 payload 完整性檢查；更新後需重建索引。
+supported仍要再次核對完整流程：模型選到章節的全部必要步驟必須都在本次hits；缺一步就降為原文參考。不能從未檢索的本機段落偷偷補答。`model_selected_evidence`保留模型原選，`selected_evidence`保留完整性核對後的必要步驟。章節是否真能代表完整流程，由文件維護者確認。
 
-模型 supported 仍需通過完整流程檢查：以 `(document_id, version, section)` 識別流程，將模型選到章節的全部現行步驟，與本次 hits 的步驟 ID 比對。全部命中才可依原始順序顯示；任一已選章節缺一步，整體降為 reference_only。只可使用本次 hits，不能把 candidates 裡未檢索到的原文補成答案。`model_selected_evidence` 記模型原選，`selected_evidence` 記核對後同流程必要步驟。章節是否真能代表完整流程，仍由文件維護者確認。
+原文及`staff_steps`都由維護者編寫，不讓模型自由改寫關鍵條件或否定詞。Python依原始步驟順序顯示，並附名稱、版本、章節與來源。引用存在只代表來源可查，不保證語意或答案一定正確；模型認為整題或任何子題無依據時，必須insufficient。
 
-這個版本刻意採用「模型選流程、Python 核對完整步驟並顯示員工版與原文」的保守形式，避免自由改寫帶入未支持的事實。引用逐字吻合只能證明來源存在，不能單獨證明語意相關、問題完整或作法正確；高相似度與模型 supported 也不是正確率保證。訂單狀態、截止風險與完成交接以 SQLite／Python 為準，不能把模型選取當成物流證據。
+服務故障、本機文件命中或未達anchor的結果，都不能稱為模型作答成功。本機模式要求至少兩個有效命中字詞、查詢詞覆蓋率至少0.2，只提供原文，不顯示虛構向量分數。
 
-模型只選取證據，Python 將專用文件優先，並依文件原始的章節及步驟順序顯示；不採用模型回傳的步驟排序。這避免把「交班」排在「核對與聯絡」之前。原文不合併改寫，因此專用與通用文件可能有重複說明，保留來源供查核。
+## 速度、模型駐留與有界快取
 
-## 可重跑的評估
+本機Embedding與作答請求均設定`keep_alive="30m"`，Compose允許最多載入兩個模型，讓bge-m3與qwen3:1.7b可共存，減少切換重載。這不會消除首次推論的CPU成本，也不保證每個新問題都能即時回答。
+
+只快取**已通過JSON格式與本次引用ID驗證的模型選取**，不是完整答案、訂單事實或Qdrant結果：
+
+1. 程序內預設TTL五分鐘、容量128筆；到期移除、超量淘汰最久未使用者，重啟清空。`RAG_CACHE_ENABLED=0`可停用。
+2. key包含原問題、有順序的段落ID／原文／metadata、作答模型與本機digest、端點、模型參數、schema、提示與政策；改變後不能沿用舊選取。分數等本次暫態欄位不當作固定原文。
+3. 每輪仍重讀SQLite、篩現行適用文件、產生問題向量並查Qdrant。本次分數與流程錨點於使用快取前核對，命中後重驗ID與完整流程；不繞過取消、狀態或來源完整性守門。
+4. 合法的insufficient或conflict選取也可能快取；「validated」不等於完整問題已成功作答。無效JSON或未驗證選取不保存。
+
+本機單次暖機案例見[`results-rag-warm-cache.json`](../eval/results-rag-warm-cache.json)：同題首次約26.45秒，後兩次約0.42及0.32秒；後兩次標示cached_validated，仍重新檢索與查核。這是同機同題觀察，不是首次問題、跨機或多人使用的SLA。
+
+每次查詢獨立計時，保留問題向量、Qdrant、模型、總計及可取得的模型載入／推論指標。資料庫查單不借用模型選取快取。
+
+## 自製評估與表徵研究
+
+[`operator_cases.json`](../eval/operator_cases.json)有**37個預期具備適用證據的正例、4個負例**。正例不代表每題都能達門檻或完整作答；這是依自製文件寫的驗收題，並非獨立測試集或生產準確率。
+
+目前真實服務結果見[`results-operator-live.json`](../eval/results-operator-live.json)：
+
+| 固定41題 | answered | reference_only | refused |
+|---|---:|---:|---:|
+| 37個證據正例 | 2 | 35 | 0 |
+| 4個負例 | 0 | 0 | 4 |
+
+檔案另有`start_repeat`重複題，這次仍是reference_only，**另列，不加進固定41題分母**。不能把42筆紀錄說成42題獨立驗收，也不能把只供參考的結果說成模型全部可答。舊物流問題集`eval/rag_cases.json`屬於另一組驗收，不與這41題混算。
+
+[`results-embedding-representation.json`](../eval/results-embedding-representation.json)用單次20筆真實Embedding，比較四題代表段落的「原文＋aliases／無aliases原文／員工步驟／僅標題章節」。不同題目的較佳表徵不一致；該研究不是全庫召回測試，也沒有證明應全面替換表徵。保留目前表徵及0.75門檻，不為回答率硬改。索引必須保留完整原文與否定條件。
 
 ```powershell
 .\.venv\Scripts\python -m pytest -q
-.\.venv\Scripts\python evaluate_rag.py --mode local --output eval/results-local.json
-# 真實服務與索引就緒後：
-.\.venv\Scripts\python evaluate_rag.py --mode retrieval --output eval/results-retrieval.json
-.\.venv\Scripts\python evaluate_rag.py --mode full --output eval/results-full.json
+.\.venv\Scripts\python rag.py index
+# 真實服務就緒後，預設跑固定41題；可另附重複首題：
+.\.venv\Scripts\python scripts/evaluate_operator.py --repeat-first
 ```
 
-`eval/rag_cases.json` 有正例、無關問題、未知運費、私人手機號碼與部分有依據的混合問題。retrieval 模式記錄**實際**相似度，並列出不同門檻下正例／負例的通過數；不把未跑出的分數填成範例。full 才會測試模型最終拒答。這是小型自製驗收集，不能推論生產準確率；正式試用需保留獨立測試集，蒐集常見誤答、同義問法與新舊 SOP 衝突，重新校準並人工查核。
+重跑會使用當時模型、索引與機器資源，應保存實際結果與時間；沒有跑出的分數不填為示範值。正式導入仍需另外蒐集員工問法、未支持子題與衝突案例，再人工查核。
 
-技術尺度參考：[Qdrant Collection 距離設定](https://qdrant.tech/documentation/manage-data/collections/)、[Query points](https://api.qdrant.tech/api-reference/search/query-points/)、[OpenAI Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs)、[Ollama Structured Outputs](https://docs.ollama.com/capabilities/structured-outputs)。分數門檻是本作品的作業政策，並非上述服務保證的統一標準。
+## 介面查核位置與網站界線
 
-## 員工聊天與查核位置
+員工在「操作問答」直接輸入；多包裹以聊天選項補問。文件名稱與版本隨回答顯示，原文可展開；reference_only標成「相關文件」，不冒充已採用的答案引用。
 
-員工在「作業問答」直接輸入問題。多包裹會用聊天選項補問；未知新編號不沿用前一單，物流衝突不覆寫 SQLite。取消或已交接包裹不再提供該單的催收／交寄步驟。查狀態、期限、是否急單與結案時，資料來自 SQLite 和 Python。一般交班與重複匯入問題只查全通用文件，不默認物流。
+展開回答下的「檢索與耗時」，可看範圍、實際查詢方式、每段Cosine相似度與距離、是否引用、min／anchor及分段耗時。快取命中也會明示，不假裝重新呼叫模型。
 
-引用名稱與版本隨回答顯示，原文與本次查詢條件可展開；完整分數、拒答原因、模型狀態和證據 ID 位於「系統設定 → 服務與查核 → 聊天檢索紀錄」。服務模式也在此切換，跨頁後保留；員工不需填 API、Embedding 或向量庫欄位。
+「系統設定」直接提供「操作問答模式」（自動連線／本機文件查詢）、「日報產生方式」（本機預覽／n8n 工作流）、「檢查服務連線」。完整政策與原始查核結果在「問答證據與分數規則」及「本次聊天檢索紀錄」，沒有舊的「服務與查核」分頁路徑。
+
+公開展示採整個Streamlit網站經Cloudflare Tunnel連回桌機的架構；Qdrant、Ollama與n8n仍是後端私有服務，金鑰不交給瀏覽器，不另外公開模型或向量API。是否已完成公開URL驗證及持續運作設定，以部署文件與實測為準；不能只因程式碼有串接就稱已上線。
+
+延伸文件：[Qdrant距離設定](https://qdrant.tech/documentation/manage-data/collections/)、[Query points](https://api.qdrant.tech/api-reference/search/query-points/)、[OpenAI Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs)、[Ollama Structured Outputs](https://docs.ollama.com/capabilities/structured-outputs)。本作品的門檻與守門政策不代表上述服務保證的統一標準。

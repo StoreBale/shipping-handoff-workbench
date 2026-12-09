@@ -5,7 +5,7 @@ from app.config import config
 from app.handoff import send_handoff
 
 
-def check_services():
+def check_services(report=False):
     checks = {}
     checked_at = now().isoformat()
     try:
@@ -17,8 +17,13 @@ def check_services():
     except (RuntimeError, KeyError, TypeError) as exc:
         checks["qdrant"] = {"ok": False, "message": str(exc) if isinstance(exc, RuntimeError) else "回應格式不符"}
     try:
-        send_handoff({"simulated": True, "generated_at": checked_at, "orders": []})
-        checks["n8n"] = {"ok": True, "message": "Webhook／Header Auth／零筆交班實際驗證成功"}
+        if report:
+            from app.daily_report import send_report
+            send_report({"simulated": True, "generated_at": checked_at, "report_date": now().date().isoformat(),
+                         "orders": [], "activity": {"sync_runs": 0, "arranged_packages": 0}})
+        else:
+            send_handoff({"simulated": True, "generated_at": checked_at, "orders": []})
+        checks["n8n"] = {"ok": True, "message": "Webhook／Header Auth／零筆日報實際驗證成功" if report else "Webhook／Header Auth／零筆交班實際驗證成功"}
     except RuntimeError as exc:
         checks["n8n"] = {"ok": False, "message": str(exc)}
     if config("RAG_PROVIDER", "openai") == "ollama":

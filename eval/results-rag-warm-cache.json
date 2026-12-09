@@ -1,0 +1,59 @@
+{
+  "generated_at": "2026-12-09T15:34:19.779076+08:00",
+  "question": "勾選包裹後怎麼安排出貨？",
+  "cases": [
+    {
+      "decision": "answered",
+      "model_status": "validated",
+      "timings": {
+        "seconds": {
+          "metadata": 0.15,
+          "embedding": 0.4043,
+          "qdrant": 0.0929,
+          "model": 25.8609,
+          "total": 26.4541
+        },
+        "model_metrics": {
+          "total_duration": 25844648797,
+          "load_duration": 6129516,
+          "prompt_eval_duration": 14569215000,
+          "eval_duration": 10992393000,
+          "prompt_eval_count": 385,
+          "eval_count": 28
+        },
+        "cache_hit": false
+      },
+      "decision_reason": "同流程必要步驟核對完整；僅使用本次命中的現行原文"
+    },
+    {
+      "decision": "answered",
+      "model_status": "cached_validated",
+      "timings": {
+        "seconds": {
+          "metadata": 0.0896,
+          "embedding": 0.3091,
+          "qdrant": 0.0391,
+          "total": 0.4196
+        },
+        "model_metrics": {},
+        "cache_hit": true
+      },
+      "decision_reason": "同流程必要步驟核對完整；僅使用本次命中的現行原文"
+    },
+    {
+      "decision": "answered",
+      "model_status": "cached_validated",
+      "timings": {
+        "seconds": {
+          "metadata": 0.0806,
+          "embedding": 0.214,
+          "qdrant": 0.0323,
+          "total": 0.3176
+        },
+        "model_metrics": {},
+        "cache_hit": true
+      },
+      "decision_reason": "同流程必要步驟核對完整；僅使用本次命中的現行原文"
+    }
+  ]
+}

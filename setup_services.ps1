@@ -32,6 +32,11 @@ if ($LASTEXITCODE -ne 0) { throw 'n8n workflow 匯入失敗。' }
 docker compose --env-file n8n/.env -f n8n/compose.yaml exec -T n8n n8n publish:workflow --id=shipping-demo-handoff
 if ($LASTEXITCODE -ne 0) { throw 'n8n workflow 發布失敗。' }
 
+docker compose --env-file n8n/.env -f n8n/compose.yaml exec -T n8n n8n import:workflow --input=/files/daily-report-workflow.json
+if ($LASTEXITCODE -ne 0) { throw '日報 workflow 匯入失敗。' }
+docker compose --env-file n8n/.env -f n8n/compose.yaml exec -T n8n n8n publish:workflow --id=shipping-demo-daily-report
+if ($LASTEXITCODE -ne 0) { throw '日報 workflow 發布失敗。' }
+
 docker compose exec -T ollama ollama pull bge-m3
 if ($LASTEXITCODE -ne 0) { throw 'Embedding 模型下載失敗。' }
 docker compose exec -T ollama ollama pull qwen3:1.7b

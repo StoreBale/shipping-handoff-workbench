@@ -8,17 +8,17 @@ def read_csv(content):
     return list(csv.DictReader(io.StringIO(content.decode("utf-8-sig"))))
 
 
-def csv_bytes(rows):
+def csv_bytes(rows, fieldnames=None):
     rows = list(rows)
     output = io.StringIO()
-    fields = list(rows[0]) if rows else ["shop", "order_id", "package_id", "category", "reason", "next_step"]
+    fields = fieldnames or (list(rows[0]) if rows else ["shop", "order_id", "package_id", "category", "reason", "next_step"])
     writer = csv.DictWriter(output, fieldnames=fields, extrasaction="ignore")
     writer.writeheader()
     writer.writerows(rows)
     return output.getvalue().encode("utf-8-sig")
 
 
-def import_rows(db, rows, commit=False):
+def import_rows(db, rows, commit=False, extra_fields=()):
     """預覽在交易中實際演算，最後 rollback；因此含檔內重複的計數也一致。"""
     counts = dict(新增=0, 更新=0, 略過=0, 錯誤=0)
     details = []
@@ -26,6 +26,8 @@ def import_rows(db, rows, commit=False):
     try:
         for number, raw in enumerate(rows, 2):
             row = {name: str(raw.get(name) or "").strip() for name in FIELDS}
+            # 模擬作業明確指定商品／平台狀態白名單，與來源時間在同一交易更新。
+            row.update({name: raw.get(name, "") for name in extra_fields})
             try:
                 for name in TIMES:
                     if row[name]:

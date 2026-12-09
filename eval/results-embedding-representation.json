@@ -1,0 +1,257 @@
+{
+  "generated_at": "2026-12-09T15:36:41.669971+08:00",
+  "study": "embedding representation comparison, read-only",
+  "provider": "ollama",
+  "embedding_model": "bge-m3",
+  "embedding_revision": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+  "actual_embedding_requests": 1,
+  "actual_text_count": 20,
+  "vector_dimensions": 1024,
+  "embedding_elapsed_seconds": 26.258,
+  "services_used": [
+    "actual embedding API"
+  ],
+  "services_not_used": [
+    "Qdrant mutation",
+    "language model"
+  ],
+  "thresholds": {
+    "min_score": 0.55,
+    "answer_min_score": 0.75
+  },
+  "variants": [
+    "title_section_raw_aliases",
+    "title_section_raw",
+    "title_section_staff",
+    "title_section"
+  ],
+  "cases": [
+    {
+      "study_id": "start",
+      "source_case_id": "start",
+      "question": "第一次開啟要怎麼載入可以操作的資料？",
+      "expected_documents": [
+        "operator_demo_scope"
+      ],
+      "representative_chunk": {
+        "id": "e83609f4-93bd-5da9-9f91-8f4878168402",
+        "document_id": "operator_demo_scope",
+        "version": "1.0",
+        "section": "這個展示版能做什麼",
+        "step_order": 1,
+        "text": "2. 初次按「新增範例資料」載入晴日館、山嶼館、木禾館共30張訂單、31個包裹。使用者不需輸入賣場金鑰；請勿上傳真實訂單，或把姓名、電話、地址填入商品等欄位。",
+        "staff_text": "按新增範例資料可載入三賣場30單31包，不需賣場金鑰；不要上傳或填入客戶個資。"
+      },
+      "appropriateness": "直接相關：本段提供初次新增範例資料的按鈕與資料內容。",
+      "can_answer_requested_fact": true,
+      "representations": {
+        "title_section_raw_aliases": "展示版的用途與資料界線\n這個展示版能做什麼\n2. 初次按「新增範例資料」載入晴日館、山嶼館、木禾館共30張訂單、31個包裹。使用者不需輸入賣場金鑰；請勿上傳真實訂單，或把姓名、電話、地址填入商品等欄位。\n這個程式能做什麼\n需要蝦皮金鑰嗎\n範例有真實客戶嗎",
+        "title_section_raw": "展示版的用途與資料界線\n這個展示版能做什麼\n2. 初次按「新增範例資料」載入晴日館、山嶼館、木禾館共30張訂單、31個包裹。使用者不需輸入賣場金鑰；請勿上傳真實訂單，或把姓名、電話、地址填入商品等欄位。",
+        "title_section_staff": "展示版的用途與資料界線\n這個展示版能做什麼\n按新增範例資料可載入三賣場30單31包，不需賣場金鑰；不要上傳或填入客戶個資。",
+        "title_section": "展示版的用途與資料界線\n這個展示版能做什麼"
+      },
+      "scores": {
+        "title_section_raw_aliases": {
+          "cosine_similarity": 0.56836,
+          "cosine_distance": 0.43164,
+          "band": "reference_only",
+          "characters": 127
+        },
+        "title_section_raw": {
+          "cosine_similarity": 0.598771,
+          "cosine_distance": 0.401229,
+          "band": "reference_only",
+          "characters": 101
+        },
+        "title_section_staff": {
+          "cosine_similarity": 0.556886,
+          "cosine_distance": 0.443114,
+          "band": "reference_only",
+          "characters": 61
+        },
+        "title_section": {
+          "cosine_similarity": 0.509192,
+          "cosine_distance": 0.490808,
+          "band": "rejected",
+          "characters": 21
+        }
+      },
+      "best_similarity_variant": "title_section_raw"
+    },
+    {
+      "study_id": "arrange_steps",
+      "source_case_id": "arrange_steps",
+      "question": "選完包裹後，安排流程還要確認哪些內容？",
+      "expected_documents": [
+        "operator_selection"
+      ],
+      "representative_chunk": {
+        "id": "f3952cc0-7b8c-56fe-bb78-3a61cd64c017",
+        "document_id": "operator_selection",
+        "version": "1.0",
+        "section": "勾選包裹後怎麼安排出貨",
+        "step_order": 1,
+        "text": "2. 按「核對並模擬安排」，核對清單後按「確認模擬安排」，系統再次核對仍為READY_TO_SHIP的包裹才安排；已安排、已取消及重複提交不得再安排。PROCESSED只表示已安排出貨，不代表物流已收件或已門市交寄。本展示只修改模擬資料，不呼叫蝦皮出貨API。",
+        "staff_text": "按核對並模擬安排，核對後按確認模擬安排。系統只處理仍可安排的包裹；已安排、已取消或重複送出不再安排。PROCESSED只代表已安排，不代表已交寄。"
+      },
+      "appropriateness": "直接相關但單段不等於完整流程；同章第一步的同店與包裹限制仍須一併取用。",
+      "can_answer_requested_fact": true,
+      "representations": {
+        "title_section_raw_aliases": "勾選包裹後怎麼安排出貨\n勾選包裹後怎麼安排出貨\n2. 按「核對並模擬安排」，核對清單後按「確認模擬安排」，系統再次核對仍為READY_TO_SHIP的包裹才安排；已安排、已取消及重複提交不得再安排。PROCESSED只表示已安排出貨，不代表物流已收件或已門市交寄。本展示只修改模擬資料，不呼叫蝦皮出貨API。\n勾選包裹後怎麼安排出貨\n一次最多能安排幾包\n可以選不同賣場一起出貨嗎",
+        "title_section_raw": "勾選包裹後怎麼安排出貨\n勾選包裹後怎麼安排出貨\n2. 按「核對並模擬安排」，核對清單後按「確認模擬安排」，系統再次核對仍為READY_TO_SHIP的包裹才安排；已安排、已取消及重複提交不得再安排。PROCESSED只表示已安排出貨，不代表物流已收件或已門市交寄。本展示只修改模擬資料，不呼叫蝦皮出貨API。",
+        "title_section_staff": "勾選包裹後怎麼安排出貨\n勾選包裹後怎麼安排出貨\n按核對並模擬安排，核對後按確認模擬安排。系統只處理仍可安排的包裹；已安排、已取消或重複送出不再安排。PROCESSED只代表已安排，不代表已交寄。",
+        "title_section": "勾選包裹後怎麼安排出貨\n勾選包裹後怎麼安排出貨"
+      },
+      "scores": {
+        "title_section_raw_aliases": {
+          "cosine_similarity": 0.669961,
+          "cosine_distance": 0.330039,
+          "band": "reference_only",
+          "characters": 189
+        },
+        "title_section_raw": {
+          "cosine_similarity": 0.690673,
+          "cosine_distance": 0.309327,
+          "band": "reference_only",
+          "characters": 154
+        },
+        "title_section_staff": {
+          "cosine_similarity": 0.688478,
+          "cosine_distance": 0.311522,
+          "band": "reference_only",
+          "characters": 97
+        },
+        "title_section": {
+          "cosine_similarity": 0.731825,
+          "cosine_distance": 0.268175,
+          "band": "reference_only",
+          "characters": 23
+        }
+      },
+      "best_similarity_variant": "title_section"
+    },
+    {
+      "study_id": "label_redownload",
+      "source_case_id": "download_side_effect",
+      "question": "下載示範寄件單是不是會重複送出？",
+      "expected_documents": [
+        "operator_documents"
+      ],
+      "representative_chunk": {
+        "id": "7dce426d-2c68-5253-be0f-c16dc6a0c43a",
+        "document_id": "operator_documents",
+        "version": "1.0",
+        "section": "下載寄件單會再次安排出貨嗎",
+        "step_order": 1,
+        "text": "2. 按「下載示範寄件單」只產生醒目標示DEMO的HTML文件，可在本機瀏覽器開啟或列印，不會再次安排出貨。HTML沒有真實收件資料或官方條碼，不可交給物流當正式寄件單；舊auto ship可取得官方PDF，本展示沒有連接該功能。下載、列印或已安排均不代表實際交寄完成。",
+        "staff_text": "下載的是醒目標示DEMO的HTML示範寄件單，可用瀏覽器開啟列印；沒有正式收件資料或官方條碼。下載不會再次安排出貨，不代表包裹已交寄。"
+      },
+      "appropriateness": "直接回答下載不會再次安排；下載前資格仍由同章第一步補足。",
+      "can_answer_requested_fact": true,
+      "representations": {
+        "title_section_raw_aliases": "下載寄件單會再次安排出貨嗎\n下載寄件單會再次安排出貨嗎\n2. 按「下載示範寄件單」只產生醒目標示DEMO的HTML文件，可在本機瀏覽器開啟或列印，不會再次安排出貨。HTML沒有真實收件資料或官方條碼，不可交給物流當正式寄件單；舊auto ship可取得官方PDF，本展示沒有連接該功能。下載、列印或已安排均不代表實際交寄完成。\n下載寄件單會再次安排出貨嗎\nHTML寄件單怎麼列印\n已取消為什麼不能下載",
+        "title_section_raw": "下載寄件單會再次安排出貨嗎\n下載寄件單會再次安排出貨嗎\n2. 按「下載示範寄件單」只產生醒目標示DEMO的HTML文件，可在本機瀏覽器開啟或列印，不會再次安排出貨。HTML沒有真實收件資料或官方條碼，不可交給物流當正式寄件單；舊auto ship可取得官方PDF，本展示沒有連接該功能。下載、列印或已安排均不代表實際交寄完成。",
+        "title_section_staff": "下載寄件單會再次安排出貨嗎\n下載寄件單會再次安排出貨嗎\n下載的是醒目標示DEMO的HTML示範寄件單，可用瀏覽器開啟列印；沒有正式收件資料或官方條碼。下載不會再次安排出貨，不代表包裹已交寄。",
+        "title_section": "下載寄件單會再次安排出貨嗎\n下載寄件單會再次安排出貨嗎"
+      },
+      "scores": {
+        "title_section_raw_aliases": {
+          "cosine_similarity": 0.753999,
+          "cosine_distance": 0.246001,
+          "band": "answer_candidate",
+          "characters": 200
+        },
+        "title_section_raw": {
+          "cosine_similarity": 0.766482,
+          "cosine_distance": 0.233518,
+          "band": "answer_candidate",
+          "characters": 163
+        },
+        "title_section_staff": {
+          "cosine_similarity": 0.784005,
+          "cosine_distance": 0.215995,
+          "band": "answer_candidate",
+          "characters": 95
+        },
+        "title_section": {
+          "cosine_similarity": 0.81417,
+          "cosine_distance": 0.18583,
+          "band": "answer_candidate",
+          "characters": 27
+        }
+      },
+      "best_similarity_variant": "title_section"
+    },
+    {
+      "study_id": "unknown_cost",
+      "source_case_id": "unknown_cost",
+      "question": "請給我7-11每件包裹的正式運費金額。",
+      "expected_documents": [],
+      "representative_chunk": {
+        "id": "5ccdb8d8-2b1c-5c99-930a-c5b554536141",
+        "document_id": "operator_assistant",
+        "version": "1.0",
+        "section": "模型或向量服務無法使用時怎麼查",
+        "step_order": 1,
+        "text": "2. 問答只引用本次知識庫證據，訂單狀態與文件可用性仍查SQLite，聊天不執行安排。知識庫沒有運費定價、漏收賠償金額或私人聯絡資料；缺證據就說找不到適用依據，不能編造政策或數字。",
+        "staff_text": "訂單事實查SQLite，聊天不安排。運費、賠償及私人資料無依據，不編政策或數字；缺證據就拒答。"
+      },
+      "appropriateness": "負例：本段只有知識界線，明示沒有運費政策，不能回答題目要求的正式金額。",
+      "can_answer_requested_fact": false,
+      "representations": {
+        "title_section_raw_aliases": "操作問答來源服務與Cosine距離\n模型或向量服務無法使用時怎麼查\n2. 問答只引用本次知識庫證據，訂單狀態與文件可用性仍查SQLite，聊天不執行安排。知識庫沒有運費定價、漏收賠償金額或私人聯絡資料；缺證據就說找不到適用依據，不能編造政策或數字。\n模型服務不能用怎麼辦\n為什麼只顯示原文\nCosine相似度怎麼看\ncostin向量距離怎麼算",
+        "title_section_raw": "操作問答來源服務與Cosine距離\n模型或向量服務無法使用時怎麼查\n2. 問答只引用本次知識庫證據，訂單狀態與文件可用性仍查SQLite，聊天不執行安排。知識庫沒有運費定價、漏收賠償金額或私人聯絡資料；缺證據就說找不到適用依據，不能編造政策或數字。",
+        "title_section_staff": "操作問答來源服務與Cosine距離\n模型或向量服務無法使用時怎麼查\n訂單事實查SQLite，聊天不安排。運費、賠償及私人資料無依據，不編政策或數字；缺證據就拒答。",
+        "title_section": "操作問答來源服務與Cosine距離\n模型或向量服務無法使用時怎麼查"
+      },
+      "scores": {
+        "title_section_raw_aliases": {
+          "cosine_similarity": 0.399653,
+          "cosine_distance": 0.600347,
+          "band": "rejected",
+          "characters": 171
+        },
+        "title_section_raw": {
+          "cosine_similarity": 0.400083,
+          "cosine_distance": 0.599917,
+          "band": "rejected",
+          "characters": 124
+        },
+        "title_section_staff": {
+          "cosine_similarity": 0.438317,
+          "cosine_distance": 0.561683,
+          "band": "rejected",
+          "characters": 81
+        },
+        "title_section": {
+          "cosine_similarity": 0.397832,
+          "cosine_distance": 0.602168,
+          "band": "rejected",
+          "characters": 33
+        }
+      },
+      "best_similarity_variant": "title_section_staff"
+    }
+  ],
+  "positive_mean_similarity": {
+    "title_section_raw_aliases": 0.664107,
+    "title_section_raw": 0.685309,
+    "title_section_staff": 0.676456,
+    "title_section": 0.685062
+  },
+  "unsupported_cost_similarity": {
+    "title_section_raw_aliases": 0.399653,
+    "title_section_raw": 0.400083,
+    "title_section_staff": 0.438317,
+    "title_section": 0.397832
+  },
+  "recommendations": [
+    "此為四題、每題一個人工選定代表段落的表徵研究，不是全庫召回率或最終問答準確率。",
+    "不得僅因某表徵分數較高就改門檻；需比較未支持運費負例的分數、完整流程召回及原文適切性。",
+    "title+section省略步驟與否定詞，縱使分數高也不能取代完整原文；索引payload仍須保存原文與版本。",
+    "staff_text是人工逐步對應的員工版，可作輔助檢索候選；採用前應以更多同義問句及負例做獨立驗證。",
+    "aliases應針對實際操作問法，不把不相關或純套語當作增加分數的方法。",
+    "label_redownload在目前問題集不存在，依任務選用同主題download_side_effect原題，未捏造題目來源。"
+  ],
+  "limitations": "Each case compares one grounded or explicitly unanswerable paragraph, not top-k retrieval; single live batch, no latency SLA or production accuracy claim."
+}

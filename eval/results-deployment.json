@@ -1,0 +1,23 @@
+{
+  "checked_at": "2026-12-09T21:34:10.637764+08:00",
+  "public_url": "https://maiden-youth-veterans-eclipse.trycloudflare.com",
+  "public_health_status": 200,
+  "deployment": "Docker website on desktop via Cloudflare Quick Tunnel",
+  "persistent_hostname_configured": false,
+  "named_tunnel_started": false,
+  "public_browser_report": "eval/results-public-live.json",
+  "browser_verified": [
+    "sample seed",
+    "SQLite lookup",
+    "n8n daily report",
+    "real RAG",
+    "Cosine and timings",
+    "validated selection cache"
+  ],
+  "independent_n8n": true,
+  "limitations": [
+    "Quick Tunnel address may change after restart",
+    "Desktop and Docker must remain running",
+    "Windows reboot and named-domain setup not verified"
+  ]
+}

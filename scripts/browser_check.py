@@ -1,191 +1,159 @@
-"""Chrome 全站驗收；先啟動 Streamlit。--live 另驗真實 RAG 與 n8n。"""
-import argparse
+"""以真實 Chrome 驗收模擬工作台；先啟動 localhost:8501。"""
+import csv
+import io
 import json
 import sys
 from pathlib import Path
+
 from playwright.sync_api import expect, sync_playwright
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from app.common import now
 
 
-def check(live=False):
-    output = Path('artifacts/browser')
+def check():
+    expect.set_options(timeout=30000)
+    output = Path("artifacts/rebuild-final")
     output.mkdir(parents=True, exist_ok=True)
-    reports = []
+    results = []
     with sync_playwright() as runtime:
-        browser = runtime.chromium.launch(channel='chrome', headless=True)
-        for width, height in [(1366,768),(1440,900)]:
-            page = browser.new_page(viewport={'width':width,'height':height}, locale='zh-TW')
+        browser = runtime.chromium.launch(channel="chrome", headless=True)
+        for width, height in [(1366, 768), (1440, 900)]:
+            page = browser.new_page(viewport={"width": width, "height": height}, locale="zh-TW", accept_downloads=True)
             page.set_default_timeout(30000)
-            page.goto('http://127.0.0.1:8501')
-            expect(page.get_by_role('heading',name='今日待辦',exact=True)).to_be_visible()
-            sidebar = page.get_by_test_id('stSidebar')
+            page.goto("http://127.0.0.1:8501")
+            expect(page.get_by_role("heading", name="訂單作業", exact=True)).to_be_visible()
+            checks = []
 
             def go(label):
-                sidebar.get_by_role('button',name=label,exact=True).click()
-                expect(page.get_by_role('heading',name=label,exact=True)).to_be_visible()
-                expect(page.get_by_role('heading',name=label,exact=True)).to_be_in_viewport()
-                page.wait_for_timeout(500)
+                page.get_by_test_id("stSidebar").get_by_role("button", name=label, exact=True).click()
+                heading = page.get_by_role("heading", name=label, exact=True)
+                expect(heading).to_be_visible()
+                expect(heading).to_be_in_viewport()
+                page.wait_for_timeout(700)
+
+            def select(label, value):
+                field = page.get_by_role("combobox", name=label, exact=True)
+                field.click()
+                if field.get_attribute("aria-expanded") != "true":
+                    field.press("ArrowDown")
+                page.get_by_role("option", name=value, exact=True).click()
+
+            def metrics(values):
+                expect(page.get_by_test_id("stMetricValue")).to_have_text([str(v) for v in values])
 
             def shot(label):
-                page.wait_for_timeout(500)
-                page.screenshot(path=str(output / f'{label}-{width}.png'))
-                assert page.get_by_test_id('stException').count() == 0
-                assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+                page.wait_for_timeout(300)
+                assert page.get_by_test_id("stException").count() == 0
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                page.screenshot(path=str(output / f"{label}-{width}.png"))
 
-            def expand(label):
-                summary=page.locator('summary').filter(has=page.get_by_text(label,exact=True))
-                panel=summary.locator('..')
-                opened=panel.evaluate("el => el.open")
-                if not opened:
-                    summary.click()
-                return panel
+            def send(question):
+                count = page.get_by_test_id("stChatMessage").count()
+                field = page.get_by_test_id("stChatInput").get_by_role("textbox")
+                field.fill(question)
+                field.press("Enter")
+                expect(page.get_by_test_id("stChatMessage")).to_have_count(count + 2)
+                reply = page.get_by_test_id("stChatMessage").last
+                expect(reply).to_be_visible()
+                return reply
 
-            def send(text):
-                entry=page.get_by_test_id('stChatInput').get_by_role('textbox')
-                count=page.get_by_test_id('stChatMessage').count()
-                entry.fill(text)
-                entry.press('Enter')
-                expect(page.get_by_test_id('stChatMessage')).to_have_count(count+2,timeout=150000)
-                expect(page.get_by_test_id('stChatMessage').last).to_be_visible(timeout=150000)
+            def download(label, filename):
+                with page.expect_download() as pending:
+                    page.get_by_role("button", name=label, exact=True).click()
+                target = output / f"{width}-{filename}"
+                pending.value.save_as(target)
+                return target.read_text(encoding="utf-8-sig")
 
-            # 由設定選擇服務方式，離開頁面後也必須保留。
-            go('系統設定')
-            page.get_by_role('tab',name='服務與查核',exact=True).click()
-            for label, value in [('作業問答模式','本機文件查詢'),('交班清單產生方式','本機預覽')]:
-                page.get_by_role('combobox',name=label,exact=True).click()
-                page.get_by_role('option',name=value,exact=True).click()
-            go('交班清單')
-            page.get_by_role('button',name='產生異常交班清單',exact=True).click()
-            expect(page.get_by_text('已整理 0 個包裹',exact=True)).to_be_visible()
-            expect(page.get_by_text('今天的來源資料尚未更新',exact=False)).to_be_visible()
-            shot('handoff-zero')
+            go("系統設定")
+            select("操作問答模式", "本機文件查詢")
+            select("日報產生方式", "本機預覽")
+            shot("settings")
+            go("作業日報")
+            page.get_by_role("button", name="產生作業日報", exact=True).click()
+            metrics([0, 0, 0, 0])
+            expect(page.get_by_text("目前沒有訂單。", exact=False)).to_be_visible()
+            assert len(list(csv.DictReader(io.StringIO(download("下載日報 CSV", "report-zero.csv"))))) == 0
+            shot("report-zero")
+            checks.append("零筆日報與 CSV")
 
-            go('資料匯入')
-            page.get_by_role('button',name='載入本次模擬快照',exact=True).click()
-            expect(page.get_by_test_id('stMetricValue').first).to_have_text('13')
-            shot('import-preview')
-            page.get_by_role('button',name='確認匯入',exact=True).click()
-            expect(page.get_by_text('匯入完成：',exact=False)).to_be_visible()
-            expect(page.get_by_test_id('stMetricValue').nth(2)).to_have_text('13')
-            go('今日待辦')
-            expect(page.get_by_test_id('stMetricValue').first).to_have_text('10')
-            shot('today')
-            expand('查單與交班')
-            query=page.get_by_role('textbox',name='訂單編號',exact=True)
-            query.fill('DEMO-001');query.press('Enter')
-            expect(page.get_by_role('heading',name='DEMO-001 · P1',exact=True)).to_be_visible()
-            page.wait_for_timeout(500)
-            form=page.get_by_test_id('stForm').first
-            form.scroll_into_view_if_needed()
-            form.get_by_text('處理中',exact=True).click()
-            form.get_by_role('textbox',name='備註與下一步',exact=True).fill('已聯絡窗口，15:30 再確認。')
-            form.get_by_role('button',name='儲存交班紀錄',exact=True).click()
-            expect(page.get_by_text('交班紀錄已儲存：',exact=False)).to_be_visible()
-            page.get_by_text('交班紀錄已儲存：',exact=False).scroll_into_view_if_needed()
-            shot('detail-saved')
-            form=page.get_by_test_id('stForm').first
-            form.scroll_into_view_if_needed()
-            shot('detail-form')
+            go("訂單作業")
+            expect(page.get_by_role("button", name="模擬同步", exact=True)).to_be_disabled()
+            page.get_by_role("button", name="新增範例資料", exact=True).click()
+            metrics([30, 16, 3, 9])
+            shot("orders")
+            page.get_by_role("button", name="新增範例資料", exact=True).click()
+            expect(page.get_by_text("範例已就緒：新增 0", exact=False)).to_be_visible()
+            metrics([30, 16, 3, 9])
+            checks.append("一鍵新增 30 訂單 31 包裹；重複匯入不新增")
+            go("操作問答")
+            expect(send("DEMO-001 現在是什麼狀態？")).to_contain_text("READY_TO_SHIP")
+            go("訂單作業")
+            for index in range(2):
+                canvas = page.get_by_test_id("stDataFrame").first.locator("canvas").first
+                canvas.scroll_into_view_if_needed()
+                box = canvas.bounding_box()
+                page.mouse.click(box["x"] + 51, box["y"] + 53 + index * 35)
+                expect(page.get_by_text(f"已選 {index + 1} 包", exact=False)).to_be_visible()
+                page.wait_for_timeout(400)
+            page.get_by_role("button", name="核對並模擬安排", exact=True).click()
+            dialog = page.get_by_role("dialog")
+            expect(dialog.get_by_role("heading", name="核對本次模擬安排", exact=True)).to_be_visible()
+            expect(dialog).to_contain_text("DEMO-001 / P1")
+            expect(dialog).to_contain_text("DEMO-002 / P1")
+            metrics([30, 16, 3, 9])
+            shot("confirm-modal")
+            dialog.get_by_role("button", name="確認模擬安排", exact=True).click()
+            expect(dialog).to_have_count(0)
+            metrics([30, 14, 5, 11])
+            html = download("下載示範寄件單", "label.html")
+            assert all(word in html for word in ["DEMO", "SAMPLE", "非官方", "DEMO-001", "P1"])
+            metrics([30, 14, 5, 11])
+            shot("arranged-document")
+            checks.append("實際勾選兩包、原生核對對話框、安排及純讀 DEMO 文件下載")
 
-            go('作業問答')
-            shot('chat-start')
-            page.get_by_role('button',name='DEMO-002 交寄了嗎？',exact=True).click()
-            expect(page.get_by_role('button',name='P2',exact=True)).to_be_visible()
-            shot('chat-clarification')
-            page.get_by_role('button',name='P2',exact=True).click()
-            expect(page.get_by_text('P2 已有實際交接紀錄：',exact=False)).to_be_visible()
-            shot('chat-facts')
-            send('ABC-999 交寄了嗎？')
-            expect(page.get_by_test_id('stChatMessage').last).to_contain_text('找不到這張訂單')
-            send('DEMO-001 物流沒來收怎麼處理？')
-            expect(page.get_by_test_id('stChatMessage').last).to_contain_text('本機文件查詢')
-            shot('chat-offline')
-            send('DEMO-001 火星量子電腦退款政策？')
-            expect(page.get_by_test_id('stChatMessage').last).to_contain_text('找不到足夠且適用')
-            shot('chat-refusal')
-            send('DEMO-012 怎麼交寄？')
-            expect(page.get_by_test_id('stChatMessage').last).to_contain_text('人工確認')
-            shot('chat-conflict')
-            go('今日待辦')
-            go('作業問答')
-            before=page.get_by_test_id('stChatMessage').count()
-            page.get_by_role('button',name='新對話',exact=True).click()
-            expect(page.get_by_test_id('stChatMessage')).to_have_count(0)
-            assert before > 0
+            page.get_by_role("button", name="模擬同步", exact=True).click()
+            metrics([31, 15, 5, 11])
+            checks.append("補抓新增與舊單更新")
+            go("操作問答")
+            expect(send("DEMO-001 現在是什麼狀態？")).to_contain_text("PROCESSED")
+            expect(send("DEMO-999 現在是什麼狀態？")).to_contain_text("找不到")
+            page.get_by_role("button", name="新對話", exact=True).click()
+            expect(page.get_by_test_id("stChatMessage")).to_have_count(0)
+            reply = send("下載寄件單會再次安排出貨嗎？")
+            expect(reply).to_contain_text("本機文件")
+            expect(reply.get_by_text("查看相關文件原文", exact=True)).to_be_visible()
+            shot("chat-offline")
+            page.get_by_role("button", name="新對話", exact=True).click()
+            expect(page.get_by_test_id("stChatMessage")).to_have_count(0)
+            reply = send("DEMO-001 火星量子電腦退款政策？")
+            expect(reply).to_contain_text("找不到足")
+            expect(reply).to_contain_text("請補充")
+            expect(reply.get_by_text("查看引用原文", exact=True)).to_have_count(0)
+            checks.append("SQL 即時狀態、未知訂單、本機原文、無資料拒答")
 
-            go('資料匯入')
-            page.get_by_text('下午補抓模擬資料',exact=True).click()
-            page.get_by_role('button',name='載入本次模擬快照',exact=True).click()
-            expect(page.get_by_test_id('stMetricValue').nth(0)).to_have_text('1')
-            expect(page.get_by_test_id('stMetricValue').nth(1)).to_have_text('1')
-            expect(page.get_by_test_id('stMetricValue').nth(2)).to_have_text('3')
-            page.get_by_role('button',name='確認匯入',exact=True).click()
-            expect(page.get_by_text('匯入完成：',exact=False)).to_be_visible()
-            go('今日待辦')
-            expand('查單與交班')
-            query=page.get_by_role('textbox',name='訂單編號',exact=True)
-            query.fill('DEMO-001');query.press('Enter')
-            expect(page.get_by_role('heading',name='DEMO-001 · P1',exact=True)).to_be_visible()
-            expand('查看歷次紀錄（1）')
-            expect(page.get_by_text('已聯絡窗口，15:30 再確認。',exact=True)).to_be_visible()
-
-            go('系統設定')
-            shot('settings')
-            if live and width==1366:
-                page.get_by_role('tab',name='服務與查核',exact=True).click()
-                for label,value in [('作業問答模式','自動連線'),('交班清單產生方式','工作流服務')]:
-                    page.get_by_role('combobox',name=label,exact=True).click()
-                    page.get_by_role('option',name=value,exact=True).click()
-                go('作業問答')
-                send('DEMO-001 包裹已備好但物流沒來收，怎麼處理？')
-                message=page.get_by_test_id('stChatMessage').last
-                expect(message).to_contain_text('依據：',timeout=150000)
-                expect(message.get_by_text('查看引用原文',exact=True)).to_be_visible(timeout=150000)
-                page.get_by_test_id('stChatMessage').nth(-2).scroll_into_view_if_needed()
-                shot('chat-live-answer')
-                expand('本次查詢條件')
-                expect(page.get_by_text('查詢方式：向量檢索',exact=True)).to_be_visible()
-                message.locator('summary').last.scroll_into_view_if_needed()
-                shot('chat-live-bottom')
-                # 來源區可以捲到輸入列上方；未靠裁切隱藏長答案。
-                source=message.get_by_text('依據：',exact=False)
-                source.scroll_into_view_if_needed()
-                source_box=source.bounding_box();input_box=page.get_by_test_id('stChatInput').bounding_box()
-                assert source_box['y']+source_box['height'] <= input_box['y']
-                shot('chat-live-sources')
-            go('交班清單')
-            page.get_by_role('button',name='產生異常交班清單',exact=True).click()
-            expect(page.get_by_text('已整理',exact=False)).to_be_visible()
-            with page.expect_download() as download:
-                page.get_by_role('button',name='匯出交班 CSV',exact=True).click()
-            destination=output/f'handoff-{width}.csv'
-            download.value.save_as(str(destination))
-            assert 'DEMO-' in destination.read_text(encoding='utf-8-sig')
-            expand('晴日館 ／ 待確認物流收件　1 件')
-            expect(page.get_by_text('新竹物流 · 處理中',exact=False)).to_be_visible()
-            shot('handoff')
-            go('今日待辦')
-            panel=expand('查看包裹原因與交班')
-            panel.get_by_test_id('stForm').scroll_into_view_if_needed()
-            page.wait_for_timeout(500)
-            panel.get_by_test_id('stForm').get_by_text('已結案',exact=True).click()
-            panel.get_by_role('button',name='儲存交班紀錄',exact=True).click()
-            saved=page.get_by_text('交班紀錄已儲存：',exact=False)
-            expect(saved).to_contain_text('已結案')
-            expect(page.get_by_test_id('stMetricValue').first).to_have_text('9')
-            saved.scroll_into_view_if_needed()
-            shot('closed-saved')
-            reports.append({'viewport':f'{width}x{height}', 'passed':True,
-                'checks':['匯入預覽','重複匯入','交班儲存確認','結案離開待辦仍顯示成功','下午補抓1/1/3','交班歷史保留','多包裹補問','未知訂單','本機原文','無證據拒答','資料矛盾','新對話','CSV下載','頁面無例外','來源不被輸入列遮擋' if live and width==1366 else '全站操作'],
-                'real_rag':bool(live and width==1366), 'handoff_backend':'n8n' if live and width==1366 else 'local'})
-            print(f'{width}x{height}: all pages, import, notes, refresh, chat, handoff CSV passed',flush=True)
+            go("作業日報")
+            page.get_by_role("button", name="產生作業日報", exact=True).click()
+            metrics([31, 32, 1, 2])
+            rows = list(csv.DictReader(io.StringIO(download("下載日報 CSV", "report.csv"))))
+            assert len(rows) == 3
+            assert sum(int(r["訂單數"]) for r in rows) == 31
+            assert sum(int(r["包裹數"]) for r in rows) == 32
+            shot("report")
+            checks.append("日報區分訂單/包裹與來源/當日安排；CSV 件數正確")
+            go("系統設定")
+            expect(page.get_by_role("combobox", name="操作問答模式", exact=True)).to_have_value("本機文件查詢")
+            expect(page.get_by_role("combobox", name="日報產生方式", exact=True)).to_have_value("本機預覽")
+            checks.append("服務模式跨頁保留；無頁面錯誤與水平溢出")
+            results.append({"viewport": f"{width}x{height}", "passed": checks})
             page.close()
         browser.close()
-    Path('eval/results-browser.json').write_text(json.dumps({'generated_at':now().isoformat(),'runs':reports},ensure_ascii=False,indent=2),encoding='utf-8')
+    report = {"tested_at": now().isoformat(), "mode": "offline", "real_rag_verified": False,
+              "real_n8n_verified": False, "results": results}
+    Path("eval").mkdir(exist_ok=True)
+    Path("eval/results-browser.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(json.dumps(report, ensure_ascii=False, indent=2))
 
 
-if __name__=='__main__':
-    parser=argparse.ArgumentParser()
-    parser.add_argument('--live',action='store_true')
-    check(parser.parse_args().live)
+if __name__ == "__main__":
+    check()

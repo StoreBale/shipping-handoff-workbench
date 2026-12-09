@@ -2,16 +2,17 @@
 import os
 import tempfile
 import streamlit as st
-from app.common import ROOT, now
-from app.config import config, load_local_config, load_settings
+from app.common import now
+from app.config import load_local_config, load_settings
 from app.database import connect
-from app.orders import worklist
-from app.ui_operations import today_page, import_page, handoff_page, settings_page
+from app.ui_settings import settings_page
+from app.ui_operator import operator_page
+from app.ui_reports import report_page
 from app.ui_chat import chat_page
 
 
 def render_app():
-    st.set_page_config(page_title="出貨交接工作台", page_icon="📦", layout="wide")
+    st.set_page_config(page_title="電商訂單操作台", page_icon="📦", layout="wide")
     load_local_config()
     try:
         for key, value in st.secrets.to_dict().items():
@@ -19,15 +20,12 @@ def render_app():
                 os.environ.setdefault(key, str(value))
     except FileNotFoundError:
         pass
-    public = config("APP_MODE", "public_demo") == "public_demo"
-    if public:
-        if "database" not in st.session_state:
-            handle, path = tempfile.mkstemp(suffix=".db", prefix="shipping_demo_")
-            os.close(handle)
-            st.session_state.database = path
-        db_path = st.session_state.database
-    else:
-        db_path = config("DATABASE_PATH", str(ROOT / "data/workbench.db"))
+    # 此版本固定為展示：每個瀏覽器工作階段使用獨立模擬資料庫。
+    if "database" not in st.session_state:
+        handle, path = tempfile.mkstemp(suffix=".db", prefix="shipping_demo_")
+        os.close(handle)
+        st.session_state.database = path
+    db_path = st.session_state.database
     settings = st.session_state.get("settings", load_settings())
     st.markdown("""<style>
       .stApp{background:#f6f8fa;color:#20313c}
@@ -48,34 +46,31 @@ def render_app():
       [data-testid=stSidebar] [data-testid=stRadio] label{padding:5px 0}
     </style>""", unsafe_allow_html=True)
     with st.sidebar:
-        st.markdown("### 出貨交接工作台")
-        st.caption("每日出貨・班別協作")
+        st.markdown("### 電商訂單操作台")
+        st.caption("模擬作業 · AI 使用助手")
         st.divider()
-        page = st.session_state.setdefault("page", "今日待辦")
-        for label in ["今日待辦", "作業問答", "交班清單"]:
+        page = st.session_state.setdefault("page", "訂單作業")
+        for label in ["訂單作業", "操作問答", "作業日報"]:
             if st.button(label, key="nav_" + label, type="primary" if page == label else "tertiary", width="stretch"):
                 st.session_state.page = label
                 st.rerun()
         st.divider()
         st.caption("管理")
-        for label in ["資料匯入", "系統設定"]:
+        for label in ["系統設定"]:
             if st.button(label, key="nav_" + label, type="primary" if page == label else "tertiary", width="stretch"):
                 st.session_state.page = label
                 st.rerun()
         st.divider()
-        st.caption("示範資料 · 無客戶個資" if public else "內部作業環境")
+        st.caption("模擬展示 · 無真實平台連線")
         st.caption(now().strftime("%m/%d %H:%M") + " · 台北時間")
     db = connect(db_path)
     try:
-        items = worklist(db, settings)
-        if page == "今日待辦":
-            today_page(db, items, settings)
-        elif page == "作業問答":
+        if page == "訂單作業":
+            operator_page(db, settings)
+        elif page == "操作問答":
             chat_page(db, settings)
-        elif page == "交班清單":
-            handoff_page(items)
-        elif page == "資料匯入":
-            import_page(db, public)
+        elif page == "作業日報":
+            report_page(db)
         else:
             settings_page(settings)
         if st.session_state.get("rendered_page") != page:

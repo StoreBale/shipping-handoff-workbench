@@ -164,26 +164,31 @@ def test_streamlit_pages():
     from streamlit.testing.v1 import AppTest
     app = AppTest.from_file(str(Path(__file__).parents[1] / "main.py"), default_timeout=20).run()
     assert not app.exception
-    for page in ["資料匯入", "作業問答", "交班清單", "系統設定", "今日待辦"]:
+    assert app.title[0].value == "訂單作業"
+    for page in ["操作問答", "作業日報", "系統設定", "訂單作業"]:
         next(b for b in app.sidebar.button if b.label == page).click().run()
         assert not app.exception, page
-        if page == "系統設定":
-            next(b for b in app.button if b.label == "套用本次展示設定").click().run()
-            assert not app.exception
+        assert app.title[0].value == page
 
 
-def test_streamlit_import_and_handoff():
+def test_streamlit_seed_sync_and_daily_report():
     from streamlit.testing.v1 import AppTest
     app = AppTest.from_file(str(Path(__file__).parents[1] / "main.py"), default_timeout=20).run()
-    next(b for b in app.sidebar.button if b.label == "資料匯入").click().run()
-    next(b for b in app.button if b.label == "載入本次模擬快照").click().run()
-    next(b for b in app.button if b.label == "確認匯入").click().run()
+    assert next(b for b in app.button if b.label == "模擬同步").disabled
+    next(b for b in app.button if b.label == "新增範例資料").click().run()
     assert not app.exception
-    next(b for b in app.sidebar.button if b.label == "今日待辦").click().run()
-    assert int(app.metric[0].value) > 0
-    next(b for b in app.sidebar.button if b.label == "交班清單").click().run()
-    next(b for b in app.button if b.label == "產生異常交班清單").click().run()
-    assert app.success and not app.exception
+    assert int(app.metric[0].value) == 30
+    next(b for b in app.button if b.label == "新增範例資料").click().run()
+    assert int(app.metric[0].value) == 30
+    connection = connect(app.session_state['database'])
+    assert len(orders(connection)) == 31
+    connection.close()
+    next(b for b in app.button if b.label == "模擬同步").click().run()
+    assert int(app.metric[0].value) == 31
+    next(b for b in app.sidebar.button if b.label == "作業日報").click().run()
+    next(b for b in app.button if b.label == "產生作業日報").click().run()
+    assert not app.exception
+    assert [metric.value for metric in app.metric] == ['31', '32', '1', '0']
 
 
 def test_settings_validation():
@@ -239,69 +244,101 @@ def test_demo_works_before_morning_and_at_night(db, hour):
 def test_service_mode_survives_navigation():
     from streamlit.testing.v1 import AppTest
     app = AppTest.from_file(str(Path(__file__).parents[1] / 'main.py'), default_timeout=20).run()
-    next(b for b in app.sidebar.button if b.label=='系統設定').click().run()
+    next(b for b in app.sidebar.button if b.label == '系統設定').click().run()
     app.selectbox(key='rag_mode_widget').set_value('本機文件查詢').run()
-    next(b for b in app.sidebar.button if b.label=='今日待辦').click().run()
-    next(b for b in app.sidebar.button if b.label=='作業問答').click().run()
-    assert app.session_state['rag_mode']=='本機文件查詢'
-    next(b for b in app.sidebar.button if b.label=='系統設定').click().run()
-    assert app.selectbox(key='rag_mode_widget').value=='本機文件查詢'
+    app.selectbox(key='report_mode_widget').set_value('n8n 工作流').run()
+    next(b for b in app.sidebar.button if b.label == '訂單作業').click().run()
+    next(b for b in app.sidebar.button if b.label == '操作問答').click().run()
+    assert app.session_state['rag_mode'] == '本機文件查詢'
+    assert app.session_state['report_service'] == 'n8n 工作流'
+    next(b for b in app.sidebar.button if b.label == '系統設定').click().run()
+    assert app.selectbox(key='rag_mode_widget').value == '本機文件查詢'
+    assert app.selectbox(key='report_mode_widget').value == 'n8n 工作流'
     assert not app.exception
 
 
-def test_search_and_pending_same_package_have_independent_forms():
+def test_empty_daily_report_is_normal_and_does_not_seed_orders():
     from streamlit.testing.v1 import AppTest
-    app=AppTest.from_file(str(Path(__file__).parents[1]/'main.py'),default_timeout=20).run()
-    next(b for b in app.sidebar.button if b.label=='資料匯入').click().run()
-    next(b for b in app.button if b.label=='載入本次模擬快照').click().run()
-    next(b for b in app.button if b.label=='確認匯入').click().run()
-    next(b for b in app.sidebar.button if b.label=='今日待辦').click().run()
-    app.text_input[0].set_value('DEMO-003').run()
+    app = AppTest.from_file(str(Path(__file__).parents[1] / 'main.py'), default_timeout=20).run()
+    next(b for b in app.sidebar.button if b.label == '作業日報').click().run()
+    next(b for b in app.button if b.label == '產生作業日報').click().run()
+    assert [metric.value for metric in app.metric] == ['0', '0', '0', '0']
+    assert any('目前沒有訂單' in message.value for message in app.info)
+    connection = connect(app.session_state['database'])
+    assert not orders(connection)
+    connection.close()
     assert not app.exception
-    app.text_area[0].set_value('測試交班備註')
-    next(b for b in app.button if b.label=='儲存交班紀錄').click().run()
-    assert not app.exception
-    assert any('交班紀錄已儲存' in value.value for value in app.success)
 
 
-def test_browser_morning_and_afternoon_are_one_snapshot_series():
+def test_arrange_requires_confirmation_and_shop_change_clears_selection():
     from streamlit.testing.v1 import AppTest
-    app=AppTest.from_file(str(Path(__file__).parents[1]/'main.py'),default_timeout=20).run()
-    next(b for b in app.sidebar.button if b.label=='資料匯入').click().run()
-    next(b for b in app.button if b.label=='載入本次模擬快照').click().run()
-    next(b for b in app.button if b.label=='確認匯入').click().run()
-    anchor=app.session_state['demo_at']
-    app.radio[0].set_value('下午補抓模擬資料').run()
-    next(b for b in app.button if b.label=='載入本次模擬快照').click().run()
-    assert app.session_state['demo_at']==anchor
-    assert [m.value for m in app.metric]==['1','1','3','0']
+    from app.demo_operations import key_of, list_demo_orders
+    app = AppTest.from_file(str(Path(__file__).parents[1] / 'main.py'), default_timeout=20).run()
+    next(b for b in app.button if b.label == '新增範例資料').click().run()
+    connection = connect(app.session_state['database'])
+    shop = app.selectbox(key='operator_shop').value
+    keys = [key_of(row) for row in list_demo_orders(connection) if row['shop'] == shop and row['workflow_state'] == 'READY_TO_SHIP'][:2]
+    assert len(keys) == 2
+    before = list(connection.execute('SELECT * FROM demo_jobs WHERE kind="模擬安排"'))
+    app.session_state['selected_packages'] = set(keys)
+    app.session_state['grid_revision'] = app.session_state.get('grid_revision', 0) + 1
+    app.run()
+    button = next(b for b in app.button if b.label == '核對並模擬安排')
+    assert not button.disabled
+    button.click().run()
+    assert not app.exception
+    assert app.session_state['confirm_batch'] == sorted(keys)
+    assert list(connection.execute('SELECT * FROM demo_jobs WHERE kind="模擬安排"')) == before
+    different = next(option for option in app.selectbox(key='operator_shop').options if option != shop)
+    app.selectbox(key='operator_shop').set_value(different).run()
+    assert not app.session_state['selected_packages']
+    assert 'confirm_batch' not in app.session_state
+    assert next(b for b in app.button if b.label == '核對並模擬安排').disabled
+    assert list(connection.execute('SELECT * FROM demo_jobs WHERE kind="模擬安排"')) == before
+    connection.close()
     assert not app.exception
 
 
-def test_close_pending_package_confirms_even_when_row_disappears():
+def test_mock_sync_invalidates_pending_confirmation():
     from streamlit.testing.v1 import AppTest
-    app=AppTest.from_file(str(Path(__file__).parents[1]/'main.py'),default_timeout=20).run()
-    next(b for b in app.sidebar.button if b.label=='資料匯入').click().run()
-    next(b for b in app.button if b.label=='載入本次模擬快照').click().run()
-    next(b for b in app.button if b.label=='確認匯入').click().run()
-    next(b for b in app.sidebar.button if b.label=='今日待辦').click().run()
-    next(s for s in app.radio if s.label=='處理狀態').set_value('已結案')
-    next(b for b in app.button if b.label=='儲存交班紀錄').click().run()
-    assert int(app.metric[0].value)==9
-    assert any('DEMO-003' in message.value and '已結案' in message.value for message in app.success)
+    from app.demo_operations import key_of, list_demo_orders
+    app = AppTest.from_file(str(Path(__file__).parents[1] / 'main.py'), default_timeout=20).run()
+    next(b for b in app.button if b.label == '新增範例資料').click().run()
+    connection = connect(app.session_state['database'])
+    row = next(row for row in list_demo_orders(connection) if row['order_id'] == 'DEMO-001')
+    app.session_state['selected_packages'] = {key_of(row)}
+    app.session_state['grid_revision'] = app.session_state.get('grid_revision', 0) + 1
+    app.run()
+    next(b for b in app.button if b.label == '核對並模擬安排').click().run()
+    assert app.session_state['confirm_batch']
+    next(b for b in app.button if b.label == '模擬同步').click().run()
+    assert 'confirm_batch' not in app.session_state
+    assert key_of(row) not in app.session_state['selected_packages']
+    assert not list(connection.execute('SELECT * FROM demo_jobs WHERE kind="模擬安排"'))
+    connection.close()
     assert not app.exception
 
 
-def test_detail_preserves_original_deadline_when_rule_overrides_it():
+def test_confirmed_mock_arrangement_updates_only_selected_packages():
     from streamlit.testing.v1 import AppTest
-    app=AppTest.from_file(str(Path(__file__).parents[1]/'main.py'),default_timeout=20).run()
-    next(b for b in app.sidebar.button if b.label=='資料匯入').click().run()
-    next(b for b in app.button if b.label=='載入本次模擬快照').click().run()
-    next(b for b in app.button if b.label=='確認匯入').click().run()
-    settings=load_settings()
-    settings['overrides']=[{'shop':'晴日館','logistics':'新竹物流','deadline_time':'17:00'}]
-    app.session_state['settings']=settings
-    next(b for b in app.sidebar.button if b.label=='今日待辦').click().run()
-    app.text_input[0].set_value('DEMO-001').run()
-    assert any('來源截止' in c.value and '18:00' in c.value for c in app.caption)
+    from app.demo_operations import key_of, list_demo_orders
+    app = AppTest.from_file(str(Path(__file__).parents[1] / 'main.py'), default_timeout=20).run()
+    next(b for b in app.button if b.label == '新增範例資料').click().run()
+    connection = connect(app.session_state['database'])
+    shop = app.selectbox(key='operator_shop').value
+    selected = [key_of(row) for row in list_demo_orders(connection) if row['shop'] == shop and row['workflow_state'] == 'READY_TO_SHIP'][:2]
+    initial_ready = int(app.metric[1].value)
+    app.session_state['selected_packages'] = set(selected)
+    app.session_state['grid_revision'] = app.session_state.get('grid_revision', 0) + 1
+    app.run()
+    next(b for b in app.button if b.label == '核對並模擬安排').click().run()
+    next(b for b in app.button if b.label == '確認模擬安排').click().run()
     assert not app.exception
+    assert int(app.metric[1].value) == initial_ready - 2
+    assert not app.session_state['selected_packages'] and 'confirm_batch' not in app.session_state
+    jobs = list(connection.execute('SELECT * FROM demo_jobs WHERE kind="模擬安排"'))
+    assert len(jobs) == 1
+    actual = {key_of(row): row for row in list_demo_orders(connection)}
+    assert all(actual[identity]['workflow_state'] == 'PROCESSED' and actual[identity]['label_available'] for identity in selected)
+    assert all(not actual[identity].get('collected_at') and not actual[identity].get('dropped_at') for identity in selected)
+    connection.close()

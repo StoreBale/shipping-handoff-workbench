@@ -18,6 +18,12 @@ def connect(path="data/workbench.db"):
       status TEXT NOT NULL, note TEXT NOT NULL, created_at TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS imports (
       id INTEGER PRIMARY KEY, created_at TEXT, summary TEXT);
+    CREATE TABLE IF NOT EXISTS demo_state (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS demo_jobs (
+      id INTEGER PRIMARY KEY, kind TEXT NOT NULL, shop TEXT NOT NULL,
+      created_at TEXT NOT NULL, summary TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS demo_arrangements (
+      order_pk INTEGER PRIMARY KEY, job_id INTEGER NOT NULL, arranged_at TEXT NOT NULL);
     """)
     return db
 

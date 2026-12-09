@@ -1,0 +1,84 @@
+{
+  "name": "模擬訂單作業日報",
+  "active": false,
+  "nodes": [
+    {
+      "id": "report-hook",
+      "name": "Demo Report Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "shipping-demo-report",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "shipping-demo-report",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      }
+    },
+    {
+      "id": "report-group",
+      "name": "Validate and Summarize",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// 僅彙整 Python 已確認的模擬平台狀態，不推算實體物流交接。\nconst p = $json.body ?? $json;\nconst states = ['READY_TO_SHIP','PROCESSED','SHIPPED','COMPLETED','UNPAID','CANCELLED'];\nconst fail = message => [{json: {status: 400, error: message}}];\nif (p.simulated !== true || !Array.isArray(p.orders) || !p.report_date || !p.generated_at || !p.activity)\n  return fail('simulation, dates, orders and activity are required');\nif (Object.keys(p.activity).sort().join(',') !== 'arranged_packages,sync_runs' ||\n    Object.values(p.activity).some(v => !Number.isInteger(v) || v < 0)) return fail('invalid activity');\nconst seen = new Set();\nconst groups = new Map();\nfor (const r of p.orders) {\n  if (!r || ['platform','shop','order_id','package_id'].some(k => typeof r[k] !== 'string' || !r[k]) ||\n      !r.order_id.startsWith('DEMO-') || !states.includes(r.workflow_state) || typeof r.label_available !== 'boolean')\n    return fail('invalid simulated package');\n  const key = JSON.stringify([r.platform,r.shop,r.order_id,r.package_id]);\n  if (seen.has(key)) return fail('duplicate package');\n  seen.add(key);\n  if (!groups.has(r.shop)) groups.set(r.shop, {shop:r.shop, order_ids:new Set(), package_count:0,\n    states:Object.fromEntries(states.map(s => [s,0])),label_count:0});\n  const g=groups.get(r.shop);\n  g.order_ids.add(JSON.stringify([r.platform,r.order_id]));\n  g.package_count++;g.states[r.workflow_state]++;g.label_count += Number(r.label_available);\n}\nconst output=[...groups.values()].map(({order_ids,...g})=>({...g,order_count:order_ids.size})).sort((a,b)=>a.shop.localeCompare(b.shop,'zh-TW'));\nreturn [{json:{status:200,simulated:true,report_date:p.report_date,generated_at:new Date().toISOString(),\n  order_count:output.reduce((n,g)=>n+g.order_count,0),package_count:p.orders.length,\n  groups:output,activity:p.activity,orders:p.orders}}];\n"
+      }
+    },
+    {
+      "id": "report-response",
+      "name": "Report Response",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        520,
+        0
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {
+          "responseCode": "={{ $json.status }}"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Demo Report Webhook": {
+      "main": [
+        [
+          {
+            "node": "Validate and Summarize",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate and Summarize": {
+      "main": [
+        [
+          {
+            "node": "Report Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "tags": []
+}

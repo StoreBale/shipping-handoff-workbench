@@ -1,0 +1,35 @@
+name: commerce-demo-web
+services:
+  web:
+    image: commerce-demo-web:local
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    ports:
+      - "127.0.0.1:${WEB_PORT:-18501}:8501"
+    environment:
+      TZ: Asia/Taipei
+    # 不放設定也能展示；需要外部 RAG/n8n 時才建立 web/.env。
+    env_file:
+      - path: .env
+        required: false
+    restart: unless-stopped
+    init: true
+  tunnel:
+    image: cloudflare/cloudflared@sha256:cfe98613e211b393c5dd7dfd7adc4d302a16d87d7601b5f193edf343cc1e0254
+    profiles: [named]
+    command: ["tunnel", "--no-autoupdate", "run"]
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:-}
+    depends_on:
+      web:
+        condition: service_healthy
+    restart: unless-stopped
+  quick-tunnel:
+    image: cloudflare/cloudflared@sha256:cfe98613e211b393c5dd7dfd7adc4d302a16d87d7601b5f193edf343cc1e0254
+    profiles: [quick]
+    command: ["tunnel", "--no-autoupdate", "--url", "http://web:8501"]
+    depends_on:
+      web:
+        condition: service_healthy
+    restart: unless-stopped

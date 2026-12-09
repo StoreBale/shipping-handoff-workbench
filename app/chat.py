@@ -28,9 +28,22 @@ def mentioned(text, values, case_sensitive=False):
 
 
 def general_topic(text):
+    if operator_topic(text):
+        return True
     topic = re.search(r"交班|重複匯入|重複訂單|補抓|一單多包|同單多包|結案是什麼", text)
     shipping = re.search(r"收件|交寄|沒來|備貨|門市|超商|取消|物流", text)
     return bool(topic and not shipping)
+
+
+def operator_topic(text):
+    """工具操作不依物流分流，不必為了查按鈕用法先填賣場與物流。"""
+    if re.search(r"操作台|介面|按鈕|這個程式", text) and not logistics_topic(text):
+        return True
+    return bool(re.search(r"範例資料|示範資料|同步|勾選|寄件單|下載|匯出|報表|日報|作業紀錄|作業中心|批次|每批|安排出貨|模擬安排|可.*安排|能.*安排|切換賣場|不同賣場|跨賣場|最新訂單|連線中斷|斷線|出貨失敗|重送|PROCESSED|READY_TO_SHIP|n8n", text, re.I))
+
+
+def logistics_topic(text):
+    return bool(re.search(r"備貨|門市|超商|收件|交寄|物流|沒來收|漏收", text))
 
 
 def fact_question(text):
@@ -52,11 +65,16 @@ def ask_employee(db, text, settings, previous=None, online=None):
     if not text:
         return reply(state, "請告訴我遇到的作業問題。"), state
     rows = orders(db)
+    if any(r.get("workflow_state") for r in rows):
+        # 安排紀錄與來源快照分開保存；每輪重新讀取有效作業狀態。
+        from app.demo_operations import list_demo_orders
+        effective = {r["id"]: r for r in list_demo_orders(db, settings)}
+        rows = [effective.get(r["id"], r) for r in rows]
     shops = sorted({r["shop"] for r in rows} or {r["shop"] for r in demo_rows()})
     platforms = sorted({r["platform"] for r in rows})
     known_ids = {r["order_id"] for r in rows}
     known_packages = {r["package_id"].casefold() for r in rows}
-    condition_tokens = {v.casefold() for v in shops + platforms + list(settings["logistics"])} | known_packages | {"711"}
+    condition_tokens = {v.casefold() for v in shops + platforms + list(settings["logistics"])} | known_packages | {"711", "n8n"}
     ids = mentioned(text, known_ids, case_sensitive=True) or mentioned(text, known_ids)
     explicit_ids = re.findall(r"(?<![A-Za-z0-9_-])DEMO-\d+(?![A-Za-z0-9_-])", text, re.I)
     explicit_ids += re.findall(r"(?:訂單|單號)\s*[:：#]?\s*([A-Za-z0-9][A-Za-z0-9_-]*)", text)
@@ -64,6 +82,9 @@ def ask_employee(db, text, settings, previous=None, online=None):
     for match in re.finditer(r"(?<![A-Za-z0-9_-])[A-Za-z0-9][A-Za-z0-9_-]*(?![A-Za-z0-9_-])", text):
         token = match.group()
         if token.isdigit():
+            # 「一次最多勾選50」是在問批次數量，不是查編號50；明確單號仍由前綴保留。
+            if re.search(r"每批|最多|一次|上限", text) and operator_topic(text):
+                continue
             before, after = text[:match.start()], text[match.end():]
             if before.endswith((":", "/", ".")) or after.startswith((":", "/", ".")) or re.match(r"\s*(小時|分鐘|天|點|時|分|件|包|個|筆|元|年|月|日|秒)", after):
                 continue
@@ -94,6 +115,7 @@ def ask_employee(db, text, settings, previous=None, online=None):
     question = state["question"] if state["awaiting"] and (not has_question or not residual) else text
     if not state["awaiting"]:
         question = text
+    logistics_question = logistics_topic(question)
     if len(ids) > 1:
         state.update(context={}, question=question, awaiting=True)
         return reply(state, "一次先確認一張訂單。你要查哪一張？", choices=ids), state
@@ -103,6 +125,9 @@ def ask_employee(db, text, settings, previous=None, online=None):
     elif not state["awaiting"] and (found_shops or carriers) and not re.search(r"這單|這張|同一張|原本", text):
         state["context"] = {}
     elif not state["awaiting"] and general_topic(text) and not re.search(r"這單|這張|同一張|原本", text):
+        state["context"] = {}
+    elif not state["awaiting"] and not logistics_question and not fact_question(question) and not re.search(r"這單|這張|同一張|原本", text):
+        # 新的無條件知識題，不沿用上一張訂單去猜它的業務條件。
         state["context"] = {}
     state.update(question=question, awaiting=True)
     ctx = state["context"]
@@ -134,12 +159,17 @@ def ask_employee(db, text, settings, previous=None, online=None):
             return reply(state, f"這張訂單記錄的物流是「{selected['logistics']}」，與你提到的「{carriers[0]}」不同。請先確認；我不會變更訂單資料。", "conflict"), state
         ctx.update({k: selected[k] for k in IDENTITY})
     is_fact = fact_question(question)
+    operation = operator_topic(question) or (not any(ctx.get(k) for k in IDENTITY) and not logistics_question)
+    if operation:
+        instruction = bool(re.search(r"怎麼|如何|流程|步驟|勾選後|不同賣場|跨賣場|每批|最多|上限|會.*(?:重送|重新|再次|重複|再安排|再出貨)|失敗|為什麼|為何|什麼意思", question))
+        explicit_state = bool(re.search(r"安排.*了嗎|是否已|現在.*狀態|可.*(?:下載|安排)|能.*(?:下載|安排)|有.*寄件單", question))
+        is_fact = not instruction and bool(selected or explicit_state)
     if selected:
         facts = judge(selected, settings)
         if facts["category"] == "交接資料不足":
             state["awaiting"] = False
             return reply(state, "這筆資料有需要人工確認的地方：" + readable_reason(facts["reason"]) + "。", "conflict", facts=facts), state
-    if selected and not is_fact:
+    if selected and not is_fact and (not operation or facts["cancelled"]):
         if facts["cancelled"] or facts["category"] == "已完成交接":
             state["awaiting"] = False
             message = "這張訂單已取消，已排除待出貨，不建議繼續安排交寄或催收。" if facts["cancelled"] else "這個包裹已有實際交接紀錄，已完成交接。"
@@ -154,17 +184,28 @@ def ask_employee(db, text, settings, previous=None, online=None):
             evidence = f"{selected['package_id']} 已有實際交接紀錄：{label} {dt(selected[field]).strftime('%m/%d %H:%M')}。"
         if facts["cancelled"]:
             evidence = "這張訂單已取消，已排除待出貨。"
+        workflow = selected.get("workflow_state")
+        workflow_text = ""
+        if workflow:
+            workflow_text = f"作業狀態：{selected.get('workflow_label', workflow)}（{workflow}）。\n\n"
+            if workflow == "PROCESSED":
+                workflow_text += "已安排出貨，不能據此認定物流已收件或已門市交寄。\n\n"
+            if re.search(r"寄件單|下載", question):
+                available = bool(selected.get("label_available"))
+                workflow_text += "示範寄件單：" + ("可下載 HTML，醒目標示 DEMO，非官方寄件單。" if available else "目前不可下載；請先核對作業狀態與安排紀錄。") + "\n\n"
+            if re.search(r"(?:可以|能不能|可不可以|能).*?(?:安排|出貨)", question):
+                workflow_text += ("此包裹目前可勾選進入模擬安排，仍須在確認畫面核對。" if workflow == "READY_TO_SHIP" else "此包裹不屬於待安排，不能再次安排出貨。") + "\n\n"
         extra = ""
         if "門檻" in question:
             extra = f"\n\n本單急單門檻為距截止 {policy(selected, settings)['urgent_hours']} 小時，依目前作業設定判斷。"
         if re.search(r"結案|處理中|交班狀態|內部狀態", question):
             records = history(db, selected["id"])
             extra += "\n\n內部處理狀態：「" + (records[0]["status"] if records else "待確認") + "」。內部結案不代表物流完成交接。"
-        status = f"目前列為「{facts['category']}」。"
+        status = "" if workflow else f"目前列為「{facts['category']}」。"
         if facts['urgency'] != "—":
             status += f"期限狀態是「{facts['urgency']}」。"
-        return reply(state, f"{evidence}\n\n" + status + extra, "facts", facts=facts), state
-    use_general = selected is None and general_topic(question) and not ctx.get("logistics") and not ctx.get("shop")
+        return reply(state, workflow_text + f"{evidence}\n\n" + status + extra, "facts", facts=facts), state
+    use_general = operation or (selected is None and general_topic(question) and not ctx.get("logistics") and not ctx.get("shop"))
     if not use_general and selected is None:
         missing = [label for key, label in [("shop", "賣場"), ("logistics", "物流")] if not ctx.get(key)]
         if missing:
@@ -174,7 +215,8 @@ def ask_employee(db, text, settings, previous=None, online=None):
     if online is None:
         online = bool(config("QDRANT_URL") and (config("RAG_PROVIDER", "openai") == "ollama" or config("OPENAI_API_KEY")))
     try:
-        result = ask(db, question, settings, **{k: ctx.get(k, "") for k in IDENTITY}, online=online, general=use_general)
+        scope = {"knowledge_scope": "operator"} if operation else {}
+        result = ask(db, question, settings, **{k: ctx.get(k, "") for k in IDENTITY}, online=online, general=use_general, **scope)
     except ValueError as exc:
         message = str(exc)
         conflict = "衝突" in message
