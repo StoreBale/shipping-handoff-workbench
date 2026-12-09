@@ -25,18 +25,18 @@ flowchart LR
 
 ## 一次準備桌機
 
-1. 安裝並啟動 Docker Desktop。尚未建立專案環境時，先依 README 執行 `setup.ps1`；尚未建立 RAG／n8n 時才執行 `setup_services.ps1`。
+1. 安裝並啟動 Docker Desktop。維護主機的Python依賴用 `python -m pip install -r requirements.txt`；目前主機服務已建好，不需再安裝。新主機或復原時請依[Docker首次重建](technology/DOCKER.md#新主機的首次重建)完成volume、模型下載、日報匯入及發布；另參考[設定管理](technology/CONFIGURATION.md)，不覆寫既有n8n加密金鑰。
 2. 日常啟動既有服務，保留 n8n 原本的獨立專案：
 
    ```powershell
    docker compose --profile local-rag up -d
-   .\start_n8n.cmd
+   docker compose --env-file n8n/.env -f n8n/compose.yaml up -d
    ```
 
 3. 一次產生網站的私有後端設定：
 
    ```powershell
-   .\.venv\Scripts\python scripts/configure_web.py
+   python scripts/configure_web.py
    ```
 
    此指令從本機後端設定建立 `web/.env`，把桌機的 `localhost` 轉成容器可用的 `host.docker.internal`，不輸出金鑰、不覆寫已存在的私有檔。沒有服務設定時仍可使用模擬訂單與本機原文模式。
@@ -125,7 +125,7 @@ docker compose -f web/compose.yaml up -d web
 SOP 內容更新後，還需以相同 Embedding 模型重建向量索引：
 
 ```powershell
-.\.venv\Scripts\python rag.py index
+python rag.py index
 # 或網站容器已帶正確後端設定時：
 docker compose -f web/compose.yaml exec web python rag.py index
 ```

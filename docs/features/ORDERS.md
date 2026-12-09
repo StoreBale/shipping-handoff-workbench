@@ -1,0 +1,23 @@
+# 訂單工作台
+
+用途：在同一頁完成範例載入、選賣場、搜尋篩選與包裹勾選，接著進入安排或下載。
+
+## 程式與資料
+
+- [ui_operator.py](../../app/ui_operator.py)：首頁與表格。
+- [demo_operations.py](../../app/demo_operations.py)：SHOPS、STATES、sample_orders、seed_demo、list_demo_orders。
+- [範例CSV](../../samples/operator-demo.csv)、[欄位說明](../../samples/OPERATOR_FIELDS.md)。
+
+首次按「新增範例資料」產生3個賣場、30張訂單、31個包裹；DEMO-002分成P1／P2。時間以首次操作為錨點，重複新增不重建相同包裹。六狀態為待安排、已安排、運送中、已完成、未付款、已取消。
+
+## 如何調整
+
+樣本商品與比例改sample_orders；平台狀態文字改STATES。搜尋欄、物流及檢視選項改operator_page。改樣本數量時同步更新CSV／JSON、測試預期、日報與講稿。
+
+勾選以四欄唯一鍵保存，不能用畫面列號當識別。切換賣場清空勾選；跨頁同店勾選保留。非待安排不得確認。概覽為全部賣場，清單是目前篩選範圍。
+
+## 驗證
+
+`python -m pytest -q tests/test_demo_operations.py tests/test_workbench.py`
+
+瀏覽器：新增兩次仍30單31包；搜尋商品／訂單、切物流、翻頁、切賣場，確認勾選範圍正確。每個瀏覽器工作階段的資料彼此獨立。

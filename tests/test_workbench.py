@@ -1,6 +1,5 @@
 from datetime import datetime, timedelta
 from unittest.mock import patch
-import json
 from pathlib import Path
 import pytest
 import requests
@@ -9,11 +8,9 @@ from app.database import add_note, connect, history, orders
 from app.order_import import import_rows
 from app.shipping_rules import judge
 from app.config import load_settings
-from app.orders import worklist
-from app.demo import demo_rows
+from tests.shipping_samples import demo_rows
 from app.sop_documents import applicable, documents
 from app.rag import ask, context, remote_search
-from app.handoff import handoff_payload, local_handoff, send_handoff
 
 AT = datetime(2026, 12, 8, 17, tzinfo=TZ)
 
@@ -133,33 +130,6 @@ def test_qdrant_filters_and_stale_text():
         assert call.call_args.args[2]["filter"]["must"][0]["match"]["any"] == [candidate["id"]]
 
 
-def test_n8n_zero_and_timeout():
-    empty = {"simulated": True, "orders": []}
-    with patch.dict("os.environ", {"N8N_WEBHOOK_URL": "http://localhost/test", "N8N_HEADER_TOKEN": "test"}):
-        with patch("app.api.requests.request") as http:
-            http.return_value.json.return_value = local_handoff(empty)
-            assert send_handoff(empty)["count"] == 0
-            assert http.call_args.kwargs["headers"]["X-Workbench-Key"] == "test"
-        with patch("app.api.requests.request", side_effect=requests.Timeout):
-            with pytest.raises(RuntimeError, match="逾時"):
-                send_handoff(empty)
-        with patch("app.api.request", return_value={"count": 1, "groups": [], "generated_at": "today"}):
-            with pytest.raises(RuntimeError, match="不符"):
-                send_handoff(empty)
-
-
-def test_handoff_grouping_close_and_cancel(db):
-    import_rows(db, demo_rows(at=AT), True)
-    rows = worklist(db, load_settings(), AT)
-    pending = [r for r in rows if r["pending"] and not r["cancelled"]]
-    add_note(db, pending[0]["id"], "已結案", "主管確認")
-    payload = handoff_payload(worklist(db, load_settings(), AT))
-    result = local_handoff(payload)
-    assert result["count"] == len(pending) - 1
-    assert sum(g["count"] for g in result["groups"]) == result["count"]
-    assert result["generated_at"].endswith("+08:00")
-
-
 def test_streamlit_pages():
     from streamlit.testing.v1 import AppTest
     app = AppTest.from_file(str(Path(__file__).parents[1] / "main.py"), default_timeout=20).run()
@@ -218,11 +188,11 @@ def test_mock_api_http():
     thread = Thread(target=server.serve_forever, daemon=True)
     thread.start()
     try:
-        response = requests.get(f"http://127.0.0.1:{server.server_port}/orders?batch=afternoon", timeout=5)
+        response = requests.get(f"http://127.0.0.1:{server.server_port}/demo/orders?batch=afternoon", timeout=5)
         assert response.status_code == 200
-        assert response.json()["simulated"] and len(response.json()["orders"]) == 5
-        first = requests.get(f"http://127.0.0.1:{server.server_port}/orders?batch=morning", timeout=5).json()
-        second = requests.get(f"http://127.0.0.1:{server.server_port}/orders?batch=morning", timeout=5).json()
+        assert response.json()["simulated"] and len(response.json()["orders"]) == 4
+        first = requests.get(f"http://127.0.0.1:{server.server_port}/demo/orders?batch=morning", timeout=5).json()
+        second = requests.get(f"http://127.0.0.1:{server.server_port}/demo/orders?batch=morning", timeout=5).json()
         assert first == second
     finally:
         server.shutdown()

@@ -3,6 +3,7 @@ import streamlit as st
 from app.chat import ask_employee, new_conversation
 from app.ui_components import time_label
 from app.rag_runtime import query_runtime, snapshot
+from app.common import MAX_QUESTION_CHARS
 
 
 def render_reply(message):
@@ -82,7 +83,7 @@ def chat_page(db, settings):
                     for j, choice in enumerate(message["choices"]):
                         if columns[j % len(columns)].button(choice, key=f"choice_{i}_{j}", width="stretch"):
                             prompt = choice
-    typed = st.chat_input("例如：下載寄件單會再次出貨嗎？或 DEMO-001 現在可以安排嗎？")
+    typed = st.chat_input("例如：下載寄件單會再次出貨嗎？或 DEMO-001 現在可以安排嗎？", max_chars=MAX_QUESTION_CHARS)
     prompt = typed or prompt
     if prompt:
         messages.append({"role": "user", "text": prompt})

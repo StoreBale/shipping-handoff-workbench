@@ -4,7 +4,7 @@ import pytest
 from app.chat import ask_employee
 from app.config import load_settings
 from app.database import connect, orders, add_note
-from app.demo import demo_rows
+from tests.shipping_samples import demo_rows
 from app.order_import import import_rows
 from app.sop_documents import documents
 

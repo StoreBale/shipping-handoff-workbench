@@ -1,9 +1,10 @@
 {
-  "generated_at": "2026-12-09T15:38:54.043164+08:00",
+  "generated_at": "2026-12-09T22:08:07.959508+08:00",
   "command": "python -m pytest -q --tb=short",
   "passed": true,
-  "count": 224,
-  "output": "224 passed in 18.31s",
+  "count": 223,
+  "output": "223 passed in 25.62s",
   "dependencies": "No broken requirements found.",
-  "services": "No real keys or external services required"
+  "services": "No real keys or external services required",
+  "cleanup_note": "224 baseline minus 4 retired handoff tests plus 3 public query resource-limit tests."
 }

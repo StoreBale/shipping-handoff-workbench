@@ -9,6 +9,7 @@ from app.api import collection, embed, embedding_model, embedding_revision, mode
 from app.rag_rules import EvidenceError, complete_workflows, decision_conflicts, load_policy, render_evidence, score_band, verify_selection
 from app.rag_cache import selection_cache, selection_key
 from app.rag_runtime import timed_answer, progress_stage, mark_cache, cache_hit
+from app.common import MAX_QUESTION_CHARS
 
 def context(db, order_id, shop="", logistics="", package_id="", platform=""):
     if order_id:
@@ -164,6 +165,8 @@ def summarize(question, hits):
 def ask(db, question, settings, order_id="", shop="", logistics="", package_id="", platform="", online=False, general=False, knowledge_scope=""):
     if not question.strip():
         raise ValueError("請輸入問題")
+    if len(question.strip()) > MAX_QUESTION_CHARS:
+        raise ValueError(f"問題請在{MAX_QUESTION_CHARS}字內，較長內容請拆開詢問")
     ctx = {"shop": "*", "logistics": "*", "mode": "*", "source_status": "*"} if general else context(db, order_id, shop, logistics, package_id, platform)
     if not general:
         ctx["mode"] = policy(ctx, settings).get("mode")

@@ -1,0 +1,23 @@
+# 匯入與模擬同步
+
+用途：來源快照可以重複取得，仍保留最新狀態及本機操作。
+
+## 程式
+
+- [order_import.py](../../app/order_import.py)：read_csv、import_rows、csv_bytes。
+- [demo_operations.py](../../app/demo_operations.py)：import_demo_rows、seed_demo、sync_demo。
+- [ui_operator.py](../../app/ui_operator.py)：範例資料分頁的預覽與確認。
+
+## 規則與修改位置
+
+唯一鍵為platform／shop／order_id／package_id。只有較新的source_updated_at可以覆蓋來源；相同時間內容不同列錯誤，較舊來源略過。商品、數量、金額等白名單欄位與狀態一起採用，不能另行覆蓋。
+
+預覽實際演算後rollback，確認才commit；新增／更新／略過／錯誤包含檔內重複。新欄位需同步改EXTRA、匯入驗證、CSV欄名與文件，不能原樣存整份外部payload。
+
+「模擬同步」使用內建下午快照，第一次新增1／更新1／略過2；再次不新增同單。本機demo_arrangements與demo_jobs獨立，來源補抓不清掉安排紀錄。這個按鈕不呼叫真實蝦皮API。
+
+## 驗證
+
+`python -m pytest -q tests/test_demo_operations.py tests/test_workbench.py`
+
+必查：預覽不寫入、整批重複、較舊與同時間衝突、一單多包、附加欄位跟隨來源時間、安排後再同步紀錄保留。

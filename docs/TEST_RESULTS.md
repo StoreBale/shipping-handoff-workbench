@@ -4,7 +4,7 @@
 
 ## 不需真實金鑰的本機測試
 
-`python -m pytest -q --tb=short`：**224 passed in 18.31s**。`pip check`無相依錯誤。見[摘要](../eval/results-tests.json)；CI實際狀態以[GitHub Actions](https://github.com/StoreBale/shipping-handoff-workbench/actions)為準。
+最新`python -m pytest -q --tb=short`：**223 passed in 25.62s**。清理前為224項，退休交班4測試移除後220項，再補3項公開問答長度、忙碌與名額釋放測試；現行日報零筆、逾時、認證與實際JS測試保留。`pip check`無相依錯誤。見[摘要](../eval/results-tests.json)；CI實際狀態以[GitHub Actions](https://github.com/StoreBale/shipping-handoff-workbench/actions)為準。
 
 | 範圍 | 驗證行為 |
 |---|---|
@@ -31,6 +31,8 @@
 [冷啟動API剖析](../eval/results-rag-baseline.json)約26.15秒，其中模型載入約7.99秒。[重複問答實測](../eval/results-rag-warm-cache.json)第一次仍約26.45秒，後續約0.42／0.32秒；後兩次使用已驗證的文件選擇快取，但重新執行Embedding、Qdrant與條件核對。不同階段的觀察不能宣稱首次速度已改善或作為SLA。
 
 模型改為同時保留兩模型、keep_alive 30分鐘，單一推論、4CPU、6GB；實際ollama ps確認雙模型已載入。OpenAI未配置金鑰，尚未真實驗證。
+
+另測GTX1650 SUPER 4GB的Docker GPU：nvidia-smi可見，但兩種Flash Attention設定皆無法在90秒內完成模型初始化，因此**未採用GPU，已恢復CPU**，見eval/results-runtime-experiments.json。不把GPU可見當作加速成功。公開問題上限500字、同網站程序單一模型整理；忙碌供原文，不宣稱生產級限流或SLA。
 
 ## 真實本機n8n
 

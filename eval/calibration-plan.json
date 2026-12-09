@@ -1,0 +1,16 @@
+{
+  "created_before_holdout_run": true,
+  "baseline_operator_answer_anchor": 0.75,
+  "candidate_operator_answer_anchor": 0.60,
+  "retrieval_min_score_unchanged": 0.55,
+  "selection_rule": "Among 0.60, 0.65, 0.70, 0.75 choose the highest anchor with at least 80 percent of the 37 calibration positives eligible through a complete workflow and zero model-eligible calibration negatives. This selects 0.60 (32/37; zero of four negatives). Eligibility is not answer correctness.",
+  "unchanged_guards": ["current version and exact scope", "payload and embedding integrity", "complete workflow", "model must reject partially unsupported questions", "strict evidence ID validation", "SQL facts never generated", "cache revalidation"],
+  "acceptance_on_independent_holdout": {
+    "unsupported_answer_count": 0,
+    "positive_answer_coverage_min": 0.70,
+    "clarification_cases_all_correct": true,
+    "human_read_evidence_for_every_answer": true
+  },
+  "if_failed": "Do not deploy candidate or tune it on the same holdout. Keep baseline policy, report findings and address a general cause before designing a new independent test.",
+  "scope": "Only operator SOP policy is eligible for a future change. Existing logistics policy remains 0.75. No production policy changed by this experiment."
+}

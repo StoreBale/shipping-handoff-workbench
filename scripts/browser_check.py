@@ -1,4 +1,5 @@
-"""以真實 Chrome 驗收模擬工作台；先啟動 localhost:8501。"""
+"""以真實 Chrome 驗收模擬工作台；預設使用 Docker 網站的 18501。"""
+import argparse
 import csv
 import io
 import json
@@ -11,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from app.common import now
 
 
-def check():
+def check(base_url="http://127.0.0.1:18501"):
     expect.set_options(timeout=30000)
     output = Path("artifacts/rebuild-final")
     output.mkdir(parents=True, exist_ok=True)
@@ -21,7 +22,7 @@ def check():
         for width, height in [(1366, 768), (1440, 900)]:
             page = browser.new_page(viewport={"width": width, "height": height}, locale="zh-TW", accept_downloads=True)
             page.set_default_timeout(30000)
-            page.goto("http://127.0.0.1:8501")
+            page.goto(base_url)
             expect(page.get_by_role("heading", name="訂單作業", exact=True)).to_be_visible()
             checks = []
 
@@ -43,6 +44,9 @@ def check():
                 expect(page.get_by_test_id("stMetricValue")).to_have_text([str(v) for v in values])
 
             def shot(label):
+                if label in {"orders", "cross-page-selection", "arranged-document"}:
+                    expect(page.get_by_test_id("stDataFrame").first.locator("canvas").first).to_be_visible()
+                    page.wait_for_timeout(500)
                 page.wait_for_timeout(300)
                 assert page.get_by_test_id("stException").count() == 0
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
@@ -81,26 +85,37 @@ def check():
             expect(page.get_by_role("button", name="模擬同步", exact=True)).to_be_disabled()
             page.get_by_role("button", name="新增範例資料", exact=True).click()
             metrics([30, 16, 3, 9])
+            expect(page.get_by_role("button", name="核對並模擬安排", exact=True)).to_be_in_viewport(ratio=1)
             shot("orders")
             page.get_by_role("button", name="新增範例資料", exact=True).click()
             expect(page.get_by_text("範例已就緒：新增 0", exact=False)).to_be_visible()
             metrics([30, 16, 3, 9])
-            checks.append("一鍵新增 30 訂單 31 包裹；重複匯入不新增")
+            checks.append("一鍵新增 30 訂單 31 包裹；重複匯入不新增；核對按鈕完整進入初始視野")
             go("操作問答")
             expect(send("DEMO-001 現在是什麼狀態？")).to_contain_text("READY_TO_SHIP")
             go("訂單作業")
             for index in range(2):
+                expect(page.get_by_text(f"第 {index + 1}/2 頁", exact=False)).to_be_visible()
                 canvas = page.get_by_test_id("stDataFrame").first.locator("canvas").first
                 canvas.scroll_into_view_if_needed()
                 box = canvas.bounding_box()
-                page.mouse.click(box["x"] + 51, box["y"] + 53 + index * 35)
+                page.mouse.click(box["x"] + 51, box["y"] + 53)
                 expect(page.get_by_text(f"已選 {index + 1} 包", exact=False)).to_be_visible()
                 page.wait_for_timeout(400)
+                if index == 0:
+                    page.get_by_role("button", name="下一頁", exact=True).click()
+                    expect(page.get_by_text("第 2/2 頁", exact=False)).to_be_visible()
+                    page.wait_for_timeout(400)
+            page.get_by_role("button", name="上一頁", exact=True).click()
+            expect(page.get_by_text("第 1/2 頁", exact=False)).to_be_visible()
+            expect(page.get_by_text("已選 2 包", exact=False)).to_be_visible()
+            page.wait_for_timeout(400)
+            shot("cross-page-selection")
             page.get_by_role("button", name="核對並模擬安排", exact=True).click()
             dialog = page.get_by_role("dialog")
             expect(dialog.get_by_role("heading", name="核對本次模擬安排", exact=True)).to_be_visible()
             expect(dialog).to_contain_text("DEMO-001 / P1")
-            expect(dialog).to_contain_text("DEMO-002 / P1")
+            expect(dialog).to_contain_text("DEMO-005 / P1")
             metrics([30, 16, 3, 9])
             shot("confirm-modal")
             dialog.get_by_role("button", name="確認模擬安排", exact=True).click()
@@ -110,7 +125,7 @@ def check():
             assert all(word in html for word in ["DEMO", "SAMPLE", "非官方", "DEMO-001", "P1"])
             metrics([30, 14, 5, 11])
             shot("arranged-document")
-            checks.append("實際勾選兩包、原生核對對話框、安排及純讀 DEMO 文件下載")
+            checks.append("實際跨頁勾選 DEMO-001/P1 與 DEMO-005/P1、返回保留、原生核對、安排及純讀 DEMO 文件下載")
 
             page.get_by_role("button", name="模擬同步", exact=True).click()
             metrics([31, 15, 5, 11])
@@ -148,7 +163,7 @@ def check():
             results.append({"viewport": f"{width}x{height}", "passed": checks})
             page.close()
         browser.close()
-    report = {"tested_at": now().isoformat(), "mode": "offline", "real_rag_verified": False,
+    report = {"tested_at": now().isoformat(), "base_url": base_url, "mode": "offline", "real_rag_verified": False,
               "real_n8n_verified": False, "results": results}
     Path("eval").mkdir(exist_ok=True)
     Path("eval/results-browser.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -156,4 +171,6 @@ def check():
 
 
 if __name__ == "__main__":
-    check()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--base-url", default="http://127.0.0.1:18501")
+    check(parser.parse_args().base_url)

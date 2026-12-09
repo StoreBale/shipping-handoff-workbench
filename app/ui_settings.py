@@ -95,7 +95,7 @@ def settings_page(settings):
     st.caption("連線模式使用後端設定；查詢不會安排出貨，日報不會寄送通知。")
     if st.button("檢查服務連線"):
         with st.spinner("檢查向量、模型與日報工作流…"):
-            st.session_state.service_health = check_services(report=True)
+            st.session_state.service_health = check_services()
     check = st.session_state.get("service_health")
     if check:
         st.caption("上次檢查 " + time_label(check["checked_at"]))

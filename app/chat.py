@@ -1,10 +1,10 @@
 """員工聊天：取得條件與補問；事實交給 SQLite，SOP 交給既有 RAG 閘門。"""
 import re
 from copy import deepcopy
-from app.common import now, dt, readable_reason
+from app.common import now, dt, readable_reason, MAX_QUESTION_CHARS
 from app.config import config
 from app.database import orders, history
-from app.demo import demo_rows
+from app.demo_operations import SHOPS
 from app.rag import ask
 from app.shipping_rules import judge, policy
 
@@ -64,13 +64,15 @@ def ask_employee(db, text, settings, previous=None, online=None):
     text = text.strip()
     if not text:
         return reply(state, "請告訴我遇到的作業問題。"), state
+    if len(text) > MAX_QUESTION_CHARS:
+        return reply(state, f"每次請在{MAX_QUESTION_CHARS}字內詢問一個作業問題，較長內容請拆開詢問。"), state
     rows = orders(db)
     if any(r.get("workflow_state") for r in rows):
         # 安排紀錄與來源快照分開保存；每輪重新讀取有效作業狀態。
         from app.demo_operations import list_demo_orders
         effective = {r["id"]: r for r in list_demo_orders(db, settings)}
         rows = [effective.get(r["id"], r) for r in rows]
-    shops = sorted({r["shop"] for r in rows} or {r["shop"] for r in demo_rows()})
+    shops = sorted({r["shop"] for r in rows} or set(SHOPS))
     platforms = sorted({r["platform"] for r in rows})
     known_ids = {r["order_id"] for r in rows}
     known_packages = {r["package_id"].casefold() for r in rows}
@@ -236,7 +238,7 @@ def ask_employee(db, text, settings, previous=None, online=None):
         if result["retrieval_backend"] == "local":
             message = "目前使用本機文件查詢，只提供原文參考，不產生作業建議。"
         elif result["model_status"] == "unavailable":
-            message = "問答服務暫時無法完成，先提供相關文件原文供查閱。"
+            message = "目前有其他問題正在整理，請稍後再問；先提供相關文件原文。" if "忙碌" in result["status"] else "問答服務暫時無法完成，先提供相關文件原文供查閱。"
         return reply(state, message, "reference", result=result, facts=result.get("order_judgement")), state
     if decision == "conflict":
         return reply(state, "資料或現行文件有不一致的地方，需要人工確認後才能繼續處理。", "conflict", result=result, facts=result.get("order_judgement")), state

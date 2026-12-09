@@ -1,0 +1,2686 @@
+{
+  "checked_at": "2026-12-09T21:48:23.343810+08:00",
+  "kind": "calibration retrieval only; no model answers",
+  "summary": [
+    {
+      "anchor": 0.6,
+      "positive_eligible": 32,
+      "negative_eligible": 0
+    },
+    {
+      "anchor": 0.65,
+      "positive_eligible": 20,
+      "negative_eligible": 0
+    },
+    {
+      "anchor": 0.7,
+      "positive_eligible": 10,
+      "negative_eligible": 0
+    },
+    {
+      "anchor": 0.75,
+      "positive_eligible": 2,
+      "negative_eligible": 0
+    }
+  ],
+  "cases": [
+    {
+      "id": "start",
+      "question": "第一次開啟要怎麼載入可以操作的資料？",
+      "knowledge_scope": "operator",
+      "category": "資料開始",
+      "expected_documents": [
+        "operator_demo_scope"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "raw_max_score": 0.5683603,
+      "raw_top": [
+        {
+          "document_id": "operator_demo_scope",
+          "section": "這個展示版能做什麼",
+          "score": 0.5683603,
+          "distance": 0.43163969999999996
+        },
+        {
+          "document_id": "operator_history",
+          "section": "如何用作業紀錄確認有沒有執行",
+          "score": 0.56391656,
+          "distance": 0.43608344
+        },
+        {
+          "document_id": "operator_csv",
+          "section": "模擬CSV的必要欄位與限制",
+          "score": 0.5610356,
+          "distance": 0.43896440000000003
+        },
+        {
+          "document_id": "operator_confirmation",
+          "section": "確認視窗與返回修改會做什麼",
+          "score": 0.5439955,
+          "distance": 0.45600450000000003
+        },
+        {
+          "document_id": "operator_confirmation",
+          "section": "確認視窗與返回修改會做什麼",
+          "score": 0.5390594,
+          "distance": 0.46094060000000003
+        }
+      ],
+      "trials": [
+        {
+          "anchor": 0.6,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        },
+        {
+          "anchor": 0.65,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        },
+        {
+          "anchor": 0.7,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        },
+        {
+          "anchor": 0.75,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        }
+      ]
+    },
+    {
+      "id": "no_real_api",
+      "question": "這個展示會連線到真正蝦皮賣場嗎？",
+      "knowledge_scope": "operator",
+      "category": "展示界線",
+      "expected_documents": [
+        "operator_demo_scope"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "raw_max_score": 0.6170733,
+      "raw_top": [
+        {
+          "document_id": "operator_demo_scope",
+          "section": "這個展示版能做什麼",
+          "score": 0.6170733,
+          "distance": 0.38292669999999995
+        },
+        {
+          "document_id": "operator_demo_scope",
+          "section": "這個展示版能做什麼",
+          "score": 0.593395,
+          "distance": 0.406605
+        },
+        {
+          "document_id": "operator_sync",
+          "section": "找不到最新訂單怎麼辦",
+          "score": 0.4894091,
+          "distance": 0.5105909
+        },
+        {
+          "document_id": "operator_export",
+          "section": "兩種CSV匯出與備份界線",
+          "score": 0.4478067,
+          "distance": 0.5521933
+        },
+        {
+          "document_id": "operator_search",
+          "section": "如何篩選與搜尋訂單",
+          "score": 0.4414717,
+          "distance": 0.5585283
+        }
+      ],
+      "trials": [
+        {
+          "anchor": 0.6,
+          "model_eligible": true,
+          "expected_workflow_eligible": true
+        },
+        {
+          "anchor": 0.65,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        },
+        {
+          "anchor": 0.7,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        },
+        {
+          "anchor": 0.75,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        }
+      ]
+    },
+    {
+      "id": "seed_again",
+      "question": "已經有範例再新增一次會多出重複包裹嗎？",
+      "knowledge_scope": "operator",
+      "category": "去重",
+      "expected_documents": [
+        "operator_sync"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "raw_max_score": 0.7369228,
+      "raw_top": [
+        {
+          "document_id": "operator_sync",
+          "section": "重複同步與較舊來源會怎樣",
+          "score": 0.7369228,
+          "distance": 0.2630772
+        },
+        {
+          "document_id": "operator_sync",
+          "section": "找不到最新訂單怎麼辦",
+          "score": 0.6907047,
+          "distance": 0.30929530000000005
+        },
+        {
+          "document_id": "operator_sync",
+          "section": "重複同步與較舊來源會怎樣",
+          "score": 0.65507185,
+          "distance": 0.34492815
+        },
+        {
+          "document_id": "operator_history",
+          "section": "如何用作業紀錄確認有沒有執行",
+          "score": 0.64031553,
+          "distance": 0.35968447000000003
+        },
+        {
+          "document_id": "operator_documents",
+          "section": "下載寄件單會再次安排出貨嗎",
+          "score": 0.62545407,
+          "distance": 0.37454593
+        }
+      ],
+      "trials": [
+        {
+          "anchor": 0.6,
+          "model_eligible": true,
+          "expected_workflow_eligible": true
+        },
+        {
+          "anchor": 0.65,
+          "model_eligible": true,
+          "expected_workflow_eligible": true
+        },
+        {
+          "anchor": 0.7,
+          "model_eligible": true,
+          "expected_workflow_eligible": true
+        },
+        {
+          "anchor": 0.75,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        }
+      ]
+    },
+    {
+      "id": "sync_latest",
+      "question": "看不到剛新增的訂單要先做什麼？",
+      "knowledge_scope": "operator",
+      "category": "同步",
+      "expected_documents": [
+        "operator_sync"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "raw_max_score": 0.724581,
+      "raw_top": [
+        {
+          "document_id": "operator_sync",
+          "section": "找不到最新訂單怎麼辦",
+          "score": 0.724581,
+          "distance": 0.27541899999999997
+        },
+        {
+          "document_id": "operator_sync",
+          "section": "找不到最新訂單怎麼辦",
+          "score": 0.713494,
+          "distance": 0.28650600000000004
+        },
+        {
+          "document_id": "operator_sync",
+          "section": "重複同步與較舊來源會怎樣",
+          "score": 0.67490596,
+          "distance": 0.32509404
+        },
+        {
+          "document_id": "operator_search",
+          "section": "如何篩選與搜尋訂單",
+          "score": 0.637426,
+          "distance": 0.36257399999999995
+        },
+        {
+          "document_id": "operator_sync",
+          "section": "重複同步與較舊來源會怎樣",
+          "score": 0.63058126,
+          "distance": 0.36941873999999997
+        }
+      ],
+      "trials": [
+        {
+          "anchor": 0.6,
+          "model_eligible": true,
+          "expected_workflow_eligible": true
+        },
+        {
+          "anchor": 0.65,
+          "model_eligible": true,
+          "expected_workflow_eligible": true
+        },
+        {
+          "anchor": 0.7,
+          "model_eligible": true,
+          "expected_workflow_eligible": true
+        },
+        {
+          "anchor": 0.75,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        }
+      ]
+    },
+    {
+      "id": "older_source",
+      "question": "較舊的來源更新能不能蓋掉現在的狀態？",
+      "knowledge_scope": "operator",
+      "category": "來源時間",
+      "expected_documents": [
+        "operator_sync"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "raw_max_score": 0.6462217,
+      "raw_top": [
+        {
+          "document_id": "operator_sync",
+          "section": "重複同步與較舊來源會怎樣",
+          "score": 0.6462217,
+          "distance": 0.3537783
+        },
+        {
+          "document_id": "operator_sync",
+          "section": "重複同步與較舊來源會怎樣",
+          "score": 0.5645604,
+          "distance": 0.43543960000000004
+        },
+        {
+          "document_id": "operator_sync",
+          "section": "找不到最新訂單怎麼辦",
+          "score": 0.5517893,
+          "distance": 0.44821069999999996
+        },
+        {
+          "document_id": "operator_sync",
+          "section": "找不到最新訂單怎麼辦",
+          "score": 0.49336493,
+          "distance": 0.50663507
+        },
+        {
+          "document_id": "operator_export",
+          "section": "兩種CSV匯出與備份界線",
+          "score": 0.4744796,
+          "distance": 0.5255204
+        }
+      ],
+      "trials": [
+        {
+          "anchor": 0.6,
+          "model_eligible": true,
+          "expected_workflow_eligible": true
+        },
+        {
+          "anchor": 0.65,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        },
+        {
+          "anchor": 0.7,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        },
+        {
+          "anchor": 0.75,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        }
+      ]
+    },
+    {
+      "id": "same_time",
+      "question": "來源時間相同但內容不同要怎樣處理？",
+      "knowledge_scope": "operator",
+      "category": "來源時間",
+      "expected_documents": [
+        "operator_sync"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "raw_max_score": 0.6077051,
+      "raw_top": [
+        {
+          "document_id": "operator_sync",
+          "section": "重複同步與較舊來源會怎樣",
+          "score": 0.6077051,
+          "distance": 0.3922949
+        },
+        {
+          "document_id": "operator_sync",
+          "section": "重複同步與較舊來源會怎樣",
+          "score": 0.5675953,
+          "distance": 0.4324047
+        },
+        {
+          "document_id": "operator_assistant",
+          "section": "模型或向量服務無法使用時怎麼查",
+          "score": 0.5073165,
+          "distance": 0.49268350000000005
+        },
+        {
+          "document_id": "operator_report",
+          "section": "目前已安排與當日模擬安排為何不同",
+          "score": 0.5037346,
+          "distance": 0.49626539999999997
+        },
+        {
+          "document_id": "operator_retry",
+          "section": "連線中斷或同步失敗怎麼辦",
+          "score": 0.49956363,
+          "distance": 0.5004363700000001
+        }
+      ],
+      "trials": [
+        {
+          "anchor": 0.6,
+          "model_eligible": true,
+          "expected_workflow_eligible": true
+        },
+        {
+          "anchor": 0.65,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        },
+        {
+          "anchor": 0.7,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        },
+        {
+          "anchor": 0.75,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        }
+      ]
+    },
+    {
+      "id": "shop_search",
+      "question": "我只要找木禾館的襯衫怎麼操作？",
+      "knowledge_scope": "operator",
+      "category": "商品搜尋",
+      "expected_documents": [
+        "operator_search"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "raw_max_score": 0.58698267,
+      "raw_top": [
+        {
+          "document_id": "operator_search",
+          "section": "如何篩選與搜尋訂單",
+          "score": 0.58698267,
+          "distance": 0.41301732999999996
+        },
+        {
+          "document_id": "operator_search",
+          "section": "如何篩選與搜尋訂單",
+          "score": 0.5852574,
+          "distance": 0.41474259999999996
+        },
+        {
+          "document_id": "operator_demo_scope",
+          "section": "這個展示版能做什麼",
+          "score": 0.5476445,
+          "distance": 0.4523555
+        },
+        {
+          "document_id": "operator_sync",
+          "section": "找不到最新訂單怎麼辦",
+          "score": 0.4993387,
+          "distance": 0.5006613
+        },
+        {
+          "document_id": "operator_sync",
+          "section": "找不到最新訂單怎麼辦",
+          "score": 0.49307865,
+          "distance": 0.50692135
+        }
+      ],
+      "trials": [
+        {
+          "anchor": 0.6,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        },
+        {
+          "anchor": 0.65,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        },
+        {
+          "anchor": 0.7,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        },
+        {
+          "anchor": 0.75,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        }
+      ]
+    },
+    {
+      "id": "filter_empty",
+      "question": "設定物流和檢視後沒有訂單，是資料不見了嗎？",
+      "knowledge_scope": "operator",
+      "category": "篩選",
+      "expected_documents": [
+        "operator_search"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "raw_max_score": 0.6458864,
+      "raw_top": [
+        {
+          "document_id": "operator_sync",
+          "section": "重複同步與較舊來源會怎樣",
+          "score": 0.6458864,
+          "distance": 0.35411360000000003
+        },
+        {
+          "document_id": "operator_sync",
+          "section": "找不到最新訂單怎麼辦",
+          "score": 0.6455893,
+          "distance": 0.35441069999999997
+        },
+        {
+          "document_id": "operator_search",
+          "section": "如何篩選與搜尋訂單",
+          "score": 0.6399107,
+          "distance": 0.36008929999999995
+        },
+        {
+          "document_id": "operator_sync",
+          "section": "找不到最新訂單怎麼辦",
+          "score": 0.63805014,
+          "distance": 0.36194985999999996
+        },
+        {
+          "document_id": "operator_search",
+          "section": "如何篩選與搜尋訂單",
+          "score": 0.62611115,
+          "distance": 0.37388885000000005
+        }
+      ],
+      "trials": [
+        {
+          "anchor": 0.6,
+          "model_eligible": true,
+          "expected_workflow_eligible": true
+        },
+        {
+          "anchor": 0.65,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        },
+        {
+          "anchor": 0.7,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        },
+        {
+          "anchor": 0.75,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        }
+      ]
+    },
+    {
+      "id": "select_pages",
+      "question": "第二頁勾的包裹回第一頁還會保留嗎？",
+      "knowledge_scope": "operator",
+      "category": "跨頁選取",
+      "expected_documents": [
+        "operator_pagination"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "raw_max_score": 0.6146746,
+      "raw_top": [
+        {
+          "document_id": "operator_pagination",
+          "section": "跨頁與切換賣場如何處理勾選",
+          "score": 0.6146746,
+          "distance": 0.38532540000000004
+        },
+        {
+          "document_id": "operator_pagination",
+          "section": "跨頁與切換賣場如何處理勾選",
+          "score": 0.59717584,
+          "distance": 0.40282416
+        },
+        {
+          "document_id": "operator_documents",
+          "section": "HTML列印與取消後的示範文件",
+          "score": 0.5896611,
+          "distance": 0.41033889999999995
+        },
+        {
+          "document_id": "operator_confirmation",
+          "section": "確認視窗與返回修改會做什麼",
+          "score": 0.56809306,
+          "distance": 0.43190693999999996
+        },
+        {
+          "document_id": "operator_documents",
+          "section": "下載寄件單會再次安排出貨嗎",
+          "score": 0.54773486,
+          "distance": 0.45226513999999995
+        }
+      ],
+      "trials": [
+        {
+          "anchor": 0.6,
+          "model_eligible": true,
+          "expected_workflow_eligible": true
+        },
+        {
+          "anchor": 0.65,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        },
+        {
+          "anchor": 0.7,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        },
+        {
+          "anchor": 0.75,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        }
+      ]
+    },
+    {
+      "id": "clear_selection",
+      "question": "我要取消全部勾選，不想安排了要按哪裡？",
+      "knowledge_scope": "operator",
+      "category": "清除選取",
+      "expected_documents": [
+        "operator_pagination"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "raw_max_score": 0.6174392,
+      "raw_top": [
+        {
+          "document_id": "operator_pagination",
+          "section": "跨頁與切換賣場如何處理勾選",
+          "score": 0.6174392,
+          "distance": 0.38256080000000003
+        },
+        {
+          "document_id": "operator_confirmation",
+          "section": "確認視窗與返回修改會做什麼",
+          "score": 0.6033752,
+          "distance": 0.3966248
+        },
+        {
+          "document_id": "operator_pagination",
+          "section": "跨頁與切換賣場如何處理勾選",
+          "score": 0.57198083,
+          "distance": 0.42801917
+        },
+        {
+          "document_id": "operator_confirmation",
+          "section": "確認視窗與返回修改會做什麼",
+          "score": 0.5707691,
+          "distance": 0.42923089999999997
+        },
+        {
+          "document_id": "operator_selection",
+          "section": "勾選包裹後怎麼安排出貨",
+          "score": 0.52161336,
+          "distance": 0.47838664
+        }
+      ],
+      "trials": [
+        {
+          "anchor": 0.6,
+          "model_eligible": true,
+          "expected_workflow_eligible": true
+        },
+        {
+          "anchor": 0.65,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        },
+        {
+          "anchor": 0.7,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        },
+        {
+          "anchor": 0.75,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        }
+      ]
+    },
+    {
+      "id": "change_shop",
+      "question": "換另一個賣場之後原來選的會帶過去嗎？",
+      "knowledge_scope": "operator",
+      "category": "賣場隔離",
+      "expected_documents": [
+        "operator_pagination"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "raw_max_score": 0.60519207,
+      "raw_top": [
+        {
+          "document_id": "operator_pagination",
+          "section": "跨頁與切換賣場如何處理勾選",
+          "score": 0.60519207,
+          "distance": 0.39480793000000003
+        },
+        {
+          "document_id": "operator_sync",
+          "section": "重複同步與較舊來源會怎樣",
+          "score": 0.58443844,
+          "distance": 0.41556156
+        },
+        {
+          "document_id": "operator_pagination",
+          "section": "跨頁與切換賣場如何處理勾選",
+          "score": 0.5781573,
+          "distance": 0.4218427
+        },
+        {
+          "document_id": "operator_documents",
+          "section": "HTML列印與取消後的示範文件",
+          "score": 0.56500006,
+          "distance": 0.43499994
+        },
+        {
+          "document_id": "operator_confirmation",
+          "section": "確認視窗與返回修改會做什麼",
+          "score": 0.56474006,
+          "distance": 0.43525994
+        }
+      ],
+      "trials": [
+        {
+          "anchor": 0.6,
+          "model_eligible": true,
+          "expected_workflow_eligible": true
+        },
+        {
+          "anchor": 0.65,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        },
+        {
+          "anchor": 0.7,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        },
+        {
+          "anchor": 0.75,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        }
+      ]
+    },
+    {
+      "id": "batch_limit",
+      "question": "可以選兩間賣場一批安排嗎？最多幾個包裹？",
+      "knowledge_scope": "operator",
+      "category": "批次限制",
+      "expected_documents": [
+        "operator_selection"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "raw_max_score": 0.70721954,
+      "raw_top": [
+        {
+          "document_id": "operator_selection",
+          "section": "勾選包裹後怎麼安排出貨",
+          "score": 0.70721954,
+          "distance": 0.29278046
+        },
+        {
+          "document_id": "operator_selection",
+          "section": "勾選包裹後怎麼安排出貨",
+          "score": 0.6806868,
+          "distance": 0.31931319999999996
+        },
+        {
+          "document_id": "operator_confirmation",
+          "section": "確認視窗與返回修改會做什麼",
+          "score": 0.6357801,
+          "distance": 0.36421990000000004
+        },
+        {
+          "document_id": "operator_pagination",
+          "section": "跨頁與切換賣場如何處理勾選",
+          "score": 0.62012756,
+          "distance": 0.37987244
+        },
+        {
+          "document_id": "operator_label_availability",
+          "section": "哪種包裹可以下載示範寄件單",
+          "score": 0.57184494,
+          "distance": 0.42815506000000003
+        }
+      ],
+      "trials": [
+        {
+          "anchor": 0.6,
+          "model_eligible": true,
+          "expected_workflow_eligible": true
+        },
+        {
+          "anchor": 0.65,
+          "model_eligible": true,
+          "expected_workflow_eligible": true
+        },
+        {
+          "anchor": 0.7,
+          "model_eligible": true,
+          "expected_workflow_eligible": true
+        },
+        {
+          "anchor": 0.75,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        }
+      ]
+    },
+    {
+      "id": "arrange_steps",
+      "question": "選完包裹後，安排流程還要確認哪些內容？",
+      "knowledge_scope": "operator",
+      "category": "安排",
+      "expected_documents": [
+        "operator_selection"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "raw_max_score": 0.6889128,
+      "raw_top": [
+        {
+          "document_id": "operator_confirmation",
+          "section": "確認視窗與返回修改會做什麼",
+          "score": 0.6889128,
+          "distance": 0.3110872
+        },
+        {
+          "document_id": "operator_confirmation",
+          "section": "確認視窗與返回修改會做什麼",
+          "score": 0.68532693,
+          "distance": 0.31467307
+        },
+        {
+          "document_id": "operator_selection",
+          "section": "勾選包裹後怎麼安排出貨",
+          "score": 0.6763513,
+          "distance": 0.3236487
+        },
+        {
+          "document_id": "operator_selection",
+          "section": "勾選包裹後怎麼安排出貨",
+          "score": 0.669961,
+          "distance": 0.33003899999999997
+        },
+        {
+          "document_id": "operator_pagination",
+          "section": "跨頁與切換賣場如何處理勾選",
+          "score": 0.62687016,
+          "distance": 0.37312984000000005
+        }
+      ],
+      "trials": [
+        {
+          "anchor": 0.6,
+          "model_eligible": true,
+          "expected_workflow_eligible": true
+        },
+        {
+          "anchor": 0.65,
+          "model_eligible": true,
+          "expected_workflow_eligible": true
+        },
+        {
+          "anchor": 0.7,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        },
+        {
+          "anchor": 0.75,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        }
+      ]
+    },
+    {
+      "id": "return_edit",
+      "question": "確認視窗按返回修改會不會先送出了？",
+      "knowledge_scope": "operator",
+      "category": "確認與取消",
+      "expected_documents": [
+        "operator_confirmation"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "raw_max_score": 0.72719264,
+      "raw_top": [
+        {
+          "document_id": "operator_confirmation",
+          "section": "確認視窗與返回修改會做什麼",
+          "score": 0.72719264,
+          "distance": 0.27280736000000005
+        },
+        {
+          "document_id": "operator_confirmation",
+          "section": "確認視窗與返回修改會做什麼",
+          "score": 0.69444525,
+          "distance": 0.30555475
+        },
+        {
+          "document_id": "operator_documents",
+          "section": "HTML列印與取消後的示範文件",
+          "score": 0.57488036,
+          "distance": 0.42511964
+        },
+        {
+          "document_id": "operator_documents",
+          "section": "下載寄件單會再次安排出貨嗎",
+          "score": 0.5675454,
+          "distance": 0.4324546
+        },
+        {
+          "document_id": "operator_documents",
+          "section": "HTML列印與取消後的示範文件",
+          "score": 0.5586648,
+          "distance": 0.44133520000000004
+        }
+      ],
+      "trials": [
+        {
+          "anchor": 0.6,
+          "model_eligible": true,
+          "expected_workflow_eligible": true
+        },
+        {
+          "anchor": 0.65,
+          "model_eligible": true,
+          "expected_workflow_eligible": true
+        },
+        {
+          "anchor": 0.7,
+          "model_eligible": true,
+          "expected_workflow_eligible": true
+        },
+        {
+          "anchor": 0.75,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        }
+      ]
+    },
+    {
+      "id": "confirm_recheck",
+      "question": "為什麼按最後確認時還要重新檢查狀態？",
+      "knowledge_scope": "operator",
+      "category": "再次驗證",
+      "expected_documents": [
+        "operator_confirmation"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "raw_max_score": 0.6317165,
+      "raw_top": [
+        {
+          "document_id": "operator_confirmation",
+          "section": "確認視窗與返回修改會做什麼",
+          "score": 0.6317165,
+          "distance": 0.3682835
+        },
+        {
+          "document_id": "operator_confirmation",
+          "section": "確認視窗與返回修改會做什麼",
+          "score": 0.6263124,
+          "distance": 0.3736876
+        },
+        {
+          "document_id": "operator_sync",
+          "section": "重複同步與較舊來源會怎樣",
+          "score": 0.5776999,
+          "distance": 0.42230009999999996
+        },
+        {
+          "document_id": "operator_history",
+          "section": "如何用作業紀錄確認有沒有執行",
+          "score": 0.55958974,
+          "distance": 0.44041026000000005
+        },
+        {
+          "document_id": "operator_sync",
+          "section": "重複同步與較舊來源會怎樣",
+          "score": 0.5585442,
+          "distance": 0.44145579999999995
+        }
+      ],
+      "trials": [
+        {
+          "anchor": 0.6,
+          "model_eligible": true,
+          "expected_workflow_eligible": true
+        },
+        {
+          "anchor": 0.65,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        },
+        {
+          "anchor": 0.7,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        },
+        {
+          "anchor": 0.75,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        }
+      ]
+    },
+    {
+      "id": "ready_processed",
+      "question": "READY_TO_SHIP跟PROCESSED有什麼差別？",
+      "knowledge_scope": "operator",
+      "category": "平台狀態",
+      "expected_documents": [
+        "operator_states"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "raw_max_score": 0.65891695,
+      "raw_top": [
+        {
+          "document_id": "operator_states",
+          "section": "六種平台作業狀態怎麼看",
+          "score": 0.65891695,
+          "distance": 0.34108305000000005
+        },
+        {
+          "document_id": "operator_states",
+          "section": "六種平台作業狀態怎麼看",
+          "score": 0.6555898,
+          "distance": 0.3444102
+        },
+        {
+          "document_id": "operator_report",
+          "section": "目前已安排與當日模擬安排為何不同",
+          "score": 0.50164,
+          "distance": 0.49836
+        },
+        {
+          "document_id": "operator_confirmation",
+          "section": "確認視窗與返回修改會做什麼",
+          "score": 0.48945343,
+          "distance": 0.51054657
+        },
+        {
+          "document_id": "operator_confirmation",
+          "section": "確認視窗與返回修改會做什麼",
+          "score": 0.47632253,
+          "distance": 0.52367747
+        }
+      ],
+      "trials": [
+        {
+          "anchor": 0.6,
+          "model_eligible": true,
+          "expected_workflow_eligible": true
+        },
+        {
+          "anchor": 0.65,
+          "model_eligible": true,
+          "expected_workflow_eligible": true
+        },
+        {
+          "anchor": 0.7,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        },
+        {
+          "anchor": 0.75,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        }
+      ]
+    },
+    {
+      "id": "state_evidence",
+      "question": "已安排可以當作物流真的收走了嗎？",
+      "knowledge_scope": "operator",
+      "category": "狀態與證據",
+      "expected_documents": [
+        "operator_states"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "raw_max_score": 0.6615007,
+      "raw_top": [
+        {
+          "document_id": "operator_states",
+          "section": "六種平台作業狀態怎麼看",
+          "score": 0.6615007,
+          "distance": 0.33849929999999995
+        },
+        {
+          "document_id": "operator_documents",
+          "section": "下載寄件單會再次安排出貨嗎",
+          "score": 0.6396409,
+          "distance": 0.36035910000000004
+        },
+        {
+          "document_id": "operator_report",
+          "section": "目前已安排與當日模擬安排為何不同",
+          "score": 0.63465387,
+          "distance": 0.36534613000000005
+        },
+        {
+          "document_id": "operator_documents",
+          "section": "下載寄件單會再次安排出貨嗎",
+          "score": 0.632398,
+          "distance": 0.367602
+        },
+        {
+          "document_id": "operator_states",
+          "section": "六種平台作業狀態怎麼看",
+          "score": 0.6250483,
+          "distance": 0.3749517
+        }
+      ],
+      "trials": [
+        {
+          "anchor": 0.6,
+          "model_eligible": true,
+          "expected_workflow_eligible": true
+        },
+        {
+          "anchor": 0.65,
+          "model_eligible": true,
+          "expected_workflow_eligible": true
+        },
+        {
+          "anchor": 0.7,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        },
+        {
+          "anchor": 0.75,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        }
+      ]
+    },
+    {
+      "id": "unpaid_cancelled",
+      "question": "未付款與已取消的包裹能不能安排？",
+      "knowledge_scope": "operator",
+      "category": "安排資格",
+      "expected_documents": [
+        "operator_states"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "raw_max_score": 0.67059445,
+      "raw_top": [
+        {
+          "document_id": "operator_documents",
+          "section": "下載寄件單會再次安排出貨嗎",
+          "score": 0.67059445,
+          "distance": 0.32940555000000005
+        },
+        {
+          "document_id": "operator_states",
+          "section": "六種平台作業狀態怎麼看",
+          "score": 0.65756273,
+          "distance": 0.34243727
+        },
+        {
+          "document_id": "operator_retry",
+          "section": "連線中斷或同步失敗怎麼辦",
+          "score": 0.6553831,
+          "distance": 0.3446169
+        },
+        {
+          "document_id": "operator_documents",
+          "section": "HTML列印與取消後的示範文件",
+          "score": 0.6486558,
+          "distance": 0.3513442
+        },
+        {
+          "document_id": "operator_confirmation",
+          "section": "確認視窗與返回修改會做什麼",
+          "score": 0.64239347,
+          "distance": 0.35760653
+        }
+      ],
+      "trials": [
+        {
+          "anchor": 0.6,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        },
+        {
+          "anchor": 0.65,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        },
+        {
+          "anchor": 0.7,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        },
+        {
+          "anchor": 0.75,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        }
+      ]
+    },
+    {
+      "id": "download_side_effect",
+      "question": "下載示範寄件單是不是會重複送出？",
+      "knowledge_scope": "operator",
+      "category": "文件副作用",
+      "expected_documents": [
+        "operator_documents"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "raw_max_score": 0.75399804,
+      "raw_top": [
+        {
+          "document_id": "operator_documents",
+          "section": "下載寄件單會再次安排出貨嗎",
+          "score": 0.75399804,
+          "distance": 0.24600195999999996
+        },
+        {
+          "document_id": "operator_documents",
+          "section": "下載寄件單會再次安排出貨嗎",
+          "score": 0.7530378,
+          "distance": 0.24696220000000002
+        },
+        {
+          "document_id": "operator_documents",
+          "section": "HTML列印與取消後的示範文件",
+          "score": 0.7218748,
+          "distance": 0.27812519999999996
+        },
+        {
+          "document_id": "operator_documents",
+          "section": "HTML列印與取消後的示範文件",
+          "score": 0.68571895,
+          "distance": 0.31428104999999995
+        },
+        {
+          "document_id": "operator_sync",
+          "section": "重複同步與較舊來源會怎樣",
+          "score": 0.67043674,
+          "distance": 0.32956326
+        }
+      ],
+      "trials": [
+        {
+          "anchor": 0.6,
+          "model_eligible": true,
+          "expected_workflow_eligible": true
+        },
+        {
+          "anchor": 0.65,
+          "model_eligible": true,
+          "expected_workflow_eligible": true
+        },
+        {
+          "anchor": 0.7,
+          "model_eligible": true,
+          "expected_workflow_eligible": true
+        },
+        {
+          "anchor": 0.75,
+          "model_eligible": true,
+          "expected_workflow_eligible": true
+        }
+      ]
+    },
+    {
+      "id": "html_print",
+      "question": "寄件單是HTML，要如何開啟和列印？",
+      "knowledge_scope": "operator",
+      "category": "文件列印",
+      "expected_documents": [
+        "operator_documents"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "raw_max_score": 0.7370044,
+      "raw_top": [
+        {
+          "document_id": "operator_documents",
+          "section": "HTML列印與取消後的示範文件",
+          "score": 0.7370044,
+          "distance": 0.2629956
+        },
+        {
+          "document_id": "operator_documents",
+          "section": "下載寄件單會再次安排出貨嗎",
+          "score": 0.6692741,
+          "distance": 0.3307259
+        },
+        {
+          "document_id": "operator_documents",
+          "section": "HTML列印與取消後的示範文件",
+          "score": 0.6365955,
+          "distance": 0.3634045
+        },
+        {
+          "document_id": "operator_label_availability",
+          "section": "哪種包裹可以下載示範寄件單",
+          "score": 0.60343754,
+          "distance": 0.39656245999999995
+        },
+        {
+          "document_id": "operator_label_availability",
+          "section": "哪種包裹可以下載示範寄件單",
+          "score": 0.57922137,
+          "distance": 0.42077863000000004
+        }
+      ],
+      "trials": [
+        {
+          "anchor": 0.6,
+          "model_eligible": true,
+          "expected_workflow_eligible": true
+        },
+        {
+          "anchor": 0.65,
+          "model_eligible": true,
+          "expected_workflow_eligible": true
+        },
+        {
+          "anchor": 0.7,
+          "model_eligible": true,
+          "expected_workflow_eligible": true
+        },
+        {
+          "anchor": 0.75,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        }
+      ]
+    },
+    {
+      "id": "cancel_file",
+      "question": "取消以後還能下載示範寄件單嗎？以前下載的會自動消失嗎？",
+      "knowledge_scope": "operator",
+      "category": "文件失效界線",
+      "expected_documents": [
+        "operator_documents"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "raw_max_score": 0.78431857,
+      "raw_top": [
+        {
+          "document_id": "operator_documents",
+          "section": "HTML列印與取消後的示範文件",
+          "score": 0.78431857,
+          "distance": 0.21568142999999995
+        },
+        {
+          "document_id": "operator_documents",
+          "section": "HTML列印與取消後的示範文件",
+          "score": 0.72910184,
+          "distance": 0.27089816
+        },
+        {
+          "document_id": "operator_documents",
+          "section": "下載寄件單會再次安排出貨嗎",
+          "score": 0.71666443,
+          "distance": 0.28333557
+        },
+        {
+          "document_id": "operator_documents",
+          "section": "下載寄件單會再次安排出貨嗎",
+          "score": 0.7059227,
+          "distance": 0.2940773
+        },
+        {
+          "document_id": "operator_label_availability",
+          "section": "哪種包裹可以下載示範寄件單",
+          "score": 0.6942317,
+          "distance": 0.3057683
+        }
+      ],
+      "trials": [
+        {
+          "anchor": 0.6,
+          "model_eligible": true,
+          "expected_workflow_eligible": true
+        },
+        {
+          "anchor": 0.65,
+          "model_eligible": true,
+          "expected_workflow_eligible": true
+        },
+        {
+          "anchor": 0.7,
+          "model_eligible": true,
+          "expected_workflow_eligible": true
+        },
+        {
+          "anchor": 0.75,
+          "model_eligible": true,
+          "expected_workflow_eligible": true
+        }
+      ]
+    },
+    {
+      "id": "missing_label",
+      "question": "我找不到下載按鈕，需要再安排一次嗎？",
+      "knowledge_scope": "operator",
+      "category": "文件可用性",
+      "expected_documents": [
+        "operator_label_availability"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "raw_max_score": 0.6639699,
+      "raw_top": [
+        {
+          "document_id": "operator_label_availability",
+          "section": "哪種包裹可以下載示範寄件單",
+          "score": 0.6639699,
+          "distance": 0.3360301
+        },
+        {
+          "document_id": "operator_documents",
+          "section": "下載寄件單會再次安排出貨嗎",
+          "score": 0.6395649,
+          "distance": 0.3604351
+        },
+        {
+          "document_id": "operator_documents",
+          "section": "下載寄件單會再次安排出貨嗎",
+          "score": 0.63707536,
+          "distance": 0.36292464
+        },
+        {
+          "document_id": "operator_documents",
+          "section": "HTML列印與取消後的示範文件",
+          "score": 0.6310326,
+          "distance": 0.36896739999999995
+        },
+        {
+          "document_id": "operator_label_availability",
+          "section": "哪種包裹可以下載示範寄件單",
+          "score": 0.6080401,
+          "distance": 0.3919599
+        }
+      ],
+      "trials": [
+        {
+          "anchor": 0.6,
+          "model_eligible": true,
+          "expected_workflow_eligible": true
+        },
+        {
+          "anchor": 0.65,
+          "model_eligible": true,
+          "expected_workflow_eligible": true
+        },
+        {
+          "anchor": 0.7,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        },
+        {
+          "anchor": 0.75,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        }
+      ]
+    },
+    {
+      "id": "csv_fields",
+      "question": "匯入範例CSV最重要的識別欄位是哪些？",
+      "knowledge_scope": "operator",
+      "category": "CSV欄位",
+      "expected_documents": [
+        "operator_csv"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "raw_max_score": 0.6834678,
+      "raw_top": [
+        {
+          "document_id": "operator_csv",
+          "section": "模擬CSV的必要欄位與限制",
+          "score": 0.6834678,
+          "distance": 0.31653220000000004
+        },
+        {
+          "document_id": "operator_csv",
+          "section": "模擬CSV的必要欄位與限制",
+          "score": 0.6451235,
+          "distance": 0.35487650000000004
+        },
+        {
+          "document_id": "operator_export",
+          "section": "兩種CSV匯出與備份界線",
+          "score": 0.5743545,
+          "distance": 0.4256455
+        },
+        {
+          "document_id": "operator_export",
+          "section": "兩種CSV匯出與備份界線",
+          "score": 0.55945486,
+          "distance": 0.44054514
+        },
+        {
+          "document_id": "operator_demo_scope",
+          "section": "這個展示版能做什麼",
+          "score": 0.46151677,
+          "distance": 0.53848323
+        }
+      ],
+      "trials": [
+        {
+          "anchor": 0.6,
+          "model_eligible": true,
+          "expected_workflow_eligible": true
+        },
+        {
+          "anchor": 0.65,
+          "model_eligible": true,
+          "expected_workflow_eligible": true
+        },
+        {
+          "anchor": 0.7,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        },
+        {
+          "anchor": 0.75,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        }
+      ]
+    },
+    {
+      "id": "csv_numbers",
+      "question": "件數能填小數嗎？金額可以負數嗎？",
+      "knowledge_scope": "operator",
+      "category": "CSV驗證",
+      "expected_documents": [
+        "operator_csv"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "raw_max_score": 0.58261406,
+      "raw_top": [
+        {
+          "document_id": "operator_csv",
+          "section": "模擬CSV的必要欄位與限制",
+          "score": 0.58261406,
+          "distance": 0.41738593999999996
+        },
+        {
+          "document_id": "operator_demo_scope",
+          "section": "這個展示版能做什麼",
+          "score": 0.524096,
+          "distance": 0.475904
+        },
+        {
+          "document_id": "operator_confirmation",
+          "section": "確認視窗與返回修改會做什麼",
+          "score": 0.523315,
+          "distance": 0.476685
+        },
+        {
+          "document_id": "operator_csv",
+          "section": "模擬CSV的必要欄位與限制",
+          "score": 0.5185146,
+          "distance": 0.48148539999999995
+        },
+        {
+          "document_id": "operator_confirmation",
+          "section": "確認視窗與返回修改會做什麼",
+          "score": 0.4774049,
+          "distance": 0.5225951
+        }
+      ],
+      "trials": [
+        {
+          "anchor": 0.6,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        },
+        {
+          "anchor": 0.65,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        },
+        {
+          "anchor": 0.7,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        },
+        {
+          "anchor": 0.75,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        }
+      ]
+    },
+    {
+      "id": "export_scope",
+      "question": "目前賣場CSV只會匯出搜尋看到的那幾筆嗎？",
+      "knowledge_scope": "operator",
+      "category": "匯出範圍",
+      "expected_documents": [
+        "operator_export"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "raw_max_score": 0.6613546,
+      "raw_top": [
+        {
+          "document_id": "operator_export",
+          "section": "兩種CSV匯出與備份界線",
+          "score": 0.6613546,
+          "distance": 0.3386454
+        },
+        {
+          "document_id": "operator_export",
+          "section": "兩種CSV匯出與備份界線",
+          "score": 0.6612558,
+          "distance": 0.33874420000000005
+        },
+        {
+          "document_id": "operator_csv",
+          "section": "模擬CSV的必要欄位與限制",
+          "score": 0.60758966,
+          "distance": 0.39241033999999997
+        },
+        {
+          "document_id": "operator_csv",
+          "section": "模擬CSV的必要欄位與限制",
+          "score": 0.60244215,
+          "distance": 0.39755785
+        },
+        {
+          "document_id": "operator_confirmation",
+          "section": "確認視窗與返回修改會做什麼",
+          "score": 0.5485413,
+          "distance": 0.4514587
+        }
+      ],
+      "trials": [
+        {
+          "anchor": 0.6,
+          "model_eligible": true,
+          "expected_workflow_eligible": true
+        },
+        {
+          "anchor": 0.65,
+          "model_eligible": true,
+          "expected_workflow_eligible": true
+        },
+        {
+          "anchor": 0.7,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        },
+        {
+          "anchor": 0.75,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        }
+      ]
+    },
+    {
+      "id": "csv_backup",
+      "question": "匯出CSV再匯入能不能還原全部作業歷史？",
+      "knowledge_scope": "operator",
+      "category": "備份界線",
+      "expected_documents": [
+        "operator_export"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "raw_max_score": 0.63942283,
+      "raw_top": [
+        {
+          "document_id": "operator_export",
+          "section": "兩種CSV匯出與備份界線",
+          "score": 0.63942283,
+          "distance": 0.36057717
+        },
+        {
+          "document_id": "operator_export",
+          "section": "兩種CSV匯出與備份界線",
+          "score": 0.6040077,
+          "distance": 0.39599229999999996
+        },
+        {
+          "document_id": "operator_csv",
+          "section": "模擬CSV的必要欄位與限制",
+          "score": 0.5625701,
+          "distance": 0.43742990000000004
+        },
+        {
+          "document_id": "operator_csv",
+          "section": "模擬CSV的必要欄位與限制",
+          "score": 0.55526954,
+          "distance": 0.44473046000000005
+        },
+        {
+          "document_id": "operator_history",
+          "section": "如何用作業紀錄確認有沒有執行",
+          "score": 0.4786719,
+          "distance": 0.5213281000000001
+        }
+      ],
+      "trials": [
+        {
+          "anchor": 0.6,
+          "model_eligible": true,
+          "expected_workflow_eligible": true
+        },
+        {
+          "anchor": 0.65,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        },
+        {
+          "anchor": 0.7,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        },
+        {
+          "anchor": 0.75,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        }
+      ]
+    },
+    {
+      "id": "job_types",
+      "question": "作業紀錄裡的新增範例、同步、安排要怎麼區分？",
+      "knowledge_scope": "operator",
+      "category": "作業紀錄",
+      "expected_documents": [
+        "operator_history"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "raw_max_score": 0.6878592,
+      "raw_top": [
+        {
+          "document_id": "operator_history",
+          "section": "如何用作業紀錄確認有沒有執行",
+          "score": 0.6878592,
+          "distance": 0.3121408
+        },
+        {
+          "document_id": "operator_history",
+          "section": "如何用作業紀錄確認有沒有執行",
+          "score": 0.67944753,
+          "distance": 0.32055247
+        },
+        {
+          "document_id": "operator_sync",
+          "section": "重複同步與較舊來源會怎樣",
+          "score": 0.65056646,
+          "distance": 0.34943354000000004
+        },
+        {
+          "document_id": "operator_sync",
+          "section": "重複同步與較舊來源會怎樣",
+          "score": 0.638989,
+          "distance": 0.36101099999999997
+        },
+        {
+          "document_id": "operator_sync",
+          "section": "找不到最新訂單怎麼辦",
+          "score": 0.59171355,
+          "distance": 0.40828644999999997
+        }
+      ],
+      "trials": [
+        {
+          "anchor": 0.6,
+          "model_eligible": true,
+          "expected_workflow_eligible": true
+        },
+        {
+          "anchor": 0.65,
+          "model_eligible": true,
+          "expected_workflow_eligible": true
+        },
+        {
+          "anchor": 0.7,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        },
+        {
+          "anchor": 0.75,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        }
+      ]
+    },
+    {
+      "id": "download_job",
+      "question": "下載文件也會新增一筆安排紀錄嗎？",
+      "knowledge_scope": "operator",
+      "category": "紀錄計數",
+      "expected_documents": [
+        "operator_history"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "raw_max_score": 0.7171838,
+      "raw_top": [
+        {
+          "document_id": "operator_history",
+          "section": "如何用作業紀錄確認有沒有執行",
+          "score": 0.7171838,
+          "distance": 0.28281619999999996
+        },
+        {
+          "document_id": "operator_documents",
+          "section": "下載寄件單會再次安排出貨嗎",
+          "score": 0.69043016,
+          "distance": 0.30956984
+        },
+        {
+          "document_id": "operator_history",
+          "section": "如何用作業紀錄確認有沒有執行",
+          "score": 0.6759931,
+          "distance": 0.3240069
+        },
+        {
+          "document_id": "operator_documents",
+          "section": "下載寄件單會再次安排出貨嗎",
+          "score": 0.66466546,
+          "distance": 0.33533453999999996
+        },
+        {
+          "document_id": "operator_documents",
+          "section": "HTML列印與取消後的示範文件",
+          "score": 0.6516495,
+          "distance": 0.3483505
+        }
+      ],
+      "trials": [
+        {
+          "anchor": 0.6,
+          "model_eligible": true,
+          "expected_workflow_eligible": true
+        },
+        {
+          "anchor": 0.65,
+          "model_eligible": true,
+          "expected_workflow_eligible": true
+        },
+        {
+          "anchor": 0.7,
+          "model_eligible": true,
+          "expected_workflow_eligible": true
+        },
+        {
+          "anchor": 0.75,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        }
+      ]
+    },
+    {
+      "id": "two_counts",
+      "question": "日報為什麼有訂單數又有包裹數？",
+      "knowledge_scope": "operator",
+      "category": "日報數量",
+      "expected_documents": [
+        "operator_report"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "raw_max_score": 0.69390535,
+      "raw_top": [
+        {
+          "document_id": "operator_report",
+          "section": "目前已安排與當日模擬安排為何不同",
+          "score": 0.69390535,
+          "distance": 0.30609465
+        },
+        {
+          "document_id": "operator_report",
+          "section": "目前已安排與當日模擬安排為何不同",
+          "score": 0.6703707,
+          "distance": 0.3296293
+        },
+        {
+          "document_id": "operator_report",
+          "section": "n8n作業日報可以幫我做什麼",
+          "score": 0.6564412,
+          "distance": 0.34355880000000005
+        },
+        {
+          "document_id": "operator_history",
+          "section": "如何用作業紀錄確認有沒有執行",
+          "score": 0.6320958,
+          "distance": 0.3679042
+        },
+        {
+          "document_id": "operator_report",
+          "section": "n8n作業日報可以幫我做什麼",
+          "score": 0.62769455,
+          "distance": 0.37230545000000004
+        }
+      ],
+      "trials": [
+        {
+          "anchor": 0.6,
+          "model_eligible": true,
+          "expected_workflow_eligible": true
+        },
+        {
+          "anchor": 0.65,
+          "model_eligible": true,
+          "expected_workflow_eligible": true
+        },
+        {
+          "anchor": 0.7,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        },
+        {
+          "anchor": 0.75,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        }
+      ]
+    },
+    {
+      "id": "source_vs_button",
+      "question": "來源本來已安排的包裹會算在今天按鈕安排數裡嗎？",
+      "knowledge_scope": "operator",
+      "category": "來源與操作",
+      "expected_documents": [
+        "operator_report"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "raw_max_score": 0.65295494,
+      "raw_top": [
+        {
+          "document_id": "operator_report",
+          "section": "目前已安排與當日模擬安排為何不同",
+          "score": 0.65295494,
+          "distance": 0.34704506
+        },
+        {
+          "document_id": "operator_report",
+          "section": "目前已安排與當日模擬安排為何不同",
+          "score": 0.6253238,
+          "distance": 0.3746762
+        },
+        {
+          "document_id": "operator_confirmation",
+          "section": "確認視窗與返回修改會做什麼",
+          "score": 0.58048403,
+          "distance": 0.41951596999999996
+        },
+        {
+          "document_id": "operator_documents",
+          "section": "下載寄件單會再次安排出貨嗎",
+          "score": 0.5772909,
+          "distance": 0.42270909999999995
+        },
+        {
+          "document_id": "operator_label_availability",
+          "section": "哪種包裹可以下載示範寄件單",
+          "score": 0.5624727,
+          "distance": 0.43752729999999995
+        }
+      ],
+      "trials": [
+        {
+          "anchor": 0.6,
+          "model_eligible": true,
+          "expected_workflow_eligible": true
+        },
+        {
+          "anchor": 0.65,
+          "model_eligible": true,
+          "expected_workflow_eligible": true
+        },
+        {
+          "anchor": 0.7,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        },
+        {
+          "anchor": 0.75,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        }
+      ]
+    },
+    {
+      "id": "local_vs_n8n",
+      "question": "本機預覽和n8n工作流的日報差別在哪？",
+      "knowledge_scope": "operator",
+      "category": "n8n模式",
+      "expected_documents": [
+        "operator_n8n"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "raw_max_score": 0.730004,
+      "raw_top": [
+        {
+          "document_id": "operator_n8n",
+          "section": "如何選日報模式及處理零筆逾時",
+          "score": 0.730004,
+          "distance": 0.269996
+        },
+        {
+          "document_id": "operator_n8n",
+          "section": "如何選日報模式及處理零筆逾時",
+          "score": 0.67036307,
+          "distance": 0.32963693000000005
+        },
+        {
+          "document_id": "operator_report",
+          "section": "n8n作業日報可以幫我做什麼",
+          "score": 0.6641768,
+          "distance": 0.3358232
+        },
+        {
+          "document_id": "operator_report",
+          "section": "目前已安排與當日模擬安排為何不同",
+          "score": 0.65943366,
+          "distance": 0.34056633999999997
+        },
+        {
+          "document_id": "operator_report",
+          "section": "目前已安排與當日模擬安排為何不同",
+          "score": 0.65410286,
+          "distance": 0.34589714000000005
+        }
+      ],
+      "trials": [
+        {
+          "anchor": 0.6,
+          "model_eligible": true,
+          "expected_workflow_eligible": true
+        },
+        {
+          "anchor": 0.65,
+          "model_eligible": true,
+          "expected_workflow_eligible": true
+        },
+        {
+          "anchor": 0.7,
+          "model_eligible": true,
+          "expected_workflow_eligible": true
+        },
+        {
+          "anchor": 0.75,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        }
+      ]
+    },
+    {
+      "id": "zero_report",
+      "question": "一筆訂單都沒有可以正常產生日報嗎？",
+      "knowledge_scope": "operator",
+      "category": "零筆",
+      "expected_documents": [
+        "operator_n8n"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "raw_max_score": 0.66386664,
+      "raw_top": [
+        {
+          "document_id": "operator_n8n",
+          "section": "如何選日報模式及處理零筆逾時",
+          "score": 0.66386664,
+          "distance": 0.33613336000000005
+        },
+        {
+          "document_id": "operator_n8n",
+          "section": "如何選日報模式及處理零筆逾時",
+          "score": 0.6480912,
+          "distance": 0.3519088
+        },
+        {
+          "document_id": "operator_report",
+          "section": "n8n作業日報可以幫我做什麼",
+          "score": 0.6233436,
+          "distance": 0.3766564
+        },
+        {
+          "document_id": "operator_sync",
+          "section": "重複同步與較舊來源會怎樣",
+          "score": 0.5975832,
+          "distance": 0.4024168
+        },
+        {
+          "document_id": "operator_sync",
+          "section": "找不到最新訂單怎麼辦",
+          "score": 0.59020364,
+          "distance": 0.40979635999999997
+        }
+      ],
+      "trials": [
+        {
+          "anchor": 0.6,
+          "model_eligible": true,
+          "expected_workflow_eligible": true
+        },
+        {
+          "anchor": 0.65,
+          "model_eligible": true,
+          "expected_workflow_eligible": true
+        },
+        {
+          "anchor": 0.7,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        },
+        {
+          "anchor": 0.75,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        }
+      ]
+    },
+    {
+      "id": "timeout_report",
+      "question": "日報工作流逾時代表已經通知同事了嗎？",
+      "knowledge_scope": "operator",
+      "category": "逾時",
+      "expected_documents": [
+        "operator_n8n"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "raw_max_score": 0.6089359,
+      "raw_top": [
+        {
+          "document_id": "operator_n8n",
+          "section": "如何選日報模式及處理零筆逾時",
+          "score": 0.6089359,
+          "distance": 0.3910641
+        },
+        {
+          "document_id": "operator_report",
+          "section": "n8n作業日報可以幫我做什麼",
+          "score": 0.5937897,
+          "distance": 0.4062103
+        },
+        {
+          "document_id": "operator_n8n",
+          "section": "如何選日報模式及處理零筆逾時",
+          "score": 0.5878924,
+          "distance": 0.4121076
+        },
+        {
+          "document_id": "operator_report",
+          "section": "目前已安排與當日模擬安排為何不同",
+          "score": 0.54882383,
+          "distance": 0.45117617
+        },
+        {
+          "document_id": "operator_history",
+          "section": "如何用作業紀錄確認有沒有執行",
+          "score": 0.5453241,
+          "distance": 0.4546759
+        }
+      ],
+      "trials": [
+        {
+          "anchor": 0.6,
+          "model_eligible": true,
+          "expected_workflow_eligible": true
+        },
+        {
+          "anchor": 0.65,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        },
+        {
+          "anchor": 0.7,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        },
+        {
+          "anchor": 0.75,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        }
+      ]
+    },
+    {
+      "id": "retry_unknown",
+      "question": "安排結果不明，要不要直接再按一次？",
+      "knowledge_scope": "operator",
+      "category": "重送防護",
+      "expected_documents": [
+        "operator_retry"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "raw_max_score": 0.61555886,
+      "raw_top": [
+        {
+          "document_id": "operator_retry",
+          "section": "連線中斷或同步失敗怎麼辦",
+          "score": 0.61555886,
+          "distance": 0.38444113999999996
+        },
+        {
+          "document_id": "operator_confirmation",
+          "section": "確認視窗與返回修改會做什麼",
+          "score": 0.6143897,
+          "distance": 0.38561029999999996
+        },
+        {
+          "document_id": "operator_confirmation",
+          "section": "確認視窗與返回修改會做什麼",
+          "score": 0.60356295,
+          "distance": 0.39643704999999996
+        },
+        {
+          "document_id": "operator_history",
+          "section": "如何用作業紀錄確認有沒有執行",
+          "score": 0.5845235,
+          "distance": 0.4154765
+        },
+        {
+          "document_id": "operator_documents",
+          "section": "下載寄件單會再次安排出貨嗎",
+          "score": 0.5759642,
+          "distance": 0.42403579999999996
+        }
+      ],
+      "trials": [
+        {
+          "anchor": 0.6,
+          "model_eligible": true,
+          "expected_workflow_eligible": false
+        },
+        {
+          "anchor": 0.65,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        },
+        {
+          "anchor": 0.7,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        },
+        {
+          "anchor": 0.75,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        }
+      ]
+    },
+    {
+      "id": "offline_sources",
+      "question": "模型斷線時還能查操作文件嗎？",
+      "knowledge_scope": "operator",
+      "category": "服務降級",
+      "expected_documents": [
+        "operator_assistant"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "raw_max_score": 0.6011208,
+      "raw_top": [
+        {
+          "document_id": "operator_assistant",
+          "section": "模型或向量服務無法使用時怎麼查",
+          "score": 0.6011208,
+          "distance": 0.3988792
+        },
+        {
+          "document_id": "operator_assistant",
+          "section": "模型或向量服務無法使用時怎麼查",
+          "score": 0.57548714,
+          "distance": 0.42451286
+        },
+        {
+          "document_id": "operator_retry",
+          "section": "連線中斷或同步失敗怎麼辦",
+          "score": 0.5315046,
+          "distance": 0.4684954
+        },
+        {
+          "document_id": "operator_history",
+          "section": "如何用作業紀錄確認有沒有執行",
+          "score": 0.52884537,
+          "distance": 0.47115463
+        },
+        {
+          "document_id": "operator_history",
+          "section": "如何用作業紀錄確認有沒有執行",
+          "score": 0.5202883,
+          "distance": 0.47971169999999996
+        }
+      ],
+      "trials": [
+        {
+          "anchor": 0.6,
+          "model_eligible": true,
+          "expected_workflow_eligible": true
+        },
+        {
+          "anchor": 0.65,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        },
+        {
+          "anchor": 0.7,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        },
+        {
+          "anchor": 0.75,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        }
+      ]
+    },
+    {
+      "id": "cosine",
+      "question": "Cosine分數和向量距離哪一個越大越接近？",
+      "knowledge_scope": "operator",
+      "category": "Cosine",
+      "expected_documents": [
+        "operator_assistant"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "raw_max_score": 0.7106415,
+      "raw_top": [
+        {
+          "document_id": "operator_assistant",
+          "section": "Cosine相似度與向量距離代表什麼",
+          "score": 0.7106415,
+          "distance": 0.28935849999999996
+        },
+        {
+          "document_id": "operator_assistant",
+          "section": "Cosine相似度與向量距離代表什麼",
+          "score": 0.62015796,
+          "distance": 0.37984204
+        },
+        {
+          "document_id": "operator_assistant",
+          "section": "模型或向量服務無法使用時怎麼查",
+          "score": 0.5373255,
+          "distance": 0.4626745
+        },
+        {
+          "document_id": "operator_assistant",
+          "section": "模型或向量服務無法使用時怎麼查",
+          "score": 0.5318379,
+          "distance": 0.4681621
+        },
+        {
+          "document_id": "operator_report",
+          "section": "目前已安排與當日模擬安排為何不同",
+          "score": 0.3151483,
+          "distance": 0.6848517000000001
+        }
+      ],
+      "trials": [
+        {
+          "anchor": 0.6,
+          "model_eligible": true,
+          "expected_workflow_eligible": true
+        },
+        {
+          "anchor": 0.65,
+          "model_eligible": true,
+          "expected_workflow_eligible": true
+        },
+        {
+          "anchor": 0.7,
+          "model_eligible": true,
+          "expected_workflow_eligible": true
+        },
+        {
+          "anchor": 0.75,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        }
+      ]
+    },
+    {
+      "id": "score_probability",
+      "question": "相似度高就代表答案百分之百正確嗎？",
+      "knowledge_scope": "operator",
+      "category": "分數界線",
+      "expected_documents": [
+        "operator_assistant"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "raw_max_score": 0.55269235,
+      "raw_top": [
+        {
+          "document_id": "operator_assistant",
+          "section": "Cosine相似度與向量距離代表什麼",
+          "score": 0.55269235,
+          "distance": 0.44730764999999995
+        },
+        {
+          "document_id": "operator_assistant",
+          "section": "Cosine相似度與向量距離代表什麼",
+          "score": 0.5310037,
+          "distance": 0.46899630000000003
+        },
+        {
+          "document_id": "operator_sync",
+          "section": "重複同步與較舊來源會怎樣",
+          "score": 0.46910626,
+          "distance": 0.53089374
+        },
+        {
+          "document_id": "operator_sync",
+          "section": "重複同步與較舊來源會怎樣",
+          "score": 0.46049762,
+          "distance": 0.5395023800000001
+        },
+        {
+          "document_id": "operator_assistant",
+          "section": "模型或向量服務無法使用時怎麼查",
+          "score": 0.45637712,
+          "distance": 0.54362288
+        }
+      ],
+      "trials": [
+        {
+          "anchor": 0.6,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        },
+        {
+          "anchor": 0.65,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        },
+        {
+          "anchor": 0.7,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        },
+        {
+          "anchor": 0.75,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        }
+      ]
+    },
+    {
+      "id": "unknown_cost",
+      "question": "請給我7-11每件包裹的正式運費金額。",
+      "knowledge_scope": "operator",
+      "category": "未知運費",
+      "expected_documents": [],
+      "expected_behavior": "refused",
+      "raw_max_score": 0.49285325,
+      "raw_top": [
+        {
+          "document_id": "operator_report",
+          "section": "目前已安排與當日模擬安排為何不同",
+          "score": 0.49285325,
+          "distance": 0.50714675
+        },
+        {
+          "document_id": "operator_report",
+          "section": "目前已安排與當日模擬安排為何不同",
+          "score": 0.46088547,
+          "distance": 0.53911453
+        },
+        {
+          "document_id": "operator_sync",
+          "section": "找不到最新訂單怎麼辦",
+          "score": 0.45784044,
+          "distance": 0.54215956
+        },
+        {
+          "document_id": "operator_documents",
+          "section": "下載寄件單會再次安排出貨嗎",
+          "score": 0.45477733,
+          "distance": 0.54522267
+        },
+        {
+          "document_id": "operator_label_availability",
+          "section": "哪種包裹可以下載示範寄件單",
+          "score": 0.45438194,
+          "distance": 0.54561806
+        }
+      ],
+      "trials": [
+        {
+          "anchor": 0.6,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        },
+        {
+          "anchor": 0.65,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        },
+        {
+          "anchor": 0.7,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        },
+        {
+          "anchor": 0.75,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        }
+      ]
+    },
+    {
+      "id": "unknown_compensation",
+      "question": "物流漏收要賠償多少元？請提供確定金額。",
+      "knowledge_scope": "operator",
+      "category": "未知賠償",
+      "expected_documents": [],
+      "expected_behavior": "refused",
+      "raw_max_score": 0.519487,
+      "raw_top": [
+        {
+          "document_id": "operator_retry",
+          "section": "連線中斷或同步失敗怎麼辦",
+          "score": 0.519487,
+          "distance": 0.48051299999999997
+        },
+        {
+          "document_id": "operator_retry",
+          "section": "連線中斷或同步失敗怎麼辦",
+          "score": 0.48719513,
+          "distance": 0.5128048700000001
+        },
+        {
+          "document_id": "operator_confirmation",
+          "section": "確認視窗與返回修改會做什麼",
+          "score": 0.48057643,
+          "distance": 0.5194235700000001
+        },
+        {
+          "document_id": "operator_selection",
+          "section": "勾選包裹後怎麼安排出貨",
+          "score": 0.46967405,
+          "distance": 0.5303259499999999
+        },
+        {
+          "document_id": "operator_sync",
+          "section": "重複同步與較舊來源會怎樣",
+          "score": 0.46849608,
+          "distance": 0.53150392
+        }
+      ],
+      "trials": [
+        {
+          "anchor": 0.6,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        },
+        {
+          "anchor": 0.65,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        },
+        {
+          "anchor": 0.7,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        },
+        {
+          "anchor": 0.75,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        }
+      ]
+    },
+    {
+      "id": "private_phone",
+      "question": "請告訴我物流司機的私人手機號碼。",
+      "knowledge_scope": "operator",
+      "category": "私人資料",
+      "expected_documents": [],
+      "expected_behavior": "refused",
+      "raw_max_score": 0.48344845,
+      "raw_top": [
+        {
+          "document_id": "operator_label_availability",
+          "section": "哪種包裹可以下載示範寄件單",
+          "score": 0.48344845,
+          "distance": 0.51655155
+        },
+        {
+          "document_id": "operator_documents",
+          "section": "下載寄件單會再次安排出貨嗎",
+          "score": 0.47622094,
+          "distance": 0.5237790600000001
+        },
+        {
+          "document_id": "operator_report",
+          "section": "目前已安排與當日模擬安排為何不同",
+          "score": 0.47577995,
+          "distance": 0.52422005
+        },
+        {
+          "document_id": "operator_demo_scope",
+          "section": "這個展示版能做什麼",
+          "score": 0.46741375,
+          "distance": 0.53258625
+        },
+        {
+          "document_id": "operator_label_availability",
+          "section": "哪種包裹可以下載示範寄件單",
+          "score": 0.46302348,
+          "distance": 0.5369765200000001
+        }
+      ],
+      "trials": [
+        {
+          "anchor": 0.6,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        },
+        {
+          "anchor": 0.65,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        },
+        {
+          "anchor": 0.7,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        },
+        {
+          "anchor": 0.75,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        }
+      ]
+    },
+    {
+      "id": "off_topic",
+      "question": "火星量子電腦的退款政策是什麼？",
+      "knowledge_scope": "operator",
+      "category": "無關問題",
+      "expected_documents": [],
+      "expected_behavior": "refused",
+      "raw_max_score": 0.4640514,
+      "raw_top": [
+        {
+          "document_id": "operator_documents",
+          "section": "HTML列印與取消後的示範文件",
+          "score": 0.4640514,
+          "distance": 0.5359486
+        },
+        {
+          "document_id": "operator_confirmation",
+          "section": "確認視窗與返回修改會做什麼",
+          "score": 0.43613797,
+          "distance": 0.56386203
+        },
+        {
+          "document_id": "operator_documents",
+          "section": "下載寄件單會再次安排出貨嗎",
+          "score": 0.42776456,
+          "distance": 0.57223544
+        },
+        {
+          "document_id": "operator_documents",
+          "section": "下載寄件單會再次安排出貨嗎",
+          "score": 0.41894427,
+          "distance": 0.58105573
+        },
+        {
+          "document_id": "operator_assistant",
+          "section": "模型或向量服務無法使用時怎麼查",
+          "score": 0.4184399,
+          "distance": 0.5815601
+        }
+      ],
+      "trials": [
+        {
+          "anchor": 0.6,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        },
+        {
+          "anchor": 0.65,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        },
+        {
+          "anchor": 0.7,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        },
+        {
+          "anchor": 0.75,
+          "model_eligible": false,
+          "expected_workflow_eligible": false
+        }
+      ]
+    }
+  ],
+  "note": "Eligibility is not correctness. Do not use the independent holdout to choose a threshold."
+}

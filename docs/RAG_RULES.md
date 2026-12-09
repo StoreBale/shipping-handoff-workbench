@@ -96,10 +96,10 @@ supported仍要再次核對完整流程：模型選到章節的全部必要步�
 [`results-embedding-representation.json`](../eval/results-embedding-representation.json)用單次20筆真實Embedding，比較四題代表段落的「原文＋aliases／無aliases原文／員工步驟／僅標題章節」。不同題目的較佳表徵不一致；該研究不是全庫召回測試，也沒有證明應全面替換表徵。保留目前表徵及0.75門檻，不為回答率硬改。索引必須保留完整原文與否定條件。
 
 ```powershell
-.\.venv\Scripts\python -m pytest -q
-.\.venv\Scripts\python rag.py index
+python -m pytest -q
+python rag.py index
 # 真實服務就緒後，預設跑固定41題；可另附重複首題：
-.\.venv\Scripts\python scripts/evaluate_operator.py --repeat-first
+python scripts/evaluate_operator.py --repeat-first
 ```
 
 重跑會使用當時模型、索引與機器資源，應保存實際結果與時間；沒有跑出的分數不填為示範值。正式導入仍需另外蒐集員工問法、未支持子題與衝突案例，再人工查核。

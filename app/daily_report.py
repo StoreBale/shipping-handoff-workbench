@@ -47,11 +47,7 @@ def local_report(payload):
 
 
 def report_url():
-    explicit = config("N8N_REPORT_WEBHOOK_URL")
-    if explicit:
-        return explicit
-    original = config("N8N_WEBHOOK_URL")
-    return original.rsplit("/", 1)[0] + "/shipping-demo-report" if original else ""
+    return config("N8N_REPORT_WEBHOOK_URL")
 
 
 def send_report(payload):

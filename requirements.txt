@@ -2,3 +2,5 @@ streamlit==1.68.0
 requests==2.34.2
 tzdata==2026.6
 pytest==9.2.0
+# 只供維護時的Chrome網頁驗收；瀏覽器訪客不需安裝。
+playwright==1.65.3

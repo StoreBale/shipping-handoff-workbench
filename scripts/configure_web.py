@@ -14,7 +14,7 @@ def main():
         return
     load_local_config()
     names = ["RAG_PROVIDER", "OLLAMA_URL", "EMBEDDING_MODEL", "ANSWER_MODEL", "QDRANT_URL", "QDRANT_API_KEY",
-             "N8N_WEBHOOK_URL", "N8N_REPORT_WEBHOOK_URL", "N8N_HEADER_TOKEN", "OPENAI_API_KEY"]
+             "N8N_REPORT_WEBHOOK_URL", "N8N_HEADER_TOKEN", "OPENAI_API_KEY"]
     rows = []
     for name in names:
         value = config(name)

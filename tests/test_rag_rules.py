@@ -7,7 +7,7 @@ from app.common import TZ
 from app.database import connect
 from app.order_import import import_rows
 from app.config import load_settings
-from app.demo import demo_rows
+from tests.shipping_samples import demo_rows
 from app.sop_documents import applicable, documents
 from app.rag import ask, remote_search, summarize
 from app.api import embed

@@ -5,12 +5,13 @@
 import hashlib
 import math
 from time import perf_counter
-from urllib.parse import urlparse
+from threading import BoundedSemaphore
 import requests
 from app.config import config
 from app.rag_runtime import record_seconds, record_model_metrics
 
 MODEL_OPTIONS = {"temperature": 0, "num_predict": 256, "num_ctx": 4096, "num_thread": 4}
+_model_slot = BoundedSemaphore(1)
 
 def request(method, url, **kwargs):
     """共用 HTTP 連線、逾時及錯誤訊息，呼叫端可指定實際等待秒數。"""
@@ -100,6 +101,16 @@ def qdrant(method, path, body=None):
 
 
 def model_response(inputs, schema, instructions):
+    """同一網站程序只處理一個模型整理，忙碌直接回原文，不堆積等待。"""
+    if not _model_slot.acquire(blocking=False):
+        raise RuntimeError("作答服務忙碌，請稍後再試")
+    try:
+        return _model_response(inputs, schema, instructions)
+    finally:
+        _model_slot.release()
+
+
+def _model_response(inputs, schema, instructions):
     """取得模型原始文字；證據 ID 的驗證由 RAG 模組負責。"""
     if config("RAG_PROVIDER", "openai") == "ollama":
         data = request("POST", config("OLLAMA_URL", "http://127.0.0.1:11434").rstrip("/") + "/api/chat", timeout=90, json={
@@ -139,11 +150,3 @@ def answer_signature():
             "options": MODEL_OPTIONS, "auth": hashlib.sha256(config("OPENAI_API_KEY").encode()).hexdigest()}
 
 
-def handoff_webhook(payload):
-    """送出已判定的交班 JSON；回傳清單核對由 handoff 模組負責。"""
-    url, token = config("N8N_WEBHOOK_URL"), config("N8N_HEADER_TOKEN")
-    if not url or not token:
-        raise RuntimeError("n8n 未設定 Webhook URL 或 Header Auth；可使用本機交班預覽")
-    if urlparse(url).scheme != "https" and urlparse(url).hostname not in ["localhost", "127.0.0.1", "host.docker.internal"]:
-        raise RuntimeError("遠端 Webhook 必須使用 HTTPS")
-    return request("POST", url, headers={"X-Workbench-Key": token}, json=payload)

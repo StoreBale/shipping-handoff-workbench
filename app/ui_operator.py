@@ -9,6 +9,8 @@ from app.order_import import csv_bytes, read_csv
 from app.database import connect
 from app.ui_components import time_label
 
+PAGE_SIZE = 5
+
 
 def operator_page(db, settings):
     title, add, sync = st.columns([3, 1.4, 1.2])
@@ -69,9 +71,9 @@ def operator_page(db, settings):
     scope = (shop, search, carrier, view)
     if st.session_state.get("grid_scope") != scope:
         st.session_state.grid_scope, st.session_state.order_page = scope, 1
-    pages = max(1, math.ceil(len(matching) / 8))
+    pages = max(1, math.ceil(len(matching) / PAGE_SIZE))
     page = min(st.session_state.get("order_page", 1), pages)
-    visible = matching[(page - 1) * 8:page * 8]
+    visible = matching[(page - 1) * PAGE_SIZE:page * PAGE_SIZE]
     revision = st.session_state.get("grid_revision", 0)
     identity = hashlib.sha256(repr((scope, page, revision)).encode()).hexdigest()[:12]
     display = [{"勾選": key_of(r) in selected, "訂單／包裹": r["order_id"] + " · " + r["package_id"],
@@ -79,7 +81,7 @@ def operator_page(db, settings):
                 "狀態": r["workflow_label"], "示範文件": "可下載" if r["label_available"] else "—"} for r in visible]
     if visible:
         edited = st.data_editor(display, hide_index=True, width="stretch", key="order_grid_" + identity,
-            disabled=[k for k in display[0] if k != "勾選"], height=326,
+            disabled=[k for k in display[0] if k != "勾選"], height=36 * (len(visible) + 1) + 3,
             column_config={"勾選": st.column_config.CheckboxColumn(width=55), "訂單／包裹": st.column_config.TextColumn(width=155),
                            "物流": st.column_config.TextColumn(width=130), "商品": st.column_config.TextColumn(width=210),
                            "件數": st.column_config.NumberColumn(width=60), "狀態": st.column_config.TextColumn(width=85),

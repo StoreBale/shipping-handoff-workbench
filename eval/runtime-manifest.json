@@ -1,0 +1,48 @@
+{
+  "checked_at": "2026-12-09T22:09:34.882680+08:00",
+  "runtime": "Docker CPU (GPU experiment not adopted)",
+  "provider": "ollama",
+  "answer_model": "qwen3:1.7b",
+  "answer_revision": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_options": {
+    "temperature": 0,
+    "num_predict": 256,
+    "num_ctx": 4096,
+    "num_thread": 4
+  },
+  "embedding_model": "bge-m3",
+  "embedding_revision": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+  "collection": "shipping_2688a3848238",
+  "vector_config": {
+    "size": 1024,
+    "distance": "Cosine"
+  },
+  "indexed_points": 56,
+  "documents": [
+    "handoff:1.0",
+    "hsinchu:1.0",
+    "operator_assistant:1.0",
+    "operator_confirmation:1.0",
+    "operator_csv:1.0",
+    "operator_demo_scope:1.0",
+    "operator_documents:1.0",
+    "operator_export:1.0",
+    "operator_history:1.0",
+    "operator_label_availability:1.0",
+    "operator_n8n:1.0",
+    "operator_pagination:1.0",
+    "operator_report:1.0",
+    "operator_retry:1.0",
+    "operator_search:1.0",
+    "operator_selection:1.0",
+    "operator_states:1.0",
+    "operator_sync:1.0",
+    "pickup:1.0",
+    "pickup:2.0",
+    "reimport:1.0",
+    "store:1.0"
+  ],
+  "sop_content_sha256": "1ce3ced8e4be6a603e8305ab7febac80e43fa06e4e248e9fa53fb5d5cf401dd0",
+  "calibration_plan": "eval/calibration-plan.json",
+  "note": "Candidate command overrides answer anchor only in a separate evaluation process; website policy remains baseline until acceptance."
+}

@@ -58,11 +58,11 @@
 
 ```powershell
 # 不需真實金鑰的證據、衝突及快取測試
-.\.venv\Scripts\python -m pytest -q
+python -m pytest -q
 # SOP或模型變更後先索引
-.\.venv\Scripts\python rag.py index
+python rag.py index
 # 真實41題，另外附第一題重複詢問
-.\.venv\Scripts\python scripts/evaluate_operator.py --repeat-first
+python scripts/evaluate_operator.py --repeat-first
 ```
 
 輸出eval/results-operator-live.json；保留原始決策，不把reference_only改算answered。若要改成「AI根據證據重新整理句子」，需另設生成答案的引用核對、事實一致性及不完整／混合問題評估；不是目前這版已完成的能力。

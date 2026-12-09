@@ -4,6 +4,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 TZ = ZoneInfo("Asia/Taipei")
+MAX_QUESTION_CHARS = 500
 ROOT = Path(__file__).resolve().parents[1]
 KEY = ["platform", "shop", "order_id", "package_id"]
 TIMES = ["deadline", "source_updated_at", "prepared_at", "label_printed_at",

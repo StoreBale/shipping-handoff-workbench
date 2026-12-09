@@ -1,6 +1,7 @@
 """自製操作問答集：記錄真實拒答、引用及耗時，不將命中率當答案正確率。"""
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -10,15 +11,24 @@ from app.config import load_local_config, load_settings
 from app.database import connect
 from app.demo_operations import seed_demo
 from app.rag import ask
+from app.chat import ask_employee
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--limit", type=int)
     parser.add_argument("--repeat-first", action="store_true")
+    parser.add_argument("--cases", default="eval/operator_cases.json")
+    parser.add_argument("--output", default="eval/results-operator-live.json")
+    parser.add_argument("--answer-min-score", type=float)
+    parser.add_argument("--no-cache", action="store_true")
     args = parser.parse_args()
     load_local_config()
-    cases = json.loads((ROOT / "eval/operator_cases.json").read_text(encoding="utf-8"))["cases"]
+    if args.answer_min_score is not None:
+        os.environ["RAG_ANSWER_MIN_SCORE"] = str(args.answer_min_score)
+    if args.no_cache:
+        os.environ["RAG_CACHE_ENABLED"] = "0"
+    cases = json.loads((ROOT / args.cases).read_text(encoding="utf-8"))["cases"]
     cases = cases[:args.limit] if args.limit else cases
     if args.repeat_first:
         cases = cases + [dict(cases[0], id=cases[0]["id"] + "_repeat")]
@@ -27,7 +37,12 @@ def main():
     records = []
     try:
         for case in cases:
-            result = ask(db, case["question"], load_settings(), online=True, general=True, knowledge_scope="operator")
+            if case.get("evaluation_layer") == "employee_chat":
+                message, _ = ask_employee(db, case["question"], load_settings(), online=True)
+                result = message.get("result", {"decision": message["kind"], "decision_reason": message["text"], "hits": [],
+                    "selected_evidence": [], "retrieval_backend": "none", "model_status": "not_called", "timings": {"seconds": {"total": 0}}})
+            else:
+                result = ask(db, case["question"], load_settings(), online=True, general=True, knowledge_scope="operator")
             hits = result["hits"]
             found = sorted({h["document_id"] for h in hits})
             selected = [h for h in hits if h["id"] in result["selected_evidence"]]
@@ -35,12 +50,14 @@ def main():
                           backend=result["retrieval_backend"], model_status=result["model_status"],
                           relevant_document_found=bool(set(case["expected_documents"]) & set(found)),
                           hits=[{k: h.get(k) for k in ["id", "document_id", "version", "section", "score", "cosine_distance"]} for h in hits],
-                          selected_documents=sorted({h["document_id"] for h in selected}), timings=result["timings"])
+                          selected_documents=sorted({h["document_id"] for h in selected}),
+                          evidence=[{k: h.get(k) for k in ["document_id", "version", "section", "text", "staff_text"]} for h in selected],
+                          policy=result.get("policy"), timings=result["timings"])
             records.append(record)
             print(case["id"], record["decision"], record["model_status"], record["timings"]["seconds"]["total"], flush=True)
-            report = {"generated_at": now().isoformat(), "metric": "Cosine", "cases": records,
+            report = {"generated_at": now().isoformat(), "metric": "Cosine", "source_cases": args.cases, "cases": records,
                       "note": "Self-authored acceptance set, not independent accuracy or production latency SLA."}
-            (ROOT / "eval/results-operator-live.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+            (ROOT / args.output).write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     finally:
         db.close()
 

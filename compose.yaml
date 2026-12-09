@@ -6,7 +6,7 @@ services:
     ports:
       - "127.0.0.1:6333:6333"
     environment:
-      QDRANT__SERVICE__API_KEY: ${QDRANT_API_KEY:?Run bootstrap_local.py first}
+      QDRANT__SERVICE__API_KEY: ${QDRANT_API_KEY:?Run scripts/bootstrap_services.py first}
     volumes:
       - qdrant_data:/qdrant/storage
     restart: unless-stopped

@@ -4,7 +4,7 @@
 
 | 分類 | 主要檔案 | 業務責任 |
 |---|---|---|
-| 啟動 | main.py / run_pycharm.py | 一個入口開本機網頁 |
+| 網站入口 | main.py / Dockerfile | Docker執行Streamlit，訪客直接開網址 |
 | 導航與session | app/ui.py | 三主頁、獨立模擬DB、切頁回頁首 |
 | 訂單介面 | app/ui_operator.py | 一鍵資料、篩選勾選、確認對話框、文件與紀錄 |
 | 問答介面 | app/ui_chat.py | 聊天補問、來源與檢索條件 |
@@ -70,4 +70,4 @@ flowchart LR
 | 完整流程與來源ID | 只有一小段證據就拼成完整建議 |
 | n8n精確回傳核對 | 同件數但錯單、重複包裹、偽造狀態 |
 
-舊版物流與交班核心函式、SOP及後端測試保留作為延伸規則驗收；舊異常首頁已移除，不再是主要操作介面。
+物流證據規則與SOP仍被聊天及版本驗收使用；專用回歸資料移到tests/shipping_samples.py。舊異常首頁、舊交班工作流及Windows啟動檔已移除，詳見[清理紀錄](CLEANUP.md)。每項功能與技術的維護方式由[文件索引](README.md)進入。
