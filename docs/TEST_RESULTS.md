@@ -50,3 +50,11 @@
 ## 快速原文回覆
 
 新增快速查詢先回原文、需要時AI核對。完整pytest 255項通過（58.75秒），包含無證據／衝突不繞過，以及AI核對替換同一回覆不重複訊息。本機真實速度見[四題量測](../eval/results-quick-lookup-live.json)；快速路徑沒有執行生成模型，不宣稱AI推理加速。
+
+
+## 雲端核對與本機向量混合設定
+
+網站改設OpenAI基本模型gpt-6-luna（reasoning=none），Embedding bge-m3與Qdrant仍在本機。無金鑰測試涵蓋路由與索引隔離、Structured Outputs、缺key不發HTTP、雲端失敗仍保留原文。API key尚未填入，沒有呼叫付費API或驗證雲端速度及品質。套用步驟見[設定文件](technology/CONFIGURATION.md#網站的openai-api-key放哪裡)。
+
+
+本輪完整258項測試通過（24.29秒）；實際網站容器已確認ANSWER_PROVIDER=openai、模型gpt-6-luna，本機bge-m3／Cosine 1024維／104點與原collection未變。缺key實測仍能向量檢索及回原文，沒有呼叫付費API，見[切換驗證](../eval/results-cloud-setup.json)。這不是雲端服務已驗收。

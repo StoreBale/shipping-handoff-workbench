@@ -1,0 +1,21 @@
+{
+  "checked_at": "2026-12-10T20:39:09.177601+08:00",
+  "environment": "running website Docker container",
+  "answer_provider": "openai",
+  "answer_model": "gpt-6-luna",
+  "reasoning_effort": "none",
+  "embedding_provider": "ollama",
+  "embedding_model": "bge-m3",
+  "collection": "shipping_2688a3848238",
+  "points": 104,
+  "vectors": {
+    "size": 1024,
+    "distance": "Cosine"
+  },
+  "real_local_retrieval_verified": true,
+  "missing_key_guard_verified": true,
+  "openai_key_configured": false,
+  "cloud_live_verified": false,
+  "paid_api_calls": 0,
+  "note": "Actual Docker query confirmed local retrieval and missing-key reference fallback. User must fill web/.env then recreate only web service before cloud latency and quality validation."
+}

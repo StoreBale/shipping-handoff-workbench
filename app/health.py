@@ -1,6 +1,6 @@
 """按需檢查實際服務；不把『有填設定』當作『連線成功』。"""
 from app.common import now
-from app.api import collection, embedding_model, request, answer_provider
+from app.api import collection, embedding_model, request, answer_provider, answer_model
 from app.config import config
 from app.daily_report import send_report
 
@@ -31,7 +31,7 @@ def check_services():
     if config("RAG_PROVIDER", "openai") == "ollama":
         local_models.append(embedding_model())
     if generation_provider == "ollama":
-        local_models.append(config("ANSWER_MODEL", "qwen3:1.7b"))
+        local_models.append(answer_model())
     if local_models:
         try:
             data = request("GET", config("OLLAMA_URL", "http://127.0.0.1:11434").rstrip("/") + "/api/tags", timeout=5)
@@ -43,7 +43,7 @@ def check_services():
     else:
         checks["models"] = {"ok": False, "message": "OpenAI 以實際查詢驗證；此檢查不呼叫計費模型"}
     if local_models and generation_provider == "openai":
-        checks["answer"] = {"ok": False, "message": "雲端作答尚未實際驗證；本檢查不呼叫計費模型" if config("OPENAI_API_KEY") else "雲端作答未設定OpenAI API key"}
+        checks["answer"] = {"ok": False, "message": f"{answer_model()}：已填key，待實際查詢驗證；本檢查不呼叫計費模型" if config("OPENAI_API_KEY") else "AI核對未設定 OPENAI_API_KEY；請在網站主機 web/.env 填入"}
     if local_models and config("RAG_PROVIDER", "openai") == "openai":
         checks["embedding"] = {"ok": False, "message": "雲端Embedding需實際查詢驗證；本檢查不呼叫計費服務"}
     return {"checked_at": checked_at, "checks": checks}

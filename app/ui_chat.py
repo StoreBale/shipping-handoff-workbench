@@ -113,7 +113,7 @@ def chat_page(db, settings):
             else:
                 render_reply(message)
                 if i == len(messages) - 1 and message.get("result", {}).get("model_status") == "deferred":
-                    if st.button("AI 核對", key=f"review_{i}", help="使用本機模型核對證據，可能需等待約一分鐘。"):
+                    if st.button("AI 核對", key=f"review_{i}", help="呼叫目前設定的模型核對證據；雲端 API 依用量計費。"):
                         prompt = messages[i - 1]["text"]
                         review_index = i
                 if i == len(messages) - 1 and message.get("choices"):

@@ -145,7 +145,8 @@ def test_model_cannot_reverse_original_sop_steps():
     assert verify_selection(selection, list(reversed(steps))) == steps
 
 
-def test_model_json_contract_and_deterministic_citations():
+def test_model_json_contract_and_deterministic_citations(monkeypatch):
+    monkeypatch.setenv("OPENAI_API_KEY", "fake-contract-test-key")
     chunk = hit()
     selection = {"outcome": "supported", "evidence": [{"chunk_id": "E1"}]}
     response = {"status": "completed", "output": [{"content": [{"type": "output_text", "text": json.dumps(selection)}]}]}

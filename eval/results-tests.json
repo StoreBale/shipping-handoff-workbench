@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-10T20:20:46.154204+08:00",
+  "generated_at": "2026-12-10T20:39:09.176161+08:00",
   "command": "python -m pytest -q --tb=short",
   "passed": true,
-  "count": 255,
-  "output": "255 passed in 58.75s",
+  "count": 258,
+  "output": "258 passed in 24.29s",
   "dependencies": "No broken requirements found.",
   "services": "No real keys or external services required",
-  "note": "Quick vector lookup and opt-in model verification; evidence/refusal/conflict guards and in-place chat replacement tested."
+  "note": "Hybrid cloud answer / local embedding: default low-cost model, no-reasoning parameters, missing-key preflight and API-failure reference fallback; no paid API calls."
 }
