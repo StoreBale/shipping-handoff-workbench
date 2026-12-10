@@ -4,7 +4,7 @@ import json
 import streamlit as st
 from app.common import now, dt
 from app.demo_operations import list_demo_orders
-from app.daily_report import report_payload, local_report, send_report
+from app.daily_report import report_payload, local_report, send_report, report_log
 from app.order_import import csv_bytes
 from app.ui_components import time_label
 
@@ -33,24 +33,19 @@ def report_page(db):
     b.caption(f"產生方式：{mode}")
     saved = st.session_state.get("report_snapshot")
     if not saved:
-        st.info("產生日報後可查看各來源件數並下載 CSV。")
+        st.info("產生日報後，作業摘要會顯示在 LOG。")
         return
     if saved["fingerprint"] != fingerprint:
         st.warning("訂單或作業已變動，以下是舊快照，請重新產生。")
     result = saved["result"]
-    st.caption("產生於 " + time_label(result["generated_at"]) + " · " + saved["mode"])
-    for col, (label, value) in zip(st.columns(4), [("目前訂單", result["order_count"]), ("目前包裹", result["package_count"]),
-                        ("今日同步", result["activity"]["sync_runs"]), ("今日安排包裹", result["activity"]["arranged_packages"])]):
-        col.metric(label, value)
+    log = report_log(result, saved["mode"])
+    st.code(log, language=None, wrap_lines=True)
     rows = [{"來源": group["shop"], "訂單數": group["order_count"], "包裹數": group["package_count"],
              "待安排": group["states"]["READY_TO_SHIP"], "已安排": group["states"]["PROCESSED"],
              "運送中": group["states"]["SHIPPED"], "已完成": group["states"]["COMPLETED"],
              "未付款": group["states"]["UNPAID"], "已取消": group["states"]["CANCELLED"],
              "可下載文件": group["label_count"]} for group in result["groups"]]
     headers = ["來源", "訂單數", "包裹數", "待安排", "已安排", "運送中", "已完成", "未付款", "已取消", "可下載文件"]
-    if rows:
-        st.dataframe(rows, hide_index=True, width="stretch", column_config={
-            k: st.column_config.TextColumn(width=110) if k == "來源" else st.column_config.NumberColumn(width=82) for k in headers})
-    else:
-        st.info("目前沒有訂單。請先到訂單作業載入訂單。")
-    st.download_button("下載日報 CSV", csv_bytes(rows, headers), "demo-daily-report.csv", "text/csv")
+    with st.expander("下載日報"):
+        st.download_button("下載日報 CSV", csv_bytes(rows, headers), "daily-report.csv", "text/csv")
+        st.download_button("下載日報 LOG", log, "daily-report.log", "text/plain")

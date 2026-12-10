@@ -17,7 +17,7 @@
 
 RAG_PROVIDER、OLLAMA_URL、EMBEDDING_MODEL、ANSWER_MODEL、QDRANT_URL／API_KEY、N8N_REPORT_WEBHOOK_URL、N8N_HEADER_TOKEN。RAG_MIN_SCORE／RAG_ANSWER_MIN_SCORE覆寫政策，RAG_CACHE_ENABLED可關閉快取。
 
-ANSWER_PROVIDER 未填時沿用 RAG_PROVIDER；可獨立設定 ollama 或 openai，只改證據判讀模型，不改 Embedding。可保留原本 bge-m3 與 Qdrant，另指定 ANSWER_PROVIDER、ANSWER_MODEL 和私有 OPENAI_API_KEY。此混合設定僅通過無金鑰測試，尚未做真實雲端考核，不能宣稱會提高準確率。
+ANSWER_PROVIDER 未填時沿用 RAG_PROVIDER；可獨立設定 ollama 或 openai，只改證據判讀模型，不改 Embedding。可保留原本 bge-m3 與 Qdrant，另指定 ANSWER_PROVIDER、ANSWER_MODEL 和私有 OPENAI_API_KEY。此混合設定已完成真實雲端呼叫與本機向量驗收，見[結果](../../eval/results-cloud-acceptance.json)；連線成功不能保證回答正確率。
 
 ## 如何調整
 

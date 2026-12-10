@@ -321,3 +321,18 @@ def test_ai_review_replaces_reference_without_duplicate_user_message(monkeypatch
         assert len(app.session_state['chat_messages'])==2
         assert app.session_state['chat_messages'][-1]['kind']=='answer'
         assert '不能推論出貨失敗' in app.session_state['chat_messages'][-1]['text']
+
+
+def test_sql_fact_reply_without_rag_result_can_rerender_and_reopen():
+    from pathlib import Path
+    from streamlit.testing.v1 import AppTest
+    app=AppTest.from_file(str(Path(__file__).parents[1]/'main.py'),default_timeout=20).run()
+    next(b for b in app.button if b.label=='載入訂單').click().run()
+    next(b for b in app.sidebar.button if b.label=='操作問答').click().run()
+    app.chat_input[0].set_value('DEMO-001 現在是什麼狀態？').run()
+    assert not app.exception
+    assert app.session_state['chat_messages'][-1]['kind']=='facts'
+    assert app.session_state['chat_messages'][-1]['result'] is None
+    next(b for b in app.sidebar.button if b.label=='作業中心').click().run()
+    next(b for b in app.sidebar.button if b.label=='操作問答').click().run()
+    assert not app.exception and len(app.session_state['chat_messages'])==2

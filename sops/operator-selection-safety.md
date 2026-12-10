@@ -1,8 +1,8 @@
 ---
-{"document_id":"operator_selection_safety","title":"看不到的勾選與批次送出前核對","version":"1.0","category":"篩選與出貨","shop":"*","logistics":"*","mode":"*","order_status":"*","status":"published","effective_from":"2026-12-10T00:00:00+08:00","effective_to":null,"aliases":["換篩選後已選怎麼還在","為什麼沒勾這頁也顯示已選","如何避免選錯包裹"]}
+{"document_id":"operator_selection_safety","title":"看不到的勾選與批次送出前核對","version":"1.1","category":"篩選與出貨","shop":"*","logistics":"*","mode":"*","order_status":"*","status":"published","effective_from":"2026-12-11T00:00:00+08:00","effective_to":null,"aliases":["換篩選後已選怎麼還在","為什麼沒勾這頁也顯示已選","如何避免選錯包裹"]}
 ---
 ## 篩選不等於取消選取
-1. 在同一工作來源翻頁或改搜尋、物流、狀態篩選時，仍符合待安排的勾選可繼續保留。已選數大於眼前勾選數時，其他包裹可能在別頁或被篩選隱藏，不能只憑目前表格判定完整批次。
+1. 在同一工作來源上下捲動或改搜尋、物流、狀態篩選時，仍符合待安排的勾選可繼續保留。已選數大於眼前勾選數時，其他包裹可能在捲動範圍外或被篩選隱藏，不能只憑目前表格判定完整批次。
 2. 按「安排出貨」後閱讀完整訂單與包裹編號；不確定時按「返回修改」或「清除勾選」重選。返回修改不執行安排，清除會一併取消待確認清單。
 
 ## 狀態變動與批次限制

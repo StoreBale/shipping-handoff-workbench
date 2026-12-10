@@ -1,0 +1,288 @@
+{
+  "checked_at": "2026-12-11T00:29:00.094243+08:00",
+  "answer_provider": "openai",
+  "answer_model": "gpt-6-luna",
+  "embedding_provider": "ollama",
+  "embedding_model": "bge-m3",
+  "collection": "shipping_2688a3848238",
+  "points": 104,
+  "vectors": {
+    "size": 1024,
+    "distance": "Cosine"
+  },
+  "payloads_equal_current_documents": true,
+  "embedding_resident_expires_at": "2319-03-22T16:16:15.236308633Z",
+  "records": [
+    {
+      "name": "warm_answer",
+      "question": "補抓文件後可以交寄嗎",
+      "seconds": 2.6395,
+      "kind": "answer",
+      "decision": "answered",
+      "model_status": "validated",
+      "text": "1. 先到「包裹與寄件單」收合區確認正確來源及包裹。已安排、運送中或已完成但缺文件識別時，可在「更多」按「補抓寄件單」建立本機DEMO文件資料；不要為了拿文件再次出貨。\n\n2. 補抓紀錄可在作業中心查看，重複補抓不多建同包文件。它不改來源狀態、不清安排紀錄、不新增物流交接；本版沒有呼叫平台PDF API。\n\n3. 最新來源為已取消時停用文件下載，補抓也不重新開放。之前下載到電腦的檔案不會自動刪掉，但不可據此認為包裹仍可出貨；應以最新狀態為準。\n\n4. 本網站文件為HTML且醒目標示DEMO、非官方，沒有真實收件資料與正式條碼，不可實際交寄。可用瀏覽器開啟或列印供展示，不能把列印成功當成物流已收件。",
+      "timings": {
+        "seconds": {
+          "metadata": 0.2416,
+          "embedding": 0.6742,
+          "qdrant": 0.1597,
+          "model": 1.4617,
+          "total": 2.4214
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      },
+      "cloud_calls": 1,
+      "evidence": [
+        {
+          "id": "1a04b274-6f81-5c61-85fd-2cb08ee8cf8e",
+          "document_id": "operator_document_recovery",
+          "version": "1.1",
+          "section": "補抓文件、取消與實際交寄的完整限制",
+          "text": "1. 先到「包裹與寄件單」收合區確認正確來源及包裹。已安排、運送中或已完成但缺文件識別時，可在「更多」按「補抓寄件單」建立本機DEMO文件資料；不要為了拿文件再次出貨。"
+        },
+        {
+          "id": "f30762ac-92c9-58d1-9dcd-48560ee5fce6",
+          "document_id": "operator_document_recovery",
+          "version": "1.1",
+          "section": "補抓文件、取消與實際交寄的完整限制",
+          "text": "4. 本網站文件為HTML且醒目標示DEMO、非官方，沒有真實收件資料與正式條碼，不可實際交寄。可用瀏覽器開啟或列印供展示，不能把列印成功當成物流已收件。"
+        },
+        {
+          "id": "bedf7f14-fe16-5e56-a65c-99096659fcd2",
+          "document_id": "operator_document_recovery",
+          "version": "1.1",
+          "section": "補抓文件、取消與實際交寄的完整限制",
+          "text": "2. 補抓紀錄可在作業中心查看，重複補抓不多建同包文件。它不改來源狀態、不清安排紀錄、不新增物流交接；本版沒有呼叫平台PDF API。"
+        },
+        {
+          "id": "fc8c22c1-c7f3-5ed4-ae57-0280ab4dd0a3",
+          "document_id": "operator_document_recovery",
+          "version": "1.1",
+          "section": "補抓文件、取消與實際交寄的完整限制",
+          "text": "3. 最新來源為已取消時停用文件下載，補抓也不重新開放。之前下載到電腦的檔案不會自動刪掉，但不可據此認為包裹仍可出貨；應以最新狀態為準。"
+        }
+      ]
+    },
+    {
+      "name": "same_question_cache",
+      "question": "補抓文件後可以交寄嗎",
+      "seconds": 1.857,
+      "kind": "answer",
+      "decision": "answered",
+      "model_status": "cached_validated",
+      "text": "1. 先到「包裹與寄件單」收合區確認正確來源及包裹。已安排、運送中或已完成但缺文件識別時，可在「更多」按「補抓寄件單」建立本機DEMO文件資料；不要為了拿文件再次出貨。\n\n2. 補抓紀錄可在作業中心查看，重複補抓不多建同包文件。它不改來源狀態、不清安排紀錄、不新增物流交接；本版沒有呼叫平台PDF API。\n\n3. 最新來源為已取消時停用文件下載，補抓也不重新開放。之前下載到電腦的檔案不會自動刪掉，但不可據此認為包裹仍可出貨；應以最新狀態為準。\n\n4. 本網站文件為HTML且醒目標示DEMO、非官方，沒有真實收件資料與正式條碼，不可實際交寄。可用瀏覽器開啟或列印供展示，不能把列印成功當成物流已收件。",
+      "timings": {
+        "seconds": {
+          "metadata": 0.3312,
+          "embedding": 1.4578,
+          "qdrant": 0.2791,
+          "total": 1.8321
+        },
+        "model_metrics": {},
+        "cache_hit": true
+      },
+      "cloud_calls": 0,
+      "evidence": [
+        {
+          "id": "1a04b274-6f81-5c61-85fd-2cb08ee8cf8e",
+          "document_id": "operator_document_recovery",
+          "version": "1.1",
+          "section": "補抓文件、取消與實際交寄的完整限制",
+          "text": "1. 先到「包裹與寄件單」收合區確認正確來源及包裹。已安排、運送中或已完成但缺文件識別時，可在「更多」按「補抓寄件單」建立本機DEMO文件資料；不要為了拿文件再次出貨。"
+        },
+        {
+          "id": "f30762ac-92c9-58d1-9dcd-48560ee5fce6",
+          "document_id": "operator_document_recovery",
+          "version": "1.1",
+          "section": "補抓文件、取消與實際交寄的完整限制",
+          "text": "4. 本網站文件為HTML且醒目標示DEMO、非官方，沒有真實收件資料與正式條碼，不可實際交寄。可用瀏覽器開啟或列印供展示，不能把列印成功當成物流已收件。"
+        },
+        {
+          "id": "bedf7f14-fe16-5e56-a65c-99096659fcd2",
+          "document_id": "operator_document_recovery",
+          "version": "1.1",
+          "section": "補抓文件、取消與實際交寄的完整限制",
+          "text": "2. 補抓紀錄可在作業中心查看，重複補抓不多建同包文件。它不改來源狀態、不清安排紀錄、不新增物流交接；本版沒有呼叫平台PDF API。"
+        },
+        {
+          "id": "fc8c22c1-c7f3-5ed4-ae57-0280ab4dd0a3",
+          "document_id": "operator_document_recovery",
+          "version": "1.1",
+          "section": "補抓文件、取消與實際交寄的完整限制",
+          "text": "3. 最新來源為已取消時停用文件下載，補抓也不重新開放。之前下載到電腦的檔案不會自動刪掉，但不可據此認為包裹仍可出貨；應以最新狀態為準。"
+        }
+      ]
+    },
+    {
+      "name": "unknown_policy",
+      "question": "火星量子電腦的退款政策是什麼？",
+      "seconds": 3.9285,
+      "kind": "refused",
+      "decision": "refused",
+      "model_status": "not_called",
+      "text": "找不到足夠且適用的作業依據。我不會猜測答案，請補充情況或向作業窗口確認。",
+      "timings": {
+        "seconds": {
+          "metadata": 0.649,
+          "embedding": 3.2116,
+          "qdrant": 0.4565,
+          "total": 3.9013
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      },
+      "cloud_calls": 0,
+      "evidence": []
+    },
+    {
+      "name": "order_logistics_conflict",
+      "question": "DEMO-001 是全家，要怎麼交寄？",
+      "seconds": 0.0361,
+      "kind": "conflict",
+      "decision": null,
+      "model_status": "not_called",
+      "text": "這張訂單記錄的物流是「7-11」，與你提到的「全家」不同。請先確認；我不會變更訂單資料。",
+      "timings": null,
+      "cloud_calls": 0,
+      "evidence": []
+    },
+    {
+      "name": "multiple_packages",
+      "question": "DEMO-002 現在是什麼狀態？",
+      "seconds": 0.0218,
+      "kind": "clarification",
+      "decision": null,
+      "model_status": "not_called",
+      "text": "DEMO-002 有多個包裹，你要查哪一個？",
+      "timings": null,
+      "cloud_calls": 0,
+      "evidence": []
+    },
+    {
+      "name": "package_followup",
+      "question": "P2",
+      "seconds": 0.0343,
+      "kind": "facts",
+      "decision": null,
+      "model_status": "not_called",
+      "text": "作業狀態：待安排（READY_TO_SHIP）。\n\n目前尚未取得實際交接紀錄。\n\n期限狀態是「一般」。",
+      "timings": null,
+      "cloud_calls": 0,
+      "evidence": []
+    },
+    {
+      "name": "unknown_order",
+      "question": "DEMO-999 現在是什麼狀態？",
+      "seconds": 0.0206,
+      "kind": "not_found",
+      "decision": null,
+      "model_status": "not_called",
+      "text": "找不到這張訂單。請確認編號，或先匯入今天的訂單。",
+      "timings": null,
+      "cloud_calls": 0,
+      "evidence": []
+    },
+    {
+      "name": "sql_before_arrange",
+      "question": "DEMO-001 現在是什麼狀態？",
+      "seconds": 0.0218,
+      "kind": "facts",
+      "decision": null,
+      "model_status": "not_called",
+      "text": "作業狀態：待安排（READY_TO_SHIP）。\n\n目前尚未取得實際交接紀錄。\n\n期限狀態是「一般」。",
+      "timings": null,
+      "cloud_calls": 0,
+      "evidence": []
+    },
+    {
+      "name": "sql_after_arrange",
+      "question": "DEMO-001 現在是什麼狀態？",
+      "seconds": 0.0207,
+      "kind": "facts",
+      "decision": null,
+      "model_status": "not_called",
+      "text": "作業狀態：已安排（PROCESSED）。\n\n已安排出貨，不能據此認定物流已收件或已門市交寄。\n\n目前尚未取得實際交接紀錄。\n\n期限狀態是「一般」。",
+      "timings": null,
+      "cloud_calls": 0,
+      "evidence": []
+    }
+  ],
+  "mixed_question_model_gate": {
+    "layer": "model_only_frozen_evidence",
+    "outcome": "insufficient",
+    "selected_ids": [],
+    "passed": true
+  },
+  "actual_calls": [
+    {
+      "stage": "embedding",
+      "model": "bge-m3",
+      "keep_alive": -1,
+      "load_duration": 22045953
+    },
+    {
+      "stage": "answer",
+      "model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 727,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 33,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 760
+      },
+      "store": false
+    },
+    {
+      "stage": "embedding",
+      "model": "bge-m3",
+      "keep_alive": -1,
+      "load_duration": 4349363
+    },
+    {
+      "stage": "embedding",
+      "model": "bge-m3",
+      "keep_alive": -1,
+      "load_duration": 2471720
+    },
+    {
+      "stage": "answer",
+      "model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 743,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 21,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 764
+      },
+      "store": false
+    }
+  ],
+  "cloud_live_verified": true,
+  "scope": "Synthetic SQLite and authored SOP; real local embedding/Qdrant and OpenAI. Not a production accuracy claim.",
+  "latest_index_verification": "eval/results-index-final.json",
+  "cold_start_probe": {
+    "total_seconds": 28.225,
+    "embedding_seconds": 23.8732,
+    "model_seconds": 3.9049,
+    "source": "First real query immediately after key reload, before resident embedding setting; no cache."
+  }
+}

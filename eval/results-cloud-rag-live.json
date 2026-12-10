@@ -1,0 +1,6426 @@
+{
+  "generated_at": "2026-12-11T00:47:46.499921+08:00",
+  "metric": "Cosine",
+  "source_cases": "eval/operator_cases.json",
+  "cases": [
+    {
+      "id": "start",
+      "question": "第一次開啟要怎麼載入可以操作的資料？",
+      "knowledge_scope": "operator",
+      "category": "資料開始",
+      "expected_documents": [
+        "operator_demo_scope"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "1a0a1025-9a68-5271-b0bd-d85df5aa6cc6",
+          "document_id": "operator_quickstart",
+          "version": "1.1",
+          "section": "展示與重新開始",
+          "score": 0.66323525,
+          "cosine_distance": 0.33676474999999995,
+          "band": "reference_only"
+        },
+        {
+          "id": "a4e12500-2601-529e-8eb4-ce13221eaf11",
+          "document_id": "operator_quickstart",
+          "version": "1.1",
+          "section": "展示與重新開始",
+          "score": 0.6589496,
+          "cosine_distance": 0.3410504,
+          "band": "reference_only"
+        },
+        {
+          "id": "0a32a4d9-887e-5b27-a8ca-ea2eaf032b1d",
+          "document_id": "operator_quickstart",
+          "version": "1.1",
+          "section": "從範例開始",
+          "score": 0.6492659,
+          "cosine_distance": 0.35073410000000005,
+          "band": "reference_only"
+        },
+        {
+          "id": "be9841d1-1556-526e-b12f-f4254c9b05c1",
+          "document_id": "operator_quickstart",
+          "version": "1.1",
+          "section": "從範例開始",
+          "score": 0.6269757,
+          "cosine_distance": 0.3730243,
+          "band": "reference_only"
+        },
+        {
+          "id": "ec2f595b-5942-5d64-9987-cda85497882c",
+          "document_id": "operator_demo_scope",
+          "version": "1.2",
+          "section": "這個展示版能做什麼",
+          "score": 0.56752014,
+          "cosine_distance": 0.43247986000000005,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.0675,
+          "embedding": 0.1117,
+          "qdrant": 0.0489,
+          "total": 0.193
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "no_real_api",
+      "question": "這個展示會連線到真正蝦皮賣場嗎？",
+      "knowledge_scope": "operator",
+      "category": "展示界線",
+      "expected_documents": [
+        "operator_demo_scope"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "ccc2ec30-e805-59da-bdc1-a27d34c01235",
+          "document_id": "operator_demo_scope",
+          "version": "1.2",
+          "section": "這個展示版能做什麼",
+          "score": 0.6194489,
+          "cosine_distance": 0.38055110000000003,
+          "band": "reference_only"
+        },
+        {
+          "id": "ec2f595b-5942-5d64-9987-cda85497882c",
+          "document_id": "operator_demo_scope",
+          "version": "1.2",
+          "section": "這個展示版能做什麼",
+          "score": 0.6059153,
+          "cosine_distance": 0.39408469999999995,
+          "band": "reference_only"
+        },
+        {
+          "id": "0a32a4d9-887e-5b27-a8ca-ea2eaf032b1d",
+          "document_id": "operator_quickstart",
+          "version": "1.1",
+          "section": "從範例開始",
+          "score": 0.5627496,
+          "cosine_distance": 0.43725040000000004,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.0645,
+          "embedding": 0.1218,
+          "qdrant": 0.0518,
+          "total": 0.2001
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "seed_again",
+      "question": "已經有範例再新增一次會多出重複包裹嗎？",
+      "knowledge_scope": "operator",
+      "category": "去重",
+      "expected_documents": [
+        "operator_sync"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "4659a0cf-5817-583a-ba8a-18b23b2cb88e",
+          "document_id": "operator_duplicates_packages",
+          "version": "1.1",
+          "section": "辨認重複與拆包",
+          "score": 0.7116231,
+          "cosine_distance": 0.28837690000000005,
+          "band": "reference_only"
+        },
+        {
+          "id": "4ee99d17-2c58-5ea4-804c-aa7369a04906",
+          "document_id": "operator_duplicates_packages",
+          "version": "1.1",
+          "section": "辨認重複與拆包",
+          "score": 0.6849141,
+          "cosine_distance": 0.31508590000000003,
+          "band": "reference_only"
+        },
+        {
+          "id": "1ec237de-dd70-50a4-bc0c-99e2401ea4c3",
+          "document_id": "operator_sync",
+          "version": "1.1",
+          "section": "重複同步與較舊來源會怎樣",
+          "score": 0.6756854,
+          "cosine_distance": 0.3243146,
+          "band": "reference_only"
+        },
+        {
+          "id": "d5001c7f-e211-58a9-adda-af81ad4c54f0",
+          "document_id": "operator_selection_safety",
+          "version": "1.1",
+          "section": "狀態變動與批次限制",
+          "score": 0.66789305,
+          "cosine_distance": 0.33210695,
+          "band": "reference_only"
+        },
+        {
+          "id": "5e35fb29-7ec9-58f8-90e5-258cd931990a",
+          "document_id": "operator_duplicates_packages",
+          "version": "1.1",
+          "section": "分包安排與查詢",
+          "score": 0.66535497,
+          "cosine_distance": 0.33464503,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.0907,
+          "embedding": 0.1794,
+          "qdrant": 0.0775,
+          "total": 0.2843
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "sync_latest",
+      "question": "看不到剛新增的訂單要先做什麼？",
+      "knowledge_scope": "operator",
+      "category": "同步",
+      "expected_documents": [
+        "operator_sync"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "37e23df8-f8f9-5077-957f-691f479f7047",
+          "document_id": "operator_sync",
+          "version": "1.1",
+          "section": "找不到最新訂單怎麼辦",
+          "score": 0.7157147,
+          "cosine_distance": 0.28428529999999996,
+          "band": "reference_only"
+        },
+        {
+          "id": "662b78a4-0087-5d78-9cc4-13118100609d",
+          "document_id": "operator_sync",
+          "version": "1.1",
+          "section": "找不到最新訂單怎麼辦",
+          "score": 0.714622,
+          "cosine_distance": 0.285378,
+          "band": "reference_only"
+        },
+        {
+          "id": "1ec237de-dd70-50a4-bc0c-99e2401ea4c3",
+          "document_id": "operator_sync",
+          "version": "1.1",
+          "section": "重複同步與較舊來源會怎樣",
+          "score": 0.65952456,
+          "cosine_distance": 0.34047543999999996,
+          "band": "reference_only"
+        },
+        {
+          "id": "0a32a4d9-887e-5b27-a8ca-ea2eaf032b1d",
+          "document_id": "operator_quickstart",
+          "version": "1.1",
+          "section": "從範例開始",
+          "score": 0.6503744,
+          "cosine_distance": 0.3496256,
+          "band": "reference_only"
+        },
+        {
+          "id": "e8fe0dd2-e415-5627-88de-f30f90f1a22d",
+          "document_id": "operator_sync_reconcile",
+          "version": "1.1",
+          "section": "更新後為何沒有重新出貨",
+          "score": 0.65027535,
+          "cosine_distance": 0.34972464999999997,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.1413,
+          "embedding": 0.3567,
+          "qdrant": 0.105,
+          "total": 0.5362
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "older_source",
+      "question": "較舊的來源更新能不能蓋掉現在的狀態？",
+      "knowledge_scope": "operator",
+      "category": "來源時間",
+      "expected_documents": [
+        "operator_sync"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "51320a38-a0c0-5be1-922d-72a84844fec0",
+          "document_id": "operator_sync",
+          "version": "1.1",
+          "section": "重複同步與較舊來源會怎樣",
+          "score": 0.6388656,
+          "cosine_distance": 0.36113439999999997,
+          "band": "reference_only"
+        },
+        {
+          "id": "86007af8-04f8-55a3-a432-2ac00681fc57",
+          "document_id": "operator_sync_reconcile",
+          "version": "1.1",
+          "section": "更新後為何沒有重新出貨",
+          "score": 0.6054479,
+          "cosine_distance": 0.39455209999999996,
+          "band": "reference_only"
+        },
+        {
+          "id": "cfc57497-4c3f-5850-ae6b-a2b09a6d8270",
+          "document_id": "operator_sync_reconcile",
+          "version": "1.1",
+          "section": "核對目前來源同步",
+          "score": 0.59643376,
+          "cosine_distance": 0.40356623999999996,
+          "band": "reference_only"
+        },
+        {
+          "id": "7ca689c3-6020-507f-af65-dfa852590435",
+          "document_id": "operator_daily_freshness",
+          "version": "1.1",
+          "section": "資料變更後重產日報",
+          "score": 0.5811355,
+          "cosine_distance": 0.4188645,
+          "band": "reference_only"
+        },
+        {
+          "id": "29b74da4-8860-5599-a5f1-f4b23d1b9e33",
+          "document_id": "operator_sync_reconcile",
+          "version": "1.1",
+          "section": "核對目前來源同步",
+          "score": 0.5679506,
+          "cosine_distance": 0.43204940000000003,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.1143,
+          "embedding": 0.24,
+          "qdrant": 0.0833,
+          "total": 0.3843
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "same_time",
+      "question": "來源時間相同但內容不同要怎樣處理？",
+      "knowledge_scope": "operator",
+      "category": "來源時間",
+      "expected_documents": [
+        "operator_sync"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "51320a38-a0c0-5be1-922d-72a84844fec0",
+          "document_id": "operator_sync",
+          "version": "1.1",
+          "section": "重複同步與較舊來源會怎樣",
+          "score": 0.6108737,
+          "cosine_distance": 0.38912630000000004,
+          "band": "reference_only"
+        },
+        {
+          "id": "7ca689c3-6020-507f-af65-dfa852590435",
+          "document_id": "operator_daily_freshness",
+          "version": "1.1",
+          "section": "資料變更後重產日報",
+          "score": 0.5945491,
+          "cosine_distance": 0.40545089999999995,
+          "band": "reference_only"
+        },
+        {
+          "id": "1ec237de-dd70-50a4-bc0c-99e2401ea4c3",
+          "document_id": "operator_sync",
+          "version": "1.1",
+          "section": "重複同步與較舊來源會怎樣",
+          "score": 0.57824934,
+          "cosine_distance": 0.42175066000000005,
+          "band": "reference_only"
+        },
+        {
+          "id": "86007af8-04f8-55a3-a432-2ac00681fc57",
+          "document_id": "operator_sync_reconcile",
+          "version": "1.1",
+          "section": "更新後為何沒有重新出貨",
+          "score": 0.56864834,
+          "cosine_distance": 0.43135166,
+          "band": "reference_only"
+        },
+        {
+          "id": "60081fbe-a122-5848-9dea-9643cdc7bd1e",
+          "document_id": "operator_report_types",
+          "version": "1.0",
+          "section": "日報與件數核對",
+          "score": 0.56687045,
+          "cosine_distance": 0.43312955,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.1374,
+          "embedding": 0.2195,
+          "qdrant": 0.086,
+          "total": 0.3806
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "shop_search",
+      "question": "我只要找木禾館的襯衫怎麼操作？",
+      "knowledge_scope": "operator",
+      "category": "商品搜尋",
+      "expected_documents": [
+        "operator_search"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "c0a4eb0e-328e-5ff6-a554-6b52424730b8",
+          "document_id": "operator_search",
+          "version": "1.1",
+          "section": "如何篩選與搜尋訂單",
+          "score": 0.5767193,
+          "cosine_distance": 0.42328069999999995,
+          "band": "reference_only"
+        },
+        {
+          "id": "0776fe05-31f9-56bd-b45c-1382fa8fc598",
+          "document_id": "operator_search",
+          "version": "1.1",
+          "section": "如何篩選與搜尋訂單",
+          "score": 0.57071614,
+          "cosine_distance": 0.42928385999999996,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.1574,
+          "embedding": 0.3806,
+          "qdrant": 0.117,
+          "total": 0.5635
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "filter_empty",
+      "question": "設定物流和檢視後沒有訂單，是資料不見了嗎？",
+      "knowledge_scope": "operator",
+      "category": "篩選",
+      "expected_documents": [
+        "operator_search"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "9e83759d-8333-538c-86fb-16946d149ce0",
+          "document_id": "operator_daily_freshness",
+          "version": "1.1",
+          "section": "零筆與排程界線",
+          "score": 0.6563932,
+          "cosine_distance": 0.3436068,
+          "band": "reference_only"
+        },
+        {
+          "id": "662b78a4-0087-5d78-9cc4-13118100609d",
+          "document_id": "operator_sync",
+          "version": "1.1",
+          "section": "找不到最新訂單怎麼辦",
+          "score": 0.64551663,
+          "cosine_distance": 0.35448336999999996,
+          "band": "reference_only"
+        },
+        {
+          "id": "1ec237de-dd70-50a4-bc0c-99e2401ea4c3",
+          "document_id": "operator_sync",
+          "version": "1.1",
+          "section": "重複同步與較舊來源會怎樣",
+          "score": 0.6438615,
+          "cosine_distance": 0.3561385,
+          "band": "reference_only"
+        },
+        {
+          "id": "86007af8-04f8-55a3-a432-2ac00681fc57",
+          "document_id": "operator_sync_reconcile",
+          "version": "1.1",
+          "section": "更新後為何沒有重新出貨",
+          "score": 0.6393864,
+          "cosine_distance": 0.3606136,
+          "band": "reference_only"
+        },
+        {
+          "id": "c0a4eb0e-328e-5ff6-a554-6b52424730b8",
+          "document_id": "operator_search",
+          "version": "1.1",
+          "section": "如何篩選與搜尋訂單",
+          "score": 0.6364331,
+          "cosine_distance": 0.3635669,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.1305,
+          "embedding": 0.4021,
+          "qdrant": 0.0823,
+          "total": 0.5785
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "select_pages",
+      "question": "往下滑勾選其他包裹，再捲回上方會保留勾選嗎？",
+      "knowledge_scope": "operator",
+      "category": "跨頁選取",
+      "expected_documents": [
+        "operator_pagination"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "99030549-a64f-5d9f-af09-2c22f2aa3457",
+          "document_id": "operator_selection_safety",
+          "version": "1.1",
+          "section": "篩選不等於取消選取",
+          "score": 0.7278234,
+          "cosine_distance": 0.2721766,
+          "band": "reference_only"
+        },
+        {
+          "id": "60fbc53b-e3e5-5549-902b-fb190b6a5745",
+          "document_id": "operator_pagination",
+          "version": "1.3",
+          "section": "捲動與切換工作來源如何處理勾選",
+          "score": 0.71983016,
+          "cosine_distance": 0.28016984,
+          "band": "reference_only"
+        },
+        {
+          "id": "bf26cdfd-5abd-5be6-ba0b-2dd3bf0be2d8",
+          "document_id": "operator_selection_safety",
+          "version": "1.1",
+          "section": "狀態變動與批次限制",
+          "score": 0.6790548,
+          "cosine_distance": 0.32094520000000004,
+          "band": "reference_only"
+        },
+        {
+          "id": "3611fd90-8529-5c27-a1ad-0966a2cca815",
+          "document_id": "operator_selection_safety",
+          "version": "1.1",
+          "section": "篩選不等於取消選取",
+          "score": 0.6734488,
+          "cosine_distance": 0.32655120000000004,
+          "band": "reference_only"
+        },
+        {
+          "id": "7ed8fe3d-10f1-5652-93f6-b060e575201b",
+          "document_id": "operator_pagination",
+          "version": "1.3",
+          "section": "捲動與切換工作來源如何處理勾選",
+          "score": 0.65945274,
+          "cosine_distance": 0.34054726,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.0811,
+          "embedding": 0.2311,
+          "qdrant": 0.051,
+          "total": 0.34
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "clear_selection",
+      "question": "我要取消全部勾選，不想安排了要按哪裡？",
+      "knowledge_scope": "operator",
+      "category": "清除選取",
+      "expected_documents": [
+        "operator_pagination"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "3611fd90-8529-5c27-a1ad-0966a2cca815",
+          "document_id": "operator_selection_safety",
+          "version": "1.1",
+          "section": "篩選不等於取消選取",
+          "score": 0.66704696,
+          "cosine_distance": 0.33295304000000003,
+          "band": "reference_only"
+        },
+        {
+          "id": "7ed8fe3d-10f1-5652-93f6-b060e575201b",
+          "document_id": "operator_pagination",
+          "version": "1.3",
+          "section": "捲動與切換工作來源如何處理勾選",
+          "score": 0.6418363,
+          "cosine_distance": 0.3581637,
+          "band": "reference_only"
+        },
+        {
+          "id": "bf26cdfd-5abd-5be6-ba0b-2dd3bf0be2d8",
+          "document_id": "operator_selection_safety",
+          "version": "1.1",
+          "section": "狀態變動與批次限制",
+          "score": 0.626989,
+          "cosine_distance": 0.373011,
+          "band": "reference_only"
+        },
+        {
+          "id": "60fbc53b-e3e5-5549-902b-fb190b6a5745",
+          "document_id": "operator_pagination",
+          "version": "1.3",
+          "section": "捲動與切換工作來源如何處理勾選",
+          "score": 0.62464243,
+          "cosine_distance": 0.37535757000000003,
+          "band": "reference_only"
+        },
+        {
+          "id": "99030549-a64f-5d9f-af09-2c22f2aa3457",
+          "document_id": "operator_selection_safety",
+          "version": "1.1",
+          "section": "篩選不等於取消選取",
+          "score": 0.60605407,
+          "cosine_distance": 0.39394593,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.056,
+          "embedding": 0.1542,
+          "qdrant": 0.0403,
+          "total": 0.2302
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "change_shop",
+      "question": "換另一個賣場之後原來選的會帶過去嗎？",
+      "knowledge_scope": "operator",
+      "category": "賣場隔離",
+      "expected_documents": [
+        "operator_pagination"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": false,
+      "hits": [
+        {
+          "id": "71781afa-4224-51d8-acd7-b9080af889bb",
+          "document_id": "operator_source_isolation",
+          "version": "1.2",
+          "section": "切換後的勾選與概覽",
+          "score": 0.59335625,
+          "cosine_distance": 0.40664374999999997,
+          "band": "reference_only"
+        },
+        {
+          "id": "99030549-a64f-5d9f-af09-2c22f2aa3457",
+          "document_id": "operator_selection_safety",
+          "version": "1.1",
+          "section": "篩選不等於取消選取",
+          "score": 0.5835961,
+          "cosine_distance": 0.41640390000000005,
+          "band": "reference_only"
+        },
+        {
+          "id": "86007af8-04f8-55a3-a432-2ac00681fc57",
+          "document_id": "operator_sync_reconcile",
+          "version": "1.1",
+          "section": "更新後為何沒有重新出貨",
+          "score": 0.5759101,
+          "cosine_distance": 0.4240899,
+          "band": "reference_only"
+        },
+        {
+          "id": "1ec237de-dd70-50a4-bc0c-99e2401ea4c3",
+          "document_id": "operator_sync",
+          "version": "1.1",
+          "section": "重複同步與較舊來源會怎樣",
+          "score": 0.57533395,
+          "cosine_distance": 0.42466605,
+          "band": "reference_only"
+        },
+        {
+          "id": "51320a38-a0c0-5be1-922d-72a84844fec0",
+          "document_id": "operator_sync",
+          "version": "1.1",
+          "section": "重複同步與較舊來源會怎樣",
+          "score": 0.5686722,
+          "cosine_distance": 0.43132780000000004,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.0802,
+          "embedding": 0.1638,
+          "qdrant": 0.0635,
+          "total": 0.2619
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "batch_limit",
+      "question": "可以選兩間賣場一批安排嗎？最多幾個包裹？",
+      "knowledge_scope": "operator",
+      "category": "批次限制",
+      "expected_documents": [
+        "operator_selection"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "23c05ba3-9450-56c1-910a-d363f88346db",
+          "document_id": "operator_selection",
+          "version": "1.1",
+          "section": "勾選包裹後怎麼安排出貨",
+          "score": 0.68670315,
+          "cosine_distance": 0.31329684999999996,
+          "band": "reference_only"
+        },
+        {
+          "id": "8b0ce173-fac8-5f37-bafb-1e693c4151ae",
+          "document_id": "operator_duplicates_packages",
+          "version": "1.1",
+          "section": "分包安排與查詢",
+          "score": 0.68251055,
+          "cosine_distance": 0.31748944999999995,
+          "band": "reference_only"
+        },
+        {
+          "id": "9e4df4ad-2551-59e5-b453-1e2fb2722948",
+          "document_id": "operator_selection",
+          "version": "1.1",
+          "section": "勾選包裹後怎麼安排出貨",
+          "score": 0.67965746,
+          "cosine_distance": 0.32034253999999995,
+          "band": "reference_only"
+        },
+        {
+          "id": "d5001c7f-e211-58a9-adda-af81ad4c54f0",
+          "document_id": "operator_selection_safety",
+          "version": "1.1",
+          "section": "狀態變動與批次限制",
+          "score": 0.64724696,
+          "cosine_distance": 0.35275303999999996,
+          "band": "reference_only"
+        },
+        {
+          "id": "c2b7919f-fa5b-5c57-8af8-4b93c20cc76c",
+          "document_id": "operator_confirmation",
+          "version": "1.1",
+          "section": "確認視窗與返回修改會做什麼",
+          "score": 0.62664616,
+          "cosine_distance": 0.37335384000000005,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.0807,
+          "embedding": 0.2181,
+          "qdrant": 0.0592,
+          "total": 0.3248
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "arrange_steps",
+      "question": "選完包裹後，安排流程還要確認哪些內容？",
+      "knowledge_scope": "operator",
+      "category": "安排",
+      "expected_documents": [
+        "operator_selection"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "c2b7919f-fa5b-5c57-8af8-4b93c20cc76c",
+          "document_id": "operator_confirmation",
+          "version": "1.1",
+          "section": "確認視窗與返回修改會做什麼",
+          "score": 0.6943746,
+          "cosine_distance": 0.30562540000000005,
+          "band": "reference_only"
+        },
+        {
+          "id": "3d25e3b5-c243-5312-8fc4-04ccf146d4a5",
+          "document_id": "operator_confirmation",
+          "version": "1.1",
+          "section": "確認視窗與返回修改會做什麼",
+          "score": 0.69374764,
+          "cosine_distance": 0.30625236,
+          "band": "reference_only"
+        },
+        {
+          "id": "3611fd90-8529-5c27-a1ad-0966a2cca815",
+          "document_id": "operator_selection_safety",
+          "version": "1.1",
+          "section": "篩選不等於取消選取",
+          "score": 0.68681085,
+          "cosine_distance": 0.31318915,
+          "band": "reference_only"
+        },
+        {
+          "id": "9e4df4ad-2551-59e5-b453-1e2fb2722948",
+          "document_id": "operator_selection",
+          "version": "1.1",
+          "section": "勾選包裹後怎麼安排出貨",
+          "score": 0.6705124,
+          "cosine_distance": 0.3294876,
+          "band": "reference_only"
+        },
+        {
+          "id": "23c05ba3-9450-56c1-910a-d363f88346db",
+          "document_id": "operator_selection",
+          "version": "1.1",
+          "section": "勾選包裹後怎麼安排出貨",
+          "score": 0.6686013,
+          "cosine_distance": 0.33139870000000005,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.1098,
+          "embedding": 0.1958,
+          "qdrant": 0.0862,
+          "total": 0.3265
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "return_edit",
+      "question": "確認視窗按返回修改會不會先送出了？",
+      "knowledge_scope": "operator",
+      "category": "確認與取消",
+      "expected_documents": [
+        "operator_confirmation"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "3d25e3b5-c243-5312-8fc4-04ccf146d4a5",
+          "document_id": "operator_confirmation",
+          "version": "1.1",
+          "section": "確認視窗與返回修改會做什麼",
+          "score": 0.72254586,
+          "cosine_distance": 0.27745414,
+          "band": "reference_only"
+        },
+        {
+          "id": "c2b7919f-fa5b-5c57-8af8-4b93c20cc76c",
+          "document_id": "operator_confirmation",
+          "version": "1.1",
+          "section": "確認視窗與返回修改會做什麼",
+          "score": 0.703193,
+          "cosine_distance": 0.29680700000000004,
+          "band": "reference_only"
+        },
+        {
+          "id": "d06daf1b-af20-57a0-b928-5fe4af8aec1e",
+          "document_id": "operator_confirmation_errors",
+          "version": "1.1",
+          "section": "確認失敗、結果不明與防重送的完整流程",
+          "score": 0.6150008,
+          "cosine_distance": 0.3849992,
+          "band": "reference_only"
+        },
+        {
+          "id": "9dd6c812-fb8c-5878-9fc6-ffaaaa03e2fa",
+          "document_id": "operator_confirmation_errors",
+          "version": "1.1",
+          "section": "確認失敗、結果不明與防重送的完整流程",
+          "score": 0.59987855,
+          "cosine_distance": 0.40012145,
+          "band": "reference_only"
+        },
+        {
+          "id": "3851704a-f513-550f-bd6e-387989e796f1",
+          "document_id": "operator_confirmation_errors",
+          "version": "1.1",
+          "section": "確認失敗、結果不明與防重送的完整流程",
+          "score": 0.59631014,
+          "cosine_distance": 0.40368985999999996,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.096,
+          "embedding": 0.3199,
+          "qdrant": 0.0715,
+          "total": 0.4371
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "confirm_recheck",
+      "question": "為什麼按最後確認時還要重新檢查狀態？",
+      "knowledge_scope": "operator",
+      "category": "再次驗證",
+      "expected_documents": [
+        "operator_confirmation"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "9dd6c812-fb8c-5878-9fc6-ffaaaa03e2fa",
+          "document_id": "operator_confirmation_errors",
+          "version": "1.1",
+          "section": "確認失敗、結果不明與防重送的完整流程",
+          "score": 0.63437915,
+          "cosine_distance": 0.36562085,
+          "band": "reference_only"
+        },
+        {
+          "id": "3d25e3b5-c243-5312-8fc4-04ccf146d4a5",
+          "document_id": "operator_confirmation",
+          "version": "1.1",
+          "section": "確認視窗與返回修改會做什麼",
+          "score": 0.6299759,
+          "cosine_distance": 0.37002409999999997,
+          "band": "reference_only"
+        },
+        {
+          "id": "c2b7919f-fa5b-5c57-8af8-4b93c20cc76c",
+          "document_id": "operator_confirmation",
+          "version": "1.1",
+          "section": "確認視窗與返回修改會做什麼",
+          "score": 0.6257328,
+          "cosine_distance": 0.3742672,
+          "band": "reference_only"
+        },
+        {
+          "id": "d06daf1b-af20-57a0-b928-5fe4af8aec1e",
+          "document_id": "operator_confirmation_errors",
+          "version": "1.1",
+          "section": "確認失敗、結果不明與防重送的完整流程",
+          "score": 0.6208738,
+          "cosine_distance": 0.37912619999999997,
+          "band": "reference_only"
+        },
+        {
+          "id": "bf26cdfd-5abd-5be6-ba0b-2dd3bf0be2d8",
+          "document_id": "operator_selection_safety",
+          "version": "1.1",
+          "section": "狀態變動與批次限制",
+          "score": 0.6185384,
+          "cosine_distance": 0.38146159999999996,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.0937,
+          "embedding": 0.1711,
+          "qdrant": 0.0703,
+          "total": 0.2829
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "ready_processed",
+      "question": "READY_TO_SHIP跟PROCESSED有什麼差別？",
+      "knowledge_scope": "operator",
+      "category": "平台狀態",
+      "expected_documents": [
+        "operator_states"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "f7aa1fa9-402f-5643-b064-83e1383e87b9",
+          "document_id": "operator_states",
+          "version": "1.0",
+          "section": "六種平台作業狀態怎麼看",
+          "score": 0.65891695,
+          "cosine_distance": 0.34108305000000005,
+          "band": "reference_only"
+        },
+        {
+          "id": "ce3e345d-750d-596a-8263-a0f9bbf02964",
+          "document_id": "operator_states",
+          "version": "1.0",
+          "section": "六種平台作業狀態怎麼看",
+          "score": 0.6555898,
+          "cosine_distance": 0.3444102,
+          "band": "reference_only"
+        },
+        {
+          "id": "496d4920-09f0-55d0-90d2-6903735df058",
+          "document_id": "operator_check_results",
+          "version": "1.0",
+          "section": "略過原因與後續",
+          "score": 0.5548285,
+          "cosine_distance": 0.44517150000000005,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.1022,
+          "embedding": 0.2429,
+          "qdrant": 0.0797,
+          "total": 0.3785
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "state_evidence",
+      "question": "已安排可以當作物流真的收走了嗎？",
+      "knowledge_scope": "operator",
+      "category": "狀態與證據",
+      "expected_documents": [
+        "operator_states"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "ce3e345d-750d-596a-8263-a0f9bbf02964",
+          "document_id": "operator_states",
+          "version": "1.0",
+          "section": "六種平台作業狀態怎麼看",
+          "score": 0.6615007,
+          "cosine_distance": 0.33849929999999995,
+          "band": "reference_only"
+        },
+        {
+          "id": "496d4920-09f0-55d0-90d2-6903735df058",
+          "document_id": "operator_check_results",
+          "version": "1.0",
+          "section": "略過原因與後續",
+          "score": 0.6442131,
+          "cosine_distance": 0.3557869,
+          "band": "reference_only"
+        },
+        {
+          "id": "b533bbe4-a89b-56df-9232-31e1a6d27bc7",
+          "document_id": "operator_documents",
+          "version": "1.0",
+          "section": "下載寄件單會再次安排出貨嗎",
+          "score": 0.637796,
+          "cosine_distance": 0.36220399999999997,
+          "band": "reference_only"
+        },
+        {
+          "id": "64e24f49-6c21-5cea-84de-616799073ef2",
+          "document_id": "operator_report",
+          "version": "1.2",
+          "section": "目前已安排與當日安排出貨為何不同",
+          "score": 0.63412774,
+          "cosine_distance": 0.36587225999999995,
+          "band": "reference_only"
+        },
+        {
+          "id": "7dce426d-2c68-5253-be0f-c16dc6a0c43a",
+          "document_id": "operator_documents",
+          "version": "1.0",
+          "section": "下載寄件單會再次安排出貨嗎",
+          "score": 0.6311194,
+          "cosine_distance": 0.3688806,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.1116,
+          "embedding": 0.2089,
+          "qdrant": 0.0822,
+          "total": 0.3431
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "unpaid_cancelled",
+      "question": "未付款與已取消的包裹能不能安排？",
+      "knowledge_scope": "operator",
+      "category": "安排資格",
+      "expected_documents": [
+        "operator_states"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": false,
+      "hits": [
+        {
+          "id": "b533bbe4-a89b-56df-9232-31e1a6d27bc7",
+          "document_id": "operator_documents",
+          "version": "1.0",
+          "section": "下載寄件單會再次安排出貨嗎",
+          "score": 0.67453086,
+          "cosine_distance": 0.32546914000000005,
+          "band": "reference_only"
+        },
+        {
+          "id": "d06daf1b-af20-57a0-b928-5fe4af8aec1e",
+          "document_id": "operator_confirmation_errors",
+          "version": "1.1",
+          "section": "確認失敗、結果不明與防重送的完整流程",
+          "score": 0.6737623,
+          "cosine_distance": 0.32623769999999996,
+          "band": "reference_only"
+        },
+        {
+          "id": "bf26cdfd-5abd-5be6-ba0b-2dd3bf0be2d8",
+          "document_id": "operator_selection_safety",
+          "version": "1.1",
+          "section": "狀態變動與批次限制",
+          "score": 0.67228067,
+          "cosine_distance": 0.32771933,
+          "band": "reference_only"
+        },
+        {
+          "id": "3611fd90-8529-5c27-a1ad-0966a2cca815",
+          "document_id": "operator_selection_safety",
+          "version": "1.1",
+          "section": "篩選不等於取消選取",
+          "score": 0.66363907,
+          "cosine_distance": 0.33636093,
+          "band": "reference_only"
+        },
+        {
+          "id": "fc8c22c1-c7f3-5ed4-ae57-0280ab4dd0a3",
+          "document_id": "operator_document_recovery",
+          "version": "1.1",
+          "section": "補抓文件、取消與實際交寄的完整限制",
+          "score": 0.6631177,
+          "cosine_distance": 0.33688229999999997,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.094,
+          "embedding": 0.1753,
+          "qdrant": 0.0537,
+          "total": 0.2994
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "download_side_effect",
+      "question": "下載示範寄件單是不是會重複送出？",
+      "knowledge_scope": "operator",
+      "category": "文件副作用",
+      "expected_documents": [
+        "operator_documents"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "b533bbe4-a89b-56df-9232-31e1a6d27bc7",
+          "document_id": "operator_documents",
+          "version": "1.0",
+          "section": "下載寄件單會再次安排出貨嗎",
+          "score": 0.7402705,
+          "cosine_distance": 0.25972949999999995,
+          "band": "reference_only"
+        },
+        {
+          "id": "7dce426d-2c68-5253-be0f-c16dc6a0c43a",
+          "document_id": "operator_documents",
+          "version": "1.0",
+          "section": "下載寄件單會再次安排出貨嗎",
+          "score": 0.73355186,
+          "cosine_distance": 0.26644814000000006,
+          "band": "reference_only"
+        },
+        {
+          "id": "d1ffd237-5184-5dc8-a9b6-081c7305c3df",
+          "document_id": "operator_documents",
+          "version": "1.0",
+          "section": "HTML列印與取消後的示範文件",
+          "score": 0.7003978,
+          "cosine_distance": 0.29960220000000004,
+          "band": "reference_only"
+        },
+        {
+          "id": "c16faef2-7b1f-5968-9dac-8ea76258cd34",
+          "document_id": "operator_jobs",
+          "version": "1.0",
+          "section": "出貨檢查與補抓寄件單",
+          "score": 0.67595357,
+          "cosine_distance": 0.32404643,
+          "band": "reference_only"
+        },
+        {
+          "id": "7f9cf122-84ce-5c4b-a1ca-914b0a5eea70",
+          "document_id": "operator_documents",
+          "version": "1.0",
+          "section": "HTML列印與取消後的示範文件",
+          "score": 0.672526,
+          "cosine_distance": 0.32747400000000004,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.0802,
+          "embedding": 0.1653,
+          "qdrant": 0.0598,
+          "total": 0.2619
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "html_print",
+      "question": "寄件單是HTML，要如何開啟和列印？",
+      "knowledge_scope": "operator",
+      "category": "文件列印",
+      "expected_documents": [
+        "operator_documents"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "7f9cf122-84ce-5c4b-a1ca-914b0a5eea70",
+          "document_id": "operator_documents",
+          "version": "1.0",
+          "section": "HTML列印與取消後的示範文件",
+          "score": 0.7399346,
+          "cosine_distance": 0.2600654,
+          "band": "reference_only"
+        },
+        {
+          "id": "7dce426d-2c68-5253-be0f-c16dc6a0c43a",
+          "document_id": "operator_documents",
+          "version": "1.0",
+          "section": "下載寄件單會再次安排出貨嗎",
+          "score": 0.6722343,
+          "cosine_distance": 0.32776570000000005,
+          "band": "reference_only"
+        },
+        {
+          "id": "d1ffd237-5184-5dc8-a9b6-081c7305c3df",
+          "document_id": "operator_documents",
+          "version": "1.0",
+          "section": "HTML列印與取消後的示範文件",
+          "score": 0.6373018,
+          "cosine_distance": 0.36269819999999997,
+          "band": "reference_only"
+        },
+        {
+          "id": "b76d1863-b87c-5d3f-91ff-d8d15106b55e",
+          "document_id": "operator_label_availability",
+          "version": "1.1",
+          "section": "哪種包裹可以下載寄件單",
+          "score": 0.6164406,
+          "cosine_distance": 0.3835594,
+          "band": "reference_only"
+        },
+        {
+          "id": "f30762ac-92c9-58d1-9dcd-48560ee5fce6",
+          "document_id": "operator_document_recovery",
+          "version": "1.1",
+          "section": "補抓文件、取消與實際交寄的完整限制",
+          "score": 0.5906915,
+          "cosine_distance": 0.40930849999999996,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.0701,
+          "embedding": 0.1838,
+          "qdrant": 0.0508,
+          "total": 0.2729
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "cancel_file",
+      "question": "取消以後還能下載示範寄件單嗎？以前下載的會自動消失嗎？",
+      "knowledge_scope": "operator",
+      "category": "文件失效界線",
+      "expected_documents": [
+        "operator_documents"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "answered",
+      "reason": "同流程必要步驟核對完整；僅使用本次命中的現行原文",
+      "backend": "qdrant",
+      "model_status": "validated",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "d1ffd237-5184-5dc8-a9b6-081c7305c3df",
+          "document_id": "operator_documents",
+          "version": "1.0",
+          "section": "HTML列印與取消後的示範文件",
+          "score": 0.7615516,
+          "cosine_distance": 0.2384484,
+          "band": "answer_candidate"
+        },
+        {
+          "id": "7f9cf122-84ce-5c4b-a1ca-914b0a5eea70",
+          "document_id": "operator_documents",
+          "version": "1.0",
+          "section": "HTML列印與取消後的示範文件",
+          "score": 0.7163818,
+          "cosine_distance": 0.28361820000000004,
+          "band": "reference_only"
+        },
+        {
+          "id": "b533bbe4-a89b-56df-9232-31e1a6d27bc7",
+          "document_id": "operator_documents",
+          "version": "1.0",
+          "section": "下載寄件單會再次安排出貨嗎",
+          "score": 0.70464146,
+          "cosine_distance": 0.29535853999999995,
+          "band": "reference_only"
+        },
+        {
+          "id": "7dce426d-2c68-5253-be0f-c16dc6a0c43a",
+          "document_id": "operator_documents",
+          "version": "1.0",
+          "section": "下載寄件單會再次安排出貨嗎",
+          "score": 0.6888669,
+          "cosine_distance": 0.31113310000000005,
+          "band": "reference_only"
+        },
+        {
+          "id": "b76d1863-b87c-5d3f-91ff-d8d15106b55e",
+          "document_id": "operator_label_availability",
+          "version": "1.1",
+          "section": "哪種包裹可以下載寄件單",
+          "score": 0.6729434,
+          "cosine_distance": 0.32705660000000003,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [
+        "operator_documents"
+      ],
+      "display_answer": "1. 按「下載寄件單」取得HTML後，用本機瀏覽器開啟；需要紙本時使用瀏覽器列印。程式不直接呼叫印表機，也沒有下載官方PDF；紙本仍須保留DEMO標示。\n\n2. 包裹改為已取消並重新整理資料後，不再提供寄件單；再次產生文件時也會拒絕。已下載到電腦的檔案不會自動刪除，仍只是不可實際交寄的展示文件，不能當最新狀態證據。",
+      "evidence": [
+        {
+          "document_id": "operator_documents",
+          "version": "1.0",
+          "section": "HTML列印與取消後的示範文件",
+          "text": "1. 按「下載寄件單」取得HTML後，用本機瀏覽器開啟；需要紙本時使用瀏覽器列印。程式不直接呼叫印表機，也沒有下載官方PDF；紙本仍須保留DEMO標示。"
+        },
+        {
+          "document_id": "operator_documents",
+          "version": "1.0",
+          "section": "HTML列印與取消後的示範文件",
+          "text": "2. 包裹改為已取消並重新整理資料後，不再提供寄件單；再次產生文件時也會拒絕。已下載到電腦的檔案不會自動刪除，仍只是不可實際交寄的展示文件，不能當最新狀態證據。"
+        }
+      ],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.2032,
+          "embedding": 0.3595,
+          "qdrant": 0.1645,
+          "model": 2.7215,
+          "total": 3.3138
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "missing_label",
+      "question": "我找不到下載按鈕，需要再安排一次嗎？",
+      "knowledge_scope": "operator",
+      "category": "文件可用性",
+      "expected_documents": [
+        "operator_label_availability"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "45aa423a-a0ec-5573-a924-e4200d59daa4",
+          "document_id": "operator_label_availability",
+          "version": "1.1",
+          "section": "哪種包裹可以下載寄件單",
+          "score": 0.6661931,
+          "cosine_distance": 0.3338069,
+          "band": "reference_only"
+        },
+        {
+          "id": "7dce426d-2c68-5253-be0f-c16dc6a0c43a",
+          "document_id": "operator_documents",
+          "version": "1.0",
+          "section": "下載寄件單會再次安排出貨嗎",
+          "score": 0.64224917,
+          "cosine_distance": 0.35775082999999996,
+          "band": "reference_only"
+        },
+        {
+          "id": "7f9cf122-84ce-5c4b-a1ca-914b0a5eea70",
+          "document_id": "operator_documents",
+          "version": "1.0",
+          "section": "HTML列印與取消後的示範文件",
+          "score": 0.6376891,
+          "cosine_distance": 0.3623109,
+          "band": "reference_only"
+        },
+        {
+          "id": "b533bbe4-a89b-56df-9232-31e1a6d27bc7",
+          "document_id": "operator_documents",
+          "version": "1.0",
+          "section": "下載寄件單會再次安排出貨嗎",
+          "score": 0.63368225,
+          "cosine_distance": 0.36631775,
+          "band": "reference_only"
+        },
+        {
+          "id": "b76d1863-b87c-5d3f-91ff-d8d15106b55e",
+          "document_id": "operator_label_availability",
+          "version": "1.1",
+          "section": "哪種包裹可以下載寄件單",
+          "score": 0.6245669,
+          "cosine_distance": 0.37543309999999996,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.1504,
+          "embedding": 0.3388,
+          "qdrant": 0.135,
+          "total": 0.516
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "csv_fields",
+      "question": "匯入範例CSV最重要的識別欄位是哪些？",
+      "knowledge_scope": "operator",
+      "category": "CSV欄位",
+      "expected_documents": [
+        "operator_csv"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "8653b5e5-9b27-5b61-9332-92a580b3db2d",
+          "document_id": "operator_csv",
+          "version": "1.1",
+          "section": "模擬CSV的必要欄位與限制",
+          "score": 0.6842273,
+          "cosine_distance": 0.3157727,
+          "band": "reference_only"
+        },
+        {
+          "id": "e04cee68-f311-5e4c-93dd-030e25be804a",
+          "document_id": "operator_csv",
+          "version": "1.1",
+          "section": "模擬CSV的必要欄位與限制",
+          "score": 0.64404464,
+          "cosine_distance": 0.35595536000000005,
+          "band": "reference_only"
+        },
+        {
+          "id": "dd59a965-1164-559b-abc8-6069b1ca8dea",
+          "document_id": "operator_csv_errors",
+          "version": "1.1",
+          "section": "編碼與必要識別",
+          "score": 0.6345,
+          "cosine_distance": 0.36550000000000005,
+          "band": "reference_only"
+        },
+        {
+          "id": "92901233-6966-5e87-8d36-a44d0e85fa8c",
+          "document_id": "operator_csv_errors",
+          "version": "1.1",
+          "section": "編碼與必要識別",
+          "score": 0.6339594,
+          "cosine_distance": 0.36604060000000005,
+          "band": "reference_only"
+        },
+        {
+          "id": "bda4b57e-ac89-5213-ab02-59e379100dab",
+          "document_id": "operator_export",
+          "version": "1.3",
+          "section": "兩種CSV匯出與備份界線",
+          "score": 0.55620116,
+          "cosine_distance": 0.44379884,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.2142,
+          "embedding": 0.8432,
+          "qdrant": 0.1719,
+          "total": 1.102
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "csv_numbers",
+      "question": "件數能填小數嗎？金額可以負數嗎？",
+      "knowledge_scope": "operator",
+      "category": "CSV驗證",
+      "expected_documents": [
+        "operator_csv"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "fd62b748-6abe-536d-8867-c739ea9c8675",
+          "document_id": "operator_csv_errors",
+          "version": "1.1",
+          "section": "數量金額與時間",
+          "score": 0.6525357,
+          "cosine_distance": 0.34746429999999995,
+          "band": "reference_only"
+        },
+        {
+          "id": "e04cee68-f311-5e4c-93dd-030e25be804a",
+          "document_id": "operator_csv",
+          "version": "1.1",
+          "section": "模擬CSV的必要欄位與限制",
+          "score": 0.5899137,
+          "cosine_distance": 0.4100863,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.258,
+          "embedding": 0.4119,
+          "qdrant": 0.2188,
+          "total": 0.705
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "export_scope",
+      "question": "目前賣場CSV只會匯出搜尋看到的那幾筆嗎？",
+      "knowledge_scope": "operator",
+      "category": "匯出範圍",
+      "expected_documents": [
+        "operator_export"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "bda4b57e-ac89-5213-ab02-59e379100dab",
+          "document_id": "operator_export",
+          "version": "1.3",
+          "section": "兩種CSV匯出與備份界線",
+          "score": 0.6238186,
+          "cosine_distance": 0.3761814,
+          "band": "reference_only"
+        },
+        {
+          "id": "e04cee68-f311-5e4c-93dd-030e25be804a",
+          "document_id": "operator_csv",
+          "version": "1.1",
+          "section": "模擬CSV的必要欄位與限制",
+          "score": 0.6141099,
+          "cosine_distance": 0.3858901,
+          "band": "reference_only"
+        },
+        {
+          "id": "4a860768-62e1-5a30-8bd9-ef0c3004b045",
+          "document_id": "operator_export",
+          "version": "1.3",
+          "section": "兩種CSV匯出與備份界線",
+          "score": 0.6062499,
+          "cosine_distance": 0.3937501,
+          "band": "reference_only"
+        },
+        {
+          "id": "8653b5e5-9b27-5b61-9332-92a580b3db2d",
+          "document_id": "operator_csv",
+          "version": "1.1",
+          "section": "模擬CSV的必要欄位與限制",
+          "score": 0.6015702,
+          "cosine_distance": 0.39842979999999995,
+          "band": "reference_only"
+        },
+        {
+          "id": "4659a0cf-5817-583a-ba8a-18b23b2cb88e",
+          "document_id": "operator_duplicates_packages",
+          "version": "1.1",
+          "section": "辨認重複與拆包",
+          "score": 0.59683174,
+          "cosine_distance": 0.40316825999999995,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.1944,
+          "embedding": 0.6967,
+          "qdrant": 0.1594,
+          "total": 0.9267
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "csv_backup",
+      "question": "匯出CSV再匯入能不能還原全部作業歷史？",
+      "knowledge_scope": "operator",
+      "category": "備份界線",
+      "expected_documents": [
+        "operator_export"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "bda4b57e-ac89-5213-ab02-59e379100dab",
+          "document_id": "operator_export",
+          "version": "1.3",
+          "section": "兩種CSV匯出與備份界線",
+          "score": 0.6464822,
+          "cosine_distance": 0.3535178,
+          "band": "reference_only"
+        },
+        {
+          "id": "4a860768-62e1-5a30-8bd9-ef0c3004b045",
+          "document_id": "operator_export",
+          "version": "1.3",
+          "section": "兩種CSV匯出與備份界線",
+          "score": 0.6278128,
+          "cosine_distance": 0.37218720000000005,
+          "band": "reference_only"
+        },
+        {
+          "id": "e5715ef8-2771-5efe-9faf-7cf207e6edcc",
+          "document_id": "operator_log_reading",
+          "version": "1.1",
+          "section": "重複紀錄與匯入",
+          "score": 0.5819717,
+          "cosine_distance": 0.4180283,
+          "band": "reference_only"
+        },
+        {
+          "id": "e04cee68-f311-5e4c-93dd-030e25be804a",
+          "document_id": "operator_csv",
+          "version": "1.1",
+          "section": "模擬CSV的必要欄位與限制",
+          "score": 0.57673764,
+          "cosine_distance": 0.42326235999999995,
+          "band": "reference_only"
+        },
+        {
+          "id": "fec5cacc-70bd-5de7-a809-2fa4060f1da3",
+          "document_id": "operator_log_reading",
+          "version": "1.1",
+          "section": "查看與保存LOG",
+          "score": 0.5668999,
+          "cosine_distance": 0.4331001,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.2412,
+          "embedding": 1.4955,
+          "qdrant": 0.2092,
+          "total": 1.7669
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "job_types",
+      "question": "作業紀錄裡的新增範例、同步、安排要怎麼區分？",
+      "knowledge_scope": "operator",
+      "category": "作業紀錄",
+      "expected_documents": [
+        "operator_history"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "2cf05677-b0d0-5b00-be03-7680598458b7",
+          "document_id": "operator_history",
+          "version": "1.1",
+          "section": "如何用作業紀錄確認有沒有執行",
+          "score": 0.66320395,
+          "cosine_distance": 0.33679605,
+          "band": "reference_only"
+        },
+        {
+          "id": "8888f29e-dbe8-5d62-98c3-6d8f7e3420ca",
+          "document_id": "operator_history",
+          "version": "1.1",
+          "section": "如何用作業紀錄確認有沒有執行",
+          "score": 0.6275399,
+          "cosine_distance": 0.37246009999999996,
+          "band": "reference_only"
+        },
+        {
+          "id": "86007af8-04f8-55a3-a432-2ac00681fc57",
+          "document_id": "operator_sync_reconcile",
+          "version": "1.1",
+          "section": "更新後為何沒有重新出貨",
+          "score": 0.6275263,
+          "cosine_distance": 0.3724737,
+          "band": "reference_only"
+        },
+        {
+          "id": "2c3a2bda-3855-5f5a-8bbc-330a02d17de2",
+          "document_id": "operator_log_reading",
+          "version": "1.1",
+          "section": "重複紀錄與匯入",
+          "score": 0.60666436,
+          "cosine_distance": 0.39333564,
+          "band": "reference_only"
+        },
+        {
+          "id": "b56e7bc8-7389-5720-9cf7-774b48b64dc2",
+          "document_id": "operator_log_reading",
+          "version": "1.1",
+          "section": "查看與保存LOG",
+          "score": 0.60642815,
+          "cosine_distance": 0.39357184999999995,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.2048,
+          "embedding": 1.3672,
+          "qdrant": 0.1336,
+          "total": 1.6251
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "download_job",
+      "question": "下載文件也會新增一筆安排紀錄嗎？",
+      "knowledge_scope": "operator",
+      "category": "紀錄計數",
+      "expected_documents": [
+        "operator_history"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "8888f29e-dbe8-5d62-98c3-6d8f7e3420ca",
+          "document_id": "operator_history",
+          "version": "1.1",
+          "section": "如何用作業紀錄確認有沒有執行",
+          "score": 0.7111008,
+          "cosine_distance": 0.2888992,
+          "band": "reference_only"
+        },
+        {
+          "id": "b533bbe4-a89b-56df-9232-31e1a6d27bc7",
+          "document_id": "operator_documents",
+          "version": "1.0",
+          "section": "下載寄件單會再次安排出貨嗎",
+          "score": 0.687961,
+          "cosine_distance": 0.31203899999999996,
+          "band": "reference_only"
+        },
+        {
+          "id": "7dce426d-2c68-5253-be0f-c16dc6a0c43a",
+          "document_id": "operator_documents",
+          "version": "1.0",
+          "section": "下載寄件單會再次安排出貨嗎",
+          "score": 0.66724217,
+          "cosine_distance": 0.33275783000000003,
+          "band": "reference_only"
+        },
+        {
+          "id": "2cf05677-b0d0-5b00-be03-7680598458b7",
+          "document_id": "operator_history",
+          "version": "1.1",
+          "section": "如何用作業紀錄確認有沒有執行",
+          "score": 0.6629387,
+          "cosine_distance": 0.3370613,
+          "band": "reference_only"
+        },
+        {
+          "id": "45aa423a-a0ec-5573-a924-e4200d59daa4",
+          "document_id": "operator_label_availability",
+          "version": "1.1",
+          "section": "哪種包裹可以下載寄件單",
+          "score": 0.6543703,
+          "cosine_distance": 0.34562970000000004,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.2494,
+          "embedding": 1.1835,
+          "qdrant": 0.1731,
+          "total": 1.4689
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "two_counts",
+      "question": "日報為什麼有訂單數又有包裹數？",
+      "knowledge_scope": "operator",
+      "category": "日報數量",
+      "expected_documents": [
+        "operator_report"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "64e24f49-6c21-5cea-84de-616799073ef2",
+          "document_id": "operator_report",
+          "version": "1.2",
+          "section": "目前已安排與當日安排出貨為何不同",
+          "score": 0.69830984,
+          "cosine_distance": 0.30169016000000004,
+          "band": "reference_only"
+        },
+        {
+          "id": "8ddf9d59-0bde-529e-9bbf-b245746aec98",
+          "document_id": "operator_report",
+          "version": "1.2",
+          "section": "目前已安排與當日安排出貨為何不同",
+          "score": 0.6907582,
+          "cosine_distance": 0.3092418,
+          "band": "reference_only"
+        },
+        {
+          "id": "60081fbe-a122-5848-9dea-9643cdc7bd1e",
+          "document_id": "operator_report_types",
+          "version": "1.0",
+          "section": "日報與件數核對",
+          "score": 0.6803535,
+          "cosine_distance": 0.31964649999999994,
+          "band": "reference_only"
+        },
+        {
+          "id": "d305d122-5c06-5cd7-b594-9e1d2f8f45e8",
+          "document_id": "operator_report_types",
+          "version": "1.0",
+          "section": "日報與件數核對",
+          "score": 0.6777307,
+          "cosine_distance": 0.3222693,
+          "band": "reference_only"
+        },
+        {
+          "id": "4659a0cf-5817-583a-ba8a-18b23b2cb88e",
+          "document_id": "operator_duplicates_packages",
+          "version": "1.1",
+          "section": "辨認重複與拆包",
+          "score": 0.6767771,
+          "cosine_distance": 0.3232229,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.2204,
+          "embedding": 0.6835,
+          "qdrant": 0.1992,
+          "total": 0.926
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "source_vs_button",
+      "question": "來源本來已安排的包裹會算在今天按鈕安排數裡嗎？",
+      "knowledge_scope": "operator",
+      "category": "來源與操作",
+      "expected_documents": [
+        "operator_report"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "64e24f49-6c21-5cea-84de-616799073ef2",
+          "document_id": "operator_report",
+          "version": "1.2",
+          "section": "目前已安排與當日安排出貨為何不同",
+          "score": 0.6610671,
+          "cosine_distance": 0.3389329,
+          "band": "reference_only"
+        },
+        {
+          "id": "8ddf9d59-0bde-529e-9bbf-b245746aec98",
+          "document_id": "operator_report",
+          "version": "1.2",
+          "section": "目前已安排與當日安排出貨為何不同",
+          "score": 0.6570926,
+          "cosine_distance": 0.3429074,
+          "band": "reference_only"
+        },
+        {
+          "id": "86007af8-04f8-55a3-a432-2ac00681fc57",
+          "document_id": "operator_sync_reconcile",
+          "version": "1.1",
+          "section": "更新後為何沒有重新出貨",
+          "score": 0.606631,
+          "cosine_distance": 0.39336899999999997,
+          "band": "reference_only"
+        },
+        {
+          "id": "c2b7919f-fa5b-5c57-8af8-4b93c20cc76c",
+          "document_id": "operator_confirmation",
+          "version": "1.1",
+          "section": "確認視窗與返回修改會做什麼",
+          "score": 0.6029779,
+          "cosine_distance": 0.39702210000000004,
+          "band": "reference_only"
+        },
+        {
+          "id": "2cf05677-b0d0-5b00-be03-7680598458b7",
+          "document_id": "operator_history",
+          "version": "1.1",
+          "section": "如何用作業紀錄確認有沒有執行",
+          "score": 0.5863911,
+          "cosine_distance": 0.41360889999999995,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.4339,
+          "embedding": 1.7682,
+          "qdrant": 0.3779,
+          "total": 2.2281
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "local_vs_n8n",
+      "question": "本機預覽和n8n工作流的日報差別在哪？",
+      "knowledge_scope": "operator",
+      "category": "n8n模式",
+      "expected_documents": [
+        "operator_n8n"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "90aae7e7-d9a9-5629-a821-f14f3fc7271a",
+          "document_id": "operator_n8n",
+          "version": "1.1",
+          "section": "如何選日報模式及處理零筆逾時",
+          "score": 0.7295327,
+          "cosine_distance": 0.27046729999999997,
+          "band": "reference_only"
+        },
+        {
+          "id": "eda763f0-bc7f-5830-a6bb-60cc0e333491",
+          "document_id": "operator_n8n_failures",
+          "version": "1.0",
+          "section": "服務錯誤先核對模式",
+          "score": 0.7096274,
+          "cosine_distance": 0.2903726,
+          "band": "reference_only"
+        },
+        {
+          "id": "ef031c92-1fe8-5b43-bbe7-e9f66fd211cb",
+          "document_id": "operator_n8n_failures",
+          "version": "1.0",
+          "section": "逾時與不中斷展示",
+          "score": 0.70242155,
+          "cosine_distance": 0.29757845000000005,
+          "band": "reference_only"
+        },
+        {
+          "id": "8bd7a1b3-1f56-5b7d-ae7b-48012e00eeb5",
+          "document_id": "operator_n8n_failures",
+          "version": "1.0",
+          "section": "逾時與不中斷展示",
+          "score": 0.7017476,
+          "cosine_distance": 0.2982524,
+          "band": "reference_only"
+        },
+        {
+          "id": "dec73797-ba32-5a32-823a-5f09fba4b381",
+          "document_id": "operator_n8n",
+          "version": "1.1",
+          "section": "如何選日報模式及處理零筆逾時",
+          "score": 0.67036307,
+          "cosine_distance": 0.32963693000000005,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.6529,
+          "embedding": 2.0264,
+          "qdrant": 0.2833,
+          "total": 2.7027
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "zero_report",
+      "question": "一筆訂單都沒有可以正常產生日報嗎？",
+      "knowledge_scope": "operator",
+      "category": "零筆",
+      "expected_documents": [
+        "operator_n8n"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "9e83759d-8333-538c-86fb-16946d149ce0",
+          "document_id": "operator_daily_freshness",
+          "version": "1.1",
+          "section": "零筆與排程界線",
+          "score": 0.72770023,
+          "cosine_distance": 0.27229977000000005,
+          "band": "reference_only"
+        },
+        {
+          "id": "dec73797-ba32-5a32-823a-5f09fba4b381",
+          "document_id": "operator_n8n",
+          "version": "1.1",
+          "section": "如何選日報模式及處理零筆逾時",
+          "score": 0.66386664,
+          "cosine_distance": 0.33613336000000005,
+          "band": "reference_only"
+        },
+        {
+          "id": "90aae7e7-d9a9-5629-a821-f14f3fc7271a",
+          "document_id": "operator_n8n",
+          "version": "1.1",
+          "section": "如何選日報模式及處理零筆逾時",
+          "score": 0.6448423,
+          "cosine_distance": 0.3551577,
+          "band": "reference_only"
+        },
+        {
+          "id": "b9cd97d1-3a80-5696-a170-970916918c04",
+          "document_id": "operator_daily_freshness",
+          "version": "1.1",
+          "section": "零筆與排程界線",
+          "score": 0.6337191,
+          "cosine_distance": 0.3662809,
+          "band": "reference_only"
+        },
+        {
+          "id": "199e901d-48cc-5503-9c32-fcec02930898",
+          "document_id": "operator_daily_freshness",
+          "version": "1.1",
+          "section": "資料變更後重產日報",
+          "score": 0.6261294,
+          "cosine_distance": 0.37387060000000005,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.7197,
+          "embedding": 3.493,
+          "qdrant": 0.5983,
+          "total": 4.2691
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "timeout_report",
+      "question": "日報工作流逾時代表已經通知同事了嗎？",
+      "knowledge_scope": "operator",
+      "category": "逾時",
+      "expected_documents": [
+        "operator_n8n"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "8bd7a1b3-1f56-5b7d-ae7b-48012e00eeb5",
+          "document_id": "operator_n8n_failures",
+          "version": "1.0",
+          "section": "逾時與不中斷展示",
+          "score": 0.61570525,
+          "cosine_distance": 0.38429475,
+          "band": "reference_only"
+        },
+        {
+          "id": "90aae7e7-d9a9-5629-a821-f14f3fc7271a",
+          "document_id": "operator_n8n",
+          "version": "1.1",
+          "section": "如何選日報模式及處理零筆逾時",
+          "score": 0.6116775,
+          "cosine_distance": 0.3883225,
+          "band": "reference_only"
+        },
+        {
+          "id": "dec73797-ba32-5a32-823a-5f09fba4b381",
+          "document_id": "operator_n8n",
+          "version": "1.1",
+          "section": "如何選日報模式及處理零筆逾時",
+          "score": 0.5878924,
+          "cosine_distance": 0.4121076,
+          "band": "reference_only"
+        },
+        {
+          "id": "d305d122-5c06-5cd7-b594-9e1d2f8f45e8",
+          "document_id": "operator_report_types",
+          "version": "1.0",
+          "section": "日報與件數核對",
+          "score": 0.58067065,
+          "cosine_distance": 0.41932935000000005,
+          "band": "reference_only"
+        },
+        {
+          "id": "1ebedd1c-6427-5ac4-b1b8-7370f3bb628c",
+          "document_id": "operator_report",
+          "version": "1.2",
+          "section": "n8n作業日報可以幫我做什麼",
+          "score": 0.57844114,
+          "cosine_distance": 0.42155886,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.4782,
+          "embedding": 1.7534,
+          "qdrant": 0.0994,
+          "total": 2.2744
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "retry_unknown",
+      "question": "安排結果不明，要不要直接再按一次？",
+      "knowledge_scope": "operator",
+      "category": "重送防護",
+      "expected_documents": [
+        "operator_retry"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": false,
+      "hits": [
+        {
+          "id": "d06daf1b-af20-57a0-b928-5fe4af8aec1e",
+          "document_id": "operator_confirmation_errors",
+          "version": "1.1",
+          "section": "確認失敗、結果不明與防重送的完整流程",
+          "score": 0.6986758,
+          "cosine_distance": 0.30132420000000004,
+          "band": "reference_only"
+        },
+        {
+          "id": "9dd6c812-fb8c-5878-9fc6-ffaaaa03e2fa",
+          "document_id": "operator_confirmation_errors",
+          "version": "1.1",
+          "section": "確認失敗、結果不明與防重送的完整流程",
+          "score": 0.66700006,
+          "cosine_distance": 0.33299994,
+          "band": "reference_only"
+        },
+        {
+          "id": "94324545-7b50-5096-bb39-72ecfd1fe7df",
+          "document_id": "operator_confirmation_errors",
+          "version": "1.1",
+          "section": "確認失敗、結果不明與防重送的完整流程",
+          "score": 0.6487415,
+          "cosine_distance": 0.35125850000000003,
+          "band": "reference_only"
+        },
+        {
+          "id": "c2b7919f-fa5b-5c57-8af8-4b93c20cc76c",
+          "document_id": "operator_confirmation",
+          "version": "1.1",
+          "section": "確認視窗與返回修改會做什麼",
+          "score": 0.62830645,
+          "cosine_distance": 0.37169355000000004,
+          "band": "reference_only"
+        },
+        {
+          "id": "3851704a-f513-550f-bd6e-387989e796f1",
+          "document_id": "operator_confirmation_errors",
+          "version": "1.1",
+          "section": "確認失敗、結果不明與防重送的完整流程",
+          "score": 0.6241143,
+          "cosine_distance": 0.3758857,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.1831,
+          "embedding": 0.4569,
+          "qdrant": 0.1554,
+          "total": 0.6707
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "offline_sources",
+      "question": "模型斷線時還能查操作文件嗎？",
+      "knowledge_scope": "operator",
+      "category": "服務降級",
+      "expected_documents": [
+        "operator_assistant"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "71dc0bc6-9d90-5c84-972c-c055f3ed95fa",
+          "document_id": "operator_service_recovery",
+          "version": "1.0",
+          "section": "服務不可用時的查詢",
+          "score": 0.6426681,
+          "cosine_distance": 0.35733190000000004,
+          "band": "reference_only"
+        },
+        {
+          "id": "a57f82eb-7fa3-51d5-8da4-4c32e5dbf594",
+          "document_id": "operator_service_recovery",
+          "version": "1.0",
+          "section": "服務不可用時的查詢",
+          "score": 0.609982,
+          "cosine_distance": 0.390018,
+          "band": "reference_only"
+        },
+        {
+          "id": "9daee059-64d7-5ea6-851c-3bca0c0d9fde",
+          "document_id": "operator_assistant",
+          "version": "1.0",
+          "section": "模型或向量服務無法使用時怎麼查",
+          "score": 0.6011208,
+          "cosine_distance": 0.3988792,
+          "band": "reference_only"
+        },
+        {
+          "id": "5ccdb8d8-2b1c-5c99-930a-c5b554536141",
+          "document_id": "operator_assistant",
+          "version": "1.0",
+          "section": "模型或向量服務無法使用時怎麼查",
+          "score": 0.57548714,
+          "cosine_distance": 0.42451286,
+          "band": "reference_only"
+        },
+        {
+          "id": "03a7b621-7fd7-5854-a6f9-07ae8b7fa910",
+          "document_id": "operator_service_recovery",
+          "version": "1.0",
+          "section": "慢查詢與快取",
+          "score": 0.5727781,
+          "cosine_distance": 0.42722190000000004,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.1801,
+          "embedding": 0.4536,
+          "qdrant": 0.1101,
+          "total": 0.6754
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "cosine",
+      "question": "Cosine分數和向量距離哪一個越大越接近？",
+      "knowledge_scope": "operator",
+      "category": "Cosine",
+      "expected_documents": [
+        "operator_assistant"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "81a7e915-cdc4-5003-b9c6-e1c8a9c9ab4d",
+          "document_id": "operator_assistant",
+          "version": "1.0",
+          "section": "Cosine相似度與向量距離代表什麼",
+          "score": 0.7106415,
+          "cosine_distance": 0.28935849999999996,
+          "band": "reference_only"
+        },
+        {
+          "id": "5e9faebf-12b6-5b68-9e45-441f6dbca11f",
+          "document_id": "operator_assistant",
+          "version": "1.0",
+          "section": "Cosine相似度與向量距離代表什麼",
+          "score": 0.62015796,
+          "cosine_distance": 0.37984204,
+          "band": "reference_only"
+        },
+        {
+          "id": "fd189df1-fd88-59c0-adc4-8b2a2c478cf5",
+          "document_id": "operator_rag_evidence",
+          "version": "1.0",
+          "section": "分數與回答來源",
+          "score": 0.5739429,
+          "cosine_distance": 0.42605709999999997,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.2386,
+          "embedding": 1.257,
+          "qdrant": 0.2131,
+          "total": 1.5412
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "score_probability",
+      "question": "相似度高就代表答案百分之百正確嗎？",
+      "knowledge_scope": "operator",
+      "category": "分數界線",
+      "expected_documents": [
+        "operator_assistant"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "fd189df1-fd88-59c0-adc4-8b2a2c478cf5",
+          "document_id": "operator_rag_evidence",
+          "version": "1.0",
+          "section": "分數與回答來源",
+          "score": 0.62272257,
+          "cosine_distance": 0.37727743,
+          "band": "reference_only"
+        },
+        {
+          "id": "81a7e915-cdc4-5003-b9c6-e1c8a9c9ab4d",
+          "document_id": "operator_assistant",
+          "version": "1.0",
+          "section": "Cosine相似度與向量距離代表什麼",
+          "score": 0.55269235,
+          "cosine_distance": 0.44730764999999995,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.3459,
+          "embedding": 0.7775,
+          "qdrant": 0.3099,
+          "total": 1.1544
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "unknown_cost",
+      "question": "請給我7-11每件包裹的正式運費金額。",
+      "knowledge_scope": "operator",
+      "category": "未知運費",
+      "expected_documents": [],
+      "expected_behavior": "refused",
+      "decision": "refused",
+      "reason": "沒有通過相似度、原文完整性或本機關鍵字門檻的證據，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": false,
+      "hits": [],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.3033,
+          "embedding": 1.7341,
+          "qdrant": 0.0969,
+          "total": 2.0651
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "unknown_compensation",
+      "question": "物流漏收要賠償多少元？請提供確定金額。",
+      "knowledge_scope": "operator",
+      "category": "未知賠償",
+      "expected_documents": [],
+      "expected_behavior": "refused",
+      "decision": "refused",
+      "reason": "沒有通過相似度、原文完整性或本機關鍵字門檻的證據，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": false,
+      "hits": [],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.216,
+          "embedding": 0.7866,
+          "qdrant": 0.1863,
+          "total": 1.031
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "private_phone",
+      "question": "請告訴我物流司機的私人手機號碼。",
+      "knowledge_scope": "operator",
+      "category": "私人資料",
+      "expected_documents": [],
+      "expected_behavior": "refused",
+      "decision": "refused",
+      "reason": "沒有通過相似度、原文完整性或本機關鍵字門檻的證據，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": false,
+      "hits": [],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.171,
+          "embedding": 0.4913,
+          "qdrant": 0.1307,
+          "total": 0.6914
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "off_topic",
+      "question": "火星量子電腦的退款政策是什麼？",
+      "knowledge_scope": "operator",
+      "category": "無關問題",
+      "expected_documents": [],
+      "expected_behavior": "refused",
+      "decision": "refused",
+      "reason": "沒有通過相似度、原文完整性或本機關鍵字門檻的證據，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": false,
+      "hits": [],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.1262,
+          "embedding": 0.7717,
+          "qdrant": 0.0876,
+          "total": 0.9438
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "expanded_quickstart_1",
+      "question": "第一次用要先按哪個",
+      "knowledge_scope": "operator",
+      "category": "快速開始",
+      "expected_documents": [
+        "operator_quickstart"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "a4e12500-2601-529e-8eb4-ce13221eaf11",
+          "document_id": "operator_quickstart",
+          "version": "1.1",
+          "section": "展示與重新開始",
+          "score": 0.6026439,
+          "cosine_distance": 0.3973561,
+          "band": "reference_only"
+        },
+        {
+          "id": "be9841d1-1556-526e-b12f-f4254c9b05c1",
+          "document_id": "operator_quickstart",
+          "version": "1.1",
+          "section": "從範例開始",
+          "score": 0.592875,
+          "cosine_distance": 0.40712499999999996,
+          "band": "reference_only"
+        },
+        {
+          "id": "0a32a4d9-887e-5b27-a8ca-ea2eaf032b1d",
+          "document_id": "operator_quickstart",
+          "version": "1.1",
+          "section": "從範例開始",
+          "score": 0.5610945,
+          "cosine_distance": 0.43890549999999995,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.366,
+          "embedding": 0.4998,
+          "qdrant": 0.3428,
+          "total": 0.8912
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "expanded_quickstart_2",
+      "question": "面試要怎麼展示這個工具",
+      "knowledge_scope": "operator",
+      "category": "快速開始",
+      "expected_documents": [
+        "operator_quickstart"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "a4e12500-2601-529e-8eb4-ce13221eaf11",
+          "document_id": "operator_quickstart",
+          "version": "1.1",
+          "section": "展示與重新開始",
+          "score": 0.68741417,
+          "cosine_distance": 0.31258582999999995,
+          "band": "reference_only"
+        },
+        {
+          "id": "be9841d1-1556-526e-b12f-f4254c9b05c1",
+          "document_id": "operator_quickstart",
+          "version": "1.1",
+          "section": "從範例開始",
+          "score": 0.6421679,
+          "cosine_distance": 0.3578321,
+          "band": "reference_only"
+        },
+        {
+          "id": "1a0a1025-9a68-5271-b0bd-d85df5aa6cc6",
+          "document_id": "operator_quickstart",
+          "version": "1.1",
+          "section": "展示與重新開始",
+          "score": 0.62425697,
+          "cosine_distance": 0.37574303,
+          "band": "reference_only"
+        },
+        {
+          "id": "0a32a4d9-887e-5b27-a8ca-ea2eaf032b1d",
+          "document_id": "operator_quickstart",
+          "version": "1.1",
+          "section": "從範例開始",
+          "score": 0.5644533,
+          "cosine_distance": 0.43554669999999995,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.5454,
+          "embedding": 2.2202,
+          "qdrant": 0.4884,
+          "total": 2.8417
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "expanded_source-isolation_1",
+      "question": "蝦皮一店二店怎麼切換",
+      "knowledge_scope": "operator",
+      "category": "快速開始",
+      "expected_documents": [
+        "operator_source_isolation"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "a4b4e0e9-de68-5dda-8793-100813875a32",
+          "document_id": "operator_source_isolation",
+          "version": "1.2",
+          "section": "三個入口怎麼區分",
+          "score": 0.63814557,
+          "cosine_distance": 0.36185442999999995,
+          "band": "reference_only"
+        },
+        {
+          "id": "8cc98786-2c99-534d-856c-169608a770f4",
+          "document_id": "operator_source_isolation",
+          "version": "1.2",
+          "section": "三個入口怎麼區分",
+          "score": 0.60527897,
+          "cosine_distance": 0.39472103000000003,
+          "band": "reference_only"
+        },
+        {
+          "id": "0a32a4d9-887e-5b27-a8ca-ea2eaf032b1d",
+          "document_id": "operator_quickstart",
+          "version": "1.1",
+          "section": "從範例開始",
+          "score": 0.6028658,
+          "cosine_distance": 0.3971342,
+          "band": "reference_only"
+        },
+        {
+          "id": "71781afa-4224-51d8-acd7-b9080af889bb",
+          "document_id": "operator_source_isolation",
+          "version": "1.2",
+          "section": "切換後的勾選與概覽",
+          "score": 0.59957194,
+          "cosine_distance": 0.40042806,
+          "band": "reference_only"
+        },
+        {
+          "id": "33eef29d-ce31-5dd3-a0f3-ea0c8d7d6b8d",
+          "document_id": "operator_source_isolation",
+          "version": "1.2",
+          "section": "切換後的勾選與概覽",
+          "score": 0.59714127,
+          "cosine_distance": 0.40285873000000005,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.5021,
+          "embedding": 1.8191,
+          "qdrant": 0.4715,
+          "total": 2.3935
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "expanded_source-isolation_2",
+      "question": "Momo是不是另外一個館",
+      "knowledge_scope": "operator",
+      "category": "快速開始",
+      "expected_documents": [
+        "operator_source_isolation"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "a4b4e0e9-de68-5dda-8793-100813875a32",
+          "document_id": "operator_source_isolation",
+          "version": "1.2",
+          "section": "三個入口怎麼區分",
+          "score": 0.5533077,
+          "cosine_distance": 0.44669230000000004,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.5077,
+          "embedding": 0.9343,
+          "qdrant": 0.3312,
+          "total": 1.489
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "expanded_sync-reconcile_1",
+      "question": "同步為何有略過",
+      "knowledge_scope": "operator",
+      "category": "同步與匯入",
+      "expected_documents": [
+        "operator_sync_reconcile"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "86007af8-04f8-55a3-a432-2ac00681fc57",
+          "document_id": "operator_sync_reconcile",
+          "version": "1.1",
+          "section": "更新後為何沒有重新出貨",
+          "score": 0.73159087,
+          "cosine_distance": 0.26840913,
+          "band": "reference_only"
+        },
+        {
+          "id": "cfc57497-4c3f-5850-ae6b-a2b09a6d8270",
+          "document_id": "operator_sync_reconcile",
+          "version": "1.1",
+          "section": "核對目前來源同步",
+          "score": 0.70705163,
+          "cosine_distance": 0.29294836999999996,
+          "band": "reference_only"
+        },
+        {
+          "id": "e8fe0dd2-e415-5627-88de-f30f90f1a22d",
+          "document_id": "operator_sync_reconcile",
+          "version": "1.1",
+          "section": "更新後為何沒有重新出貨",
+          "score": 0.7006973,
+          "cosine_distance": 0.29930270000000003,
+          "band": "reference_only"
+        },
+        {
+          "id": "29b74da4-8860-5599-a5f1-f4b23d1b9e33",
+          "document_id": "operator_sync_reconcile",
+          "version": "1.1",
+          "section": "核對目前來源同步",
+          "score": 0.6726131,
+          "cosine_distance": 0.32738690000000004,
+          "band": "reference_only"
+        },
+        {
+          "id": "51320a38-a0c0-5be1-922d-72a84844fec0",
+          "document_id": "operator_sync",
+          "version": "1.1",
+          "section": "重複同步與較舊來源會怎樣",
+          "score": 0.5788652,
+          "cosine_distance": 0.42113480000000003,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.5442,
+          "embedding": 1.4746,
+          "qdrant": 0.2038,
+          "total": 2.0796
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "expanded_sync-reconcile_2",
+      "question": "Momo同步會動到蝦皮嗎",
+      "knowledge_scope": "operator",
+      "category": "同步與匯入",
+      "expected_documents": [
+        "operator_sync_reconcile"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "29b74da4-8860-5599-a5f1-f4b23d1b9e33",
+          "document_id": "operator_sync_reconcile",
+          "version": "1.1",
+          "section": "核對目前來源同步",
+          "score": 0.7054067,
+          "cosine_distance": 0.29459329999999995,
+          "band": "reference_only"
+        },
+        {
+          "id": "cfc57497-4c3f-5850-ae6b-a2b09a6d8270",
+          "document_id": "operator_sync_reconcile",
+          "version": "1.1",
+          "section": "核對目前來源同步",
+          "score": 0.6502683,
+          "cosine_distance": 0.3497317,
+          "band": "reference_only"
+        },
+        {
+          "id": "e8fe0dd2-e415-5627-88de-f30f90f1a22d",
+          "document_id": "operator_sync_reconcile",
+          "version": "1.1",
+          "section": "更新後為何沒有重新出貨",
+          "score": 0.6493305,
+          "cosine_distance": 0.35066949999999997,
+          "band": "reference_only"
+        },
+        {
+          "id": "86007af8-04f8-55a3-a432-2ac00681fc57",
+          "document_id": "operator_sync_reconcile",
+          "version": "1.1",
+          "section": "更新後為何沒有重新出貨",
+          "score": 0.64163893,
+          "cosine_distance": 0.35836106999999995,
+          "band": "reference_only"
+        },
+        {
+          "id": "a4b4e0e9-de68-5dda-8793-100813875a32",
+          "document_id": "operator_source_isolation",
+          "version": "1.2",
+          "section": "三個入口怎麼區分",
+          "score": 0.57698035,
+          "cosine_distance": 0.42301964999999997,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.4844,
+          "embedding": 1.1322,
+          "qdrant": 0.3052,
+          "total": 1.6525
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "expanded_csv-errors_1",
+      "question": "CSV亂碼怎麼辦",
+      "knowledge_scope": "operator",
+      "category": "同步與匯入",
+      "expected_documents": [
+        "operator_csv_errors"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "92901233-6966-5e87-8d36-a44d0e85fa8c",
+          "document_id": "operator_csv_errors",
+          "version": "1.1",
+          "section": "編碼與必要識別",
+          "score": 0.7366779,
+          "cosine_distance": 0.2633221,
+          "band": "reference_only"
+        },
+        {
+          "id": "dd59a965-1164-559b-abc8-6069b1ca8dea",
+          "document_id": "operator_csv_errors",
+          "version": "1.1",
+          "section": "編碼與必要識別",
+          "score": 0.66925794,
+          "cosine_distance": 0.33074205999999995,
+          "band": "reference_only"
+        },
+        {
+          "id": "e548fef2-1c80-524f-a31c-2f61c11a35c4",
+          "document_id": "operator_csv_errors",
+          "version": "1.1",
+          "section": "數量金額與時間",
+          "score": 0.6559498,
+          "cosine_distance": 0.3440502,
+          "band": "reference_only"
+        },
+        {
+          "id": "fd62b748-6abe-536d-8867-c739ea9c8675",
+          "document_id": "operator_csv_errors",
+          "version": "1.1",
+          "section": "數量金額與時間",
+          "score": 0.63400024,
+          "cosine_distance": 0.36599976,
+          "band": "reference_only"
+        },
+        {
+          "id": "8653b5e5-9b27-5b61-9332-92a580b3db2d",
+          "document_id": "operator_csv",
+          "version": "1.1",
+          "section": "模擬CSV的必要欄位與限制",
+          "score": 0.5905117,
+          "cosine_distance": 0.4094883,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.2823,
+          "embedding": 1.3172,
+          "qdrant": 0.1923,
+          "total": 1.6497
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "expanded_csv-errors_2",
+      "question": "匯入說缺欄位",
+      "knowledge_scope": "operator",
+      "category": "同步與匯入",
+      "expected_documents": [
+        "operator_csv_errors"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "e04cee68-f311-5e4c-93dd-030e25be804a",
+          "document_id": "operator_csv",
+          "version": "1.1",
+          "section": "模擬CSV的必要欄位與限制",
+          "score": 0.6518276,
+          "cosine_distance": 0.34817240000000005,
+          "band": "reference_only"
+        },
+        {
+          "id": "dd59a965-1164-559b-abc8-6069b1ca8dea",
+          "document_id": "operator_csv_errors",
+          "version": "1.1",
+          "section": "編碼與必要識別",
+          "score": 0.63835466,
+          "cosine_distance": 0.36164534000000004,
+          "band": "reference_only"
+        },
+        {
+          "id": "92901233-6966-5e87-8d36-a44d0e85fa8c",
+          "document_id": "operator_csv_errors",
+          "version": "1.1",
+          "section": "編碼與必要識別",
+          "score": 0.63095033,
+          "cosine_distance": 0.36904967,
+          "band": "reference_only"
+        },
+        {
+          "id": "fd62b748-6abe-536d-8867-c739ea9c8675",
+          "document_id": "operator_csv_errors",
+          "version": "1.1",
+          "section": "數量金額與時間",
+          "score": 0.6274335,
+          "cosine_distance": 0.3725665,
+          "band": "reference_only"
+        },
+        {
+          "id": "8653b5e5-9b27-5b61-9332-92a580b3db2d",
+          "document_id": "operator_csv",
+          "version": "1.1",
+          "section": "模擬CSV的必要欄位與限制",
+          "score": 0.62165993,
+          "cosine_distance": 0.37834007000000003,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.3046,
+          "embedding": 0.9064,
+          "qdrant": 0.2696,
+          "total": 1.2541
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "expanded_duplicates-packages_1",
+      "question": "DEMO002為什麼有兩列",
+      "knowledge_scope": "operator",
+      "category": "同步與匯入",
+      "expected_documents": [
+        "operator_duplicates_packages"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "5e35fb29-7ec9-58f8-90e5-258cd931990a",
+          "document_id": "operator_duplicates_packages",
+          "version": "1.1",
+          "section": "分包安排與查詢",
+          "score": 0.6406959,
+          "cosine_distance": 0.3593041,
+          "band": "reference_only"
+        },
+        {
+          "id": "4ee99d17-2c58-5ea4-804c-aa7369a04906",
+          "document_id": "operator_duplicates_packages",
+          "version": "1.1",
+          "section": "辨認重複與拆包",
+          "score": 0.57036644,
+          "cosine_distance": 0.42963355999999997,
+          "band": "reference_only"
+        },
+        {
+          "id": "4659a0cf-5817-583a-ba8a-18b23b2cb88e",
+          "document_id": "operator_duplicates_packages",
+          "version": "1.1",
+          "section": "辨認重複與拆包",
+          "score": 0.558403,
+          "cosine_distance": 0.441597,
+          "band": "reference_only"
+        },
+        {
+          "id": "29b74da4-8860-5599-a5f1-f4b23d1b9e33",
+          "document_id": "operator_sync_reconcile",
+          "version": "1.1",
+          "section": "核對目前來源同步",
+          "score": 0.5571484,
+          "cosine_distance": 0.4428516,
+          "band": "reference_only"
+        },
+        {
+          "id": "be9841d1-1556-526e-b12f-f4254c9b05c1",
+          "document_id": "operator_quickstart",
+          "version": "1.1",
+          "section": "從範例開始",
+          "score": 0.5524113,
+          "cosine_distance": 0.44758869999999995,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.344,
+          "embedding": 1.1746,
+          "qdrant": 0.266,
+          "total": 1.5569
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "expanded_duplicates-packages_2",
+      "question": "同一張訂單兩包怎麼處理",
+      "knowledge_scope": "operator",
+      "category": "同步與匯入",
+      "expected_documents": [
+        "operator_duplicates_packages"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "8b0ce173-fac8-5f37-bafb-1e693c4151ae",
+          "document_id": "operator_duplicates_packages",
+          "version": "1.1",
+          "section": "分包安排與查詢",
+          "score": 0.7236614,
+          "cosine_distance": 0.2763386,
+          "band": "reference_only"
+        },
+        {
+          "id": "4659a0cf-5817-583a-ba8a-18b23b2cb88e",
+          "document_id": "operator_duplicates_packages",
+          "version": "1.1",
+          "section": "辨認重複與拆包",
+          "score": 0.71940637,
+          "cosine_distance": 0.28059363000000004,
+          "band": "reference_only"
+        },
+        {
+          "id": "5e35fb29-7ec9-58f8-90e5-258cd931990a",
+          "document_id": "operator_duplicates_packages",
+          "version": "1.1",
+          "section": "分包安排與查詢",
+          "score": 0.7096095,
+          "cosine_distance": 0.2903905,
+          "band": "reference_only"
+        },
+        {
+          "id": "4ee99d17-2c58-5ea4-804c-aa7369a04906",
+          "document_id": "operator_duplicates_packages",
+          "version": "1.1",
+          "section": "辨認重複與拆包",
+          "score": 0.70560944,
+          "cosine_distance": 0.29439055999999997,
+          "band": "reference_only"
+        },
+        {
+          "id": "23c05ba3-9450-56c1-910a-d363f88346db",
+          "document_id": "operator_selection",
+          "version": "1.1",
+          "section": "勾選包裹後怎麼安排出貨",
+          "score": 0.64361066,
+          "cosine_distance": 0.35638934,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.5428,
+          "embedding": 1.3322,
+          "qdrant": 0.2526,
+          "total": 1.9131
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "expanded_selection-safety_1",
+      "question": "換篩選後已選怎麼還在",
+      "knowledge_scope": "operator",
+      "category": "篩選與出貨",
+      "expected_documents": [
+        "operator_selection_safety"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "99030549-a64f-5d9f-af09-2c22f2aa3457",
+          "document_id": "operator_selection_safety",
+          "version": "1.1",
+          "section": "篩選不等於取消選取",
+          "score": 0.72951245,
+          "cosine_distance": 0.27048755,
+          "band": "reference_only"
+        },
+        {
+          "id": "3611fd90-8529-5c27-a1ad-0966a2cca815",
+          "document_id": "operator_selection_safety",
+          "version": "1.1",
+          "section": "篩選不等於取消選取",
+          "score": 0.6759458,
+          "cosine_distance": 0.32405419999999996,
+          "band": "reference_only"
+        },
+        {
+          "id": "bf26cdfd-5abd-5be6-ba0b-2dd3bf0be2d8",
+          "document_id": "operator_selection_safety",
+          "version": "1.1",
+          "section": "狀態變動與批次限制",
+          "score": 0.6575059,
+          "cosine_distance": 0.3424941,
+          "band": "reference_only"
+        },
+        {
+          "id": "d5001c7f-e211-58a9-adda-af81ad4c54f0",
+          "document_id": "operator_selection_safety",
+          "version": "1.1",
+          "section": "狀態變動與批次限制",
+          "score": 0.62205017,
+          "cosine_distance": 0.37794983000000004,
+          "band": "reference_only"
+        },
+        {
+          "id": "60fbc53b-e3e5-5549-902b-fb190b6a5745",
+          "document_id": "operator_pagination",
+          "version": "1.3",
+          "section": "捲動與切換工作來源如何處理勾選",
+          "score": 0.6007128,
+          "cosine_distance": 0.39928719999999995,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.7943,
+          "embedding": 1.2717,
+          "qdrant": 0.6661,
+          "total": 2.0982
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "expanded_selection-safety_2",
+      "question": "為什麼沒勾這頁也顯示已選",
+      "knowledge_scope": "operator",
+      "category": "篩選與出貨",
+      "expected_documents": [
+        "operator_selection_safety"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "99030549-a64f-5d9f-af09-2c22f2aa3457",
+          "document_id": "operator_selection_safety",
+          "version": "1.1",
+          "section": "篩選不等於取消選取",
+          "score": 0.6768437,
+          "cosine_distance": 0.32315629999999995,
+          "band": "reference_only"
+        },
+        {
+          "id": "3611fd90-8529-5c27-a1ad-0966a2cca815",
+          "document_id": "operator_selection_safety",
+          "version": "1.1",
+          "section": "篩選不等於取消選取",
+          "score": 0.6684094,
+          "cosine_distance": 0.33159059999999996,
+          "band": "reference_only"
+        },
+        {
+          "id": "bf26cdfd-5abd-5be6-ba0b-2dd3bf0be2d8",
+          "document_id": "operator_selection_safety",
+          "version": "1.1",
+          "section": "狀態變動與批次限制",
+          "score": 0.6513177,
+          "cosine_distance": 0.3486823,
+          "band": "reference_only"
+        },
+        {
+          "id": "60fbc53b-e3e5-5549-902b-fb190b6a5745",
+          "document_id": "operator_pagination",
+          "version": "1.3",
+          "section": "捲動與切換工作來源如何處理勾選",
+          "score": 0.620354,
+          "cosine_distance": 0.37964600000000004,
+          "band": "reference_only"
+        },
+        {
+          "id": "d5001c7f-e211-58a9-adda-af81ad4c54f0",
+          "document_id": "operator_selection_safety",
+          "version": "1.1",
+          "section": "狀態變動與批次限制",
+          "score": 0.61069196,
+          "cosine_distance": 0.38930803999999997,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.476,
+          "embedding": 2.5895,
+          "qdrant": 0.4025,
+          "total": 3.1031
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "expanded_check-results_1",
+      "question": "出貨檢查可出貨是已出貨嗎",
+      "knowledge_scope": "operator",
+      "category": "篩選與出貨",
+      "expected_documents": [
+        "operator_check_results"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "answered",
+      "reason": "同流程必要步驟核對完整；僅使用本次命中的現行原文",
+      "backend": "qdrant",
+      "model_status": "validated",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "4affd80f-eeb3-527d-a90b-c2c83a472e53",
+          "document_id": "operator_check_results",
+          "version": "1.0",
+          "section": "檢查不會出貨",
+          "score": 0.77415407,
+          "cosine_distance": 0.22584592999999997,
+          "band": "answer_candidate"
+        },
+        {
+          "id": "a0b1bd5c-2880-5c2d-8b9d-3af480c824cf",
+          "document_id": "operator_check_results",
+          "version": "1.0",
+          "section": "檢查不會出貨",
+          "score": 0.7435447,
+          "cosine_distance": 0.25645530000000005,
+          "band": "reference_only"
+        },
+        {
+          "id": "496d4920-09f0-55d0-90d2-6903735df058",
+          "document_id": "operator_check_results",
+          "version": "1.0",
+          "section": "略過原因與後續",
+          "score": 0.73432255,
+          "cosine_distance": 0.26567745,
+          "band": "reference_only"
+        },
+        {
+          "id": "4e3a1aac-0c68-5c19-9c3c-789c973eaca8",
+          "document_id": "operator_check_results",
+          "version": "1.0",
+          "section": "略過原因與後續",
+          "score": 0.71618223,
+          "cosine_distance": 0.28381776999999997,
+          "band": "reference_only"
+        },
+        {
+          "id": "1cff7ef0-a9d1-536e-86e8-47b1e17b4ef0",
+          "document_id": "operator_jobs",
+          "version": "1.0",
+          "section": "出貨檢查與補抓寄件單",
+          "score": 0.6973686,
+          "cosine_distance": 0.3026314,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [
+        "operator_check_results"
+      ],
+      "display_answer": "1. 在目前來源開啟「更多」，按「出貨檢查」會檢視該來源包裹。READY_TO_SHIP列為「可模擬出貨」，其他狀態列為略過原因；這不是已執行出貨的成功證明。\n\n2. 檢查只保存報表與LOG，不修改來源狀態、不建立安排、不新增交寄或收件時間。核對無誤後仍須由人員勾選，進確認畫面後才執行安排出貨。",
+      "evidence": [
+        {
+          "document_id": "operator_check_results",
+          "version": "1.0",
+          "section": "檢查不會出貨",
+          "text": "1. 在目前來源開啟「更多」，按「出貨檢查」會檢視該來源包裹。READY_TO_SHIP列為「可模擬出貨」，其他狀態列為略過原因；這不是已執行出貨的成功證明。"
+        },
+        {
+          "document_id": "operator_check_results",
+          "version": "1.0",
+          "section": "檢查不會出貨",
+          "text": "2. 檢查只保存報表與LOG，不修改來源狀態、不建立安排、不新增交寄或收件時間。核對無誤後仍須由人員勾選，進確認畫面後才執行安排出貨。"
+        }
+      ],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.1919,
+          "embedding": 2.3071,
+          "qdrant": 0.1423,
+          "model": 3.3927,
+          "total": 5.9358
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "expanded_check-results_2",
+      "question": "檢查為何略過訂單",
+      "knowledge_scope": "operator",
+      "category": "篩選與出貨",
+      "expected_documents": [
+        "operator_check_results"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "496d4920-09f0-55d0-90d2-6903735df058",
+          "document_id": "operator_check_results",
+          "version": "1.0",
+          "section": "略過原因與後續",
+          "score": 0.73349047,
+          "cosine_distance": 0.26650953,
+          "band": "reference_only"
+        },
+        {
+          "id": "4affd80f-eeb3-527d-a90b-c2c83a472e53",
+          "document_id": "operator_check_results",
+          "version": "1.0",
+          "section": "檢查不會出貨",
+          "score": 0.71471053,
+          "cosine_distance": 0.28528947000000004,
+          "band": "reference_only"
+        },
+        {
+          "id": "4e3a1aac-0c68-5c19-9c3c-789c973eaca8",
+          "document_id": "operator_check_results",
+          "version": "1.0",
+          "section": "略過原因與後續",
+          "score": 0.7137296,
+          "cosine_distance": 0.28627040000000004,
+          "band": "reference_only"
+        },
+        {
+          "id": "86007af8-04f8-55a3-a432-2ac00681fc57",
+          "document_id": "operator_sync_reconcile",
+          "version": "1.1",
+          "section": "更新後為何沒有重新出貨",
+          "score": 0.6853156,
+          "cosine_distance": 0.3146844,
+          "band": "reference_only"
+        },
+        {
+          "id": "a0b1bd5c-2880-5c2d-8b9d-3af480c824cf",
+          "document_id": "operator_check_results",
+          "version": "1.0",
+          "section": "檢查不會出貨",
+          "score": 0.6817575,
+          "cosine_distance": 0.3182425,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.5336,
+          "embedding": 1.3599,
+          "qdrant": 0.4745,
+          "total": 1.9199
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "expanded_confirmation-errors_1",
+      "question": "確認失敗可以重按嗎",
+      "knowledge_scope": "operator",
+      "category": "篩選與出貨",
+      "expected_documents": [
+        "operator_confirmation_errors"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "answered",
+      "reason": "同流程必要步驟核對完整；僅使用本次命中的現行原文",
+      "backend": "qdrant",
+      "model_status": "validated",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "9dd6c812-fb8c-5878-9fc6-ffaaaa03e2fa",
+          "document_id": "operator_confirmation_errors",
+          "version": "1.1",
+          "section": "確認失敗、結果不明與防重送的完整流程",
+          "score": 0.7564158,
+          "cosine_distance": 0.24358420000000003,
+          "band": "answer_candidate"
+        },
+        {
+          "id": "3851704a-f513-550f-bd6e-387989e796f1",
+          "document_id": "operator_confirmation_errors",
+          "version": "1.1",
+          "section": "確認失敗、結果不明與防重送的完整流程",
+          "score": 0.7422874,
+          "cosine_distance": 0.25771259999999996,
+          "band": "reference_only"
+        },
+        {
+          "id": "94324545-7b50-5096-bb39-72ecfd1fe7df",
+          "document_id": "operator_confirmation_errors",
+          "version": "1.1",
+          "section": "確認失敗、結果不明與防重送的完整流程",
+          "score": 0.73040766,
+          "cosine_distance": 0.26959234,
+          "band": "reference_only"
+        },
+        {
+          "id": "d06daf1b-af20-57a0-b928-5fe4af8aec1e",
+          "document_id": "operator_confirmation_errors",
+          "version": "1.1",
+          "section": "確認失敗、結果不明與防重送的完整流程",
+          "score": 0.727754,
+          "cosine_distance": 0.272246,
+          "band": "reference_only"
+        },
+        {
+          "id": "067f7867-0c34-5e5c-9eaa-dde1708a86c0",
+          "document_id": "operator_retry",
+          "version": "1.1",
+          "section": "連線中斷或同步失敗怎麼辦",
+          "score": 0.63093853,
+          "cosine_distance": 0.36906147,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [
+        "operator_confirmation_errors"
+      ],
+      "display_answer": "1. 確認按鈕使用四欄包裹識別並在交易中重讀有效狀態。已安排、已取消、不存在、重複鍵或跨來源會拒絕整批；成功安排獨立保存，後續同步不會清掉本機安排事實。\n\n2. 若回報已不是待安排，先返回清單並同步查核，不要直接改訂單狀態或再送相同批次。PROCESSED只代表安排，不能因物流尚未收件就再安排一次。\n\n3. 頁面或網路中斷只表示你沒看到結果，不能推論出貨失敗。恢復後先查看目前來源的有效狀態與作業中心是否已有安排出貨紀錄，再決定下一步。\n\n4. 本版不串正式出貨API，也不實作外部平台冪等重試；不能把模擬防重送當成正式平台重試保證。無法核對結果時保留LOG交維護人員確認，不讓聊天代按確認。",
+      "evidence": [
+        {
+          "document_id": "operator_confirmation_errors",
+          "version": "1.1",
+          "section": "確認失敗、結果不明與防重送的完整流程",
+          "text": "1. 確認按鈕使用四欄包裹識別並在交易中重讀有效狀態。已安排、已取消、不存在、重複鍵或跨來源會拒絕整批；成功安排獨立保存，後續同步不會清掉本機安排事實。"
+        },
+        {
+          "document_id": "operator_confirmation_errors",
+          "version": "1.1",
+          "section": "確認失敗、結果不明與防重送的完整流程",
+          "text": "2. 若回報已不是待安排，先返回清單並同步查核，不要直接改訂單狀態或再送相同批次。PROCESSED只代表安排，不能因物流尚未收件就再安排一次。"
+        },
+        {
+          "document_id": "operator_confirmation_errors",
+          "version": "1.1",
+          "section": "確認失敗、結果不明與防重送的完整流程",
+          "text": "3. 頁面或網路中斷只表示你沒看到結果，不能推論出貨失敗。恢復後先查看目前來源的有效狀態與作業中心是否已有安排出貨紀錄，再決定下一步。"
+        },
+        {
+          "document_id": "operator_confirmation_errors",
+          "version": "1.1",
+          "section": "確認失敗、結果不明與防重送的完整流程",
+          "text": "4. 本版不串正式出貨API，也不實作外部平台冪等重試；不能把模擬防重送當成正式平台重試保證。無法核對結果時保留LOG交維護人員確認，不讓聊天代按確認。"
+        }
+      ],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.4653,
+          "embedding": 1.3791,
+          "qdrant": 0.4057,
+          "model": 1.3749,
+          "total": 3.2677
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "expanded_confirmation-errors_2",
+      "question": "結果不明怎麼確認",
+      "knowledge_scope": "operator",
+      "category": "篩選與出貨",
+      "expected_documents": [
+        "operator_confirmation_errors"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "94324545-7b50-5096-bb39-72ecfd1fe7df",
+          "document_id": "operator_confirmation_errors",
+          "version": "1.1",
+          "section": "確認失敗、結果不明與防重送的完整流程",
+          "score": 0.701567,
+          "cosine_distance": 0.29843299999999995,
+          "band": "reference_only"
+        },
+        {
+          "id": "d06daf1b-af20-57a0-b928-5fe4af8aec1e",
+          "document_id": "operator_confirmation_errors",
+          "version": "1.1",
+          "section": "確認失敗、結果不明與防重送的完整流程",
+          "score": 0.6984416,
+          "cosine_distance": 0.3015584,
+          "band": "reference_only"
+        },
+        {
+          "id": "9dd6c812-fb8c-5878-9fc6-ffaaaa03e2fa",
+          "document_id": "operator_confirmation_errors",
+          "version": "1.1",
+          "section": "確認失敗、結果不明與防重送的完整流程",
+          "score": 0.6895156,
+          "cosine_distance": 0.3104844,
+          "band": "reference_only"
+        },
+        {
+          "id": "3851704a-f513-550f-bd6e-387989e796f1",
+          "document_id": "operator_confirmation_errors",
+          "version": "1.1",
+          "section": "確認失敗、結果不明與防重送的完整流程",
+          "score": 0.6794069,
+          "cosine_distance": 0.32059309999999996,
+          "band": "reference_only"
+        },
+        {
+          "id": "067f7867-0c34-5e5c-9eaa-dde1708a86c0",
+          "document_id": "operator_retry",
+          "version": "1.1",
+          "section": "連線中斷或同步失敗怎麼辦",
+          "score": 0.5750387,
+          "cosine_distance": 0.4249613,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.8074,
+          "embedding": 1.7265,
+          "qdrant": 0.4336,
+          "total": 2.5727
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "expanded_document-recovery_1",
+      "question": "已安排卻沒有寄件單",
+      "knowledge_scope": "operator",
+      "category": "寄件單與文件",
+      "expected_documents": [
+        "operator_document_recovery"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": false,
+      "hits": [
+        {
+          "id": "b533bbe4-a89b-56df-9232-31e1a6d27bc7",
+          "document_id": "operator_documents",
+          "version": "1.0",
+          "section": "下載寄件單會再次安排出貨嗎",
+          "score": 0.66055423,
+          "cosine_distance": 0.33944577,
+          "band": "reference_only"
+        },
+        {
+          "id": "45aa423a-a0ec-5573-a924-e4200d59daa4",
+          "document_id": "operator_label_availability",
+          "version": "1.1",
+          "section": "哪種包裹可以下載寄件單",
+          "score": 0.65429926,
+          "cosine_distance": 0.34570073999999995,
+          "band": "reference_only"
+        },
+        {
+          "id": "b76d1863-b87c-5d3f-91ff-d8d15106b55e",
+          "document_id": "operator_label_availability",
+          "version": "1.1",
+          "section": "哪種包裹可以下載寄件單",
+          "score": 0.6431001,
+          "cosine_distance": 0.35689990000000005,
+          "band": "reference_only"
+        },
+        {
+          "id": "7dce426d-2c68-5253-be0f-c16dc6a0c43a",
+          "document_id": "operator_documents",
+          "version": "1.0",
+          "section": "下載寄件單會再次安排出貨嗎",
+          "score": 0.6383486,
+          "cosine_distance": 0.36165139999999996,
+          "band": "reference_only"
+        },
+        {
+          "id": "d1ffd237-5184-5dc8-a9b6-081c7305c3df",
+          "document_id": "operator_documents",
+          "version": "1.0",
+          "section": "HTML列印與取消後的示範文件",
+          "score": 0.61169004,
+          "cosine_distance": 0.38830995999999995,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.4247,
+          "embedding": 3.0461,
+          "qdrant": 0.2977,
+          "total": 3.5206
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "expanded_document-recovery_2",
+      "question": "補抓文件後可以交寄嗎",
+      "knowledge_scope": "operator",
+      "category": "寄件單與文件",
+      "expected_documents": [
+        "operator_document_recovery"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "answered",
+      "reason": "同流程必要步驟核對完整；僅使用本次命中的現行原文",
+      "backend": "qdrant",
+      "model_status": "validated",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "1a04b274-6f81-5c61-85fd-2cb08ee8cf8e",
+          "document_id": "operator_document_recovery",
+          "version": "1.1",
+          "section": "補抓文件、取消與實際交寄的完整限制",
+          "score": 0.76584363,
+          "cosine_distance": 0.23415637,
+          "band": "answer_candidate"
+        },
+        {
+          "id": "f30762ac-92c9-58d1-9dcd-48560ee5fce6",
+          "document_id": "operator_document_recovery",
+          "version": "1.1",
+          "section": "補抓文件、取消與實際交寄的完整限制",
+          "score": 0.76028895,
+          "cosine_distance": 0.23971105000000004,
+          "band": "answer_candidate"
+        },
+        {
+          "id": "bedf7f14-fe16-5e56-a65c-99096659fcd2",
+          "document_id": "operator_document_recovery",
+          "version": "1.1",
+          "section": "補抓文件、取消與實際交寄的完整限制",
+          "score": 0.753178,
+          "cosine_distance": 0.24682199999999999,
+          "band": "answer_candidate"
+        },
+        {
+          "id": "fc8c22c1-c7f3-5ed4-ae57-0280ab4dd0a3",
+          "document_id": "operator_document_recovery",
+          "version": "1.1",
+          "section": "補抓文件、取消與實際交寄的完整限制",
+          "score": 0.7472379,
+          "cosine_distance": 0.2527621,
+          "band": "reference_only"
+        },
+        {
+          "id": "c16faef2-7b1f-5968-9dac-8ea76258cd34",
+          "document_id": "operator_jobs",
+          "version": "1.0",
+          "section": "出貨檢查與補抓寄件單",
+          "score": 0.73206246,
+          "cosine_distance": 0.26793754000000003,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [
+        "operator_document_recovery"
+      ],
+      "display_answer": "1. 先到「包裹與寄件單」收合區確認正確來源及包裹。已安排、運送中或已完成但缺文件識別時，可在「更多」按「補抓寄件單」建立本機DEMO文件資料；不要為了拿文件再次出貨。\n\n2. 補抓紀錄可在作業中心查看，重複補抓不多建同包文件。它不改來源狀態、不清安排紀錄、不新增物流交接；本版沒有呼叫平台PDF API。\n\n3. 最新來源為已取消時停用文件下載，補抓也不重新開放。之前下載到電腦的檔案不會自動刪掉，但不可據此認為包裹仍可出貨；應以最新狀態為準。\n\n4. 本網站文件為HTML且醒目標示DEMO、非官方，沒有真實收件資料與正式條碼，不可實際交寄。可用瀏覽器開啟或列印供展示，不能把列印成功當成物流已收件。",
+      "evidence": [
+        {
+          "document_id": "operator_document_recovery",
+          "version": "1.1",
+          "section": "補抓文件、取消與實際交寄的完整限制",
+          "text": "1. 先到「包裹與寄件單」收合區確認正確來源及包裹。已安排、運送中或已完成但缺文件識別時，可在「更多」按「補抓寄件單」建立本機DEMO文件資料；不要為了拿文件再次出貨。"
+        },
+        {
+          "document_id": "operator_document_recovery",
+          "version": "1.1",
+          "section": "補抓文件、取消與實際交寄的完整限制",
+          "text": "2. 補抓紀錄可在作業中心查看，重複補抓不多建同包文件。它不改來源狀態、不清安排紀錄、不新增物流交接；本版沒有呼叫平台PDF API。"
+        },
+        {
+          "document_id": "operator_document_recovery",
+          "version": "1.1",
+          "section": "補抓文件、取消與實際交寄的完整限制",
+          "text": "3. 最新來源為已取消時停用文件下載，補抓也不重新開放。之前下載到電腦的檔案不會自動刪掉，但不可據此認為包裹仍可出貨；應以最新狀態為準。"
+        },
+        {
+          "document_id": "operator_document_recovery",
+          "version": "1.1",
+          "section": "補抓文件、取消與實際交寄的完整限制",
+          "text": "4. 本網站文件為HTML且醒目標示DEMO、非官方，沒有真實收件資料與正式條碼，不可實際交寄。可用瀏覽器開啟或列印供展示，不能把列印成功當成物流已收件。"
+        }
+      ],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.4751,
+          "embedding": 1.647,
+          "qdrant": 0.2906,
+          "model": 1.3646,
+          "total": 3.5224
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "expanded_report-types_1",
+      "question": "三種報表怎麼分",
+      "knowledge_scope": "operator",
+      "category": "報表與LOG",
+      "expected_documents": [
+        "operator_report_types"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "c9bcd217-a298-5486-a911-81776072d1a2",
+          "document_id": "operator_report_types",
+          "version": "1.0",
+          "section": "當前清單與逐次報表",
+          "score": 0.6320981,
+          "cosine_distance": 0.3679019,
+          "band": "reference_only"
+        },
+        {
+          "id": "60081fbe-a122-5848-9dea-9643cdc7bd1e",
+          "document_id": "operator_report_types",
+          "version": "1.0",
+          "section": "日報與件數核對",
+          "score": 0.6277635,
+          "cosine_distance": 0.37223649999999997,
+          "band": "reference_only"
+        },
+        {
+          "id": "d27f38fd-ede0-55e7-9677-0c8653cbca27",
+          "document_id": "operator_report_types",
+          "version": "1.0",
+          "section": "當前清單與逐次報表",
+          "score": 0.62633365,
+          "cosine_distance": 0.37366635000000004,
+          "band": "reference_only"
+        },
+        {
+          "id": "d305d122-5c06-5cd7-b594-9e1d2f8f45e8",
+          "document_id": "operator_report_types",
+          "version": "1.0",
+          "section": "日報與件數核對",
+          "score": 0.62019813,
+          "cosine_distance": 0.37980187,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.2001,
+          "embedding": 0.7736,
+          "qdrant": 0.1461,
+          "total": 1.011
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "expanded_report-types_2",
+      "question": "哪個報表是現在的狀態",
+      "knowledge_scope": "operator",
+      "category": "報表與LOG",
+      "expected_documents": [
+        "operator_report_types"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "c9bcd217-a298-5486-a911-81776072d1a2",
+          "document_id": "operator_report_types",
+          "version": "1.0",
+          "section": "當前清單與逐次報表",
+          "score": 0.65961313,
+          "cosine_distance": 0.34038687,
+          "band": "reference_only"
+        },
+        {
+          "id": "d27f38fd-ede0-55e7-9677-0c8653cbca27",
+          "document_id": "operator_report_types",
+          "version": "1.0",
+          "section": "當前清單與逐次報表",
+          "score": 0.6303078,
+          "cosine_distance": 0.3696922,
+          "band": "reference_only"
+        },
+        {
+          "id": "d305d122-5c06-5cd7-b594-9e1d2f8f45e8",
+          "document_id": "operator_report_types",
+          "version": "1.0",
+          "section": "日報與件數核對",
+          "score": 0.6157669,
+          "cosine_distance": 0.3842331,
+          "band": "reference_only"
+        },
+        {
+          "id": "60081fbe-a122-5848-9dea-9643cdc7bd1e",
+          "document_id": "operator_report_types",
+          "version": "1.0",
+          "section": "日報與件數核對",
+          "score": 0.5854249,
+          "cosine_distance": 0.4145751,
+          "band": "reference_only"
+        },
+        {
+          "id": "64e24f49-6c21-5cea-84de-616799073ef2",
+          "document_id": "operator_report",
+          "version": "1.2",
+          "section": "目前已安排與當日安排出貨為何不同",
+          "score": 0.56974334,
+          "cosine_distance": 0.43025665999999996,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.3035,
+          "embedding": 3.0877,
+          "qdrant": 0.2357,
+          "total": 3.4432
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "expanded_log-reading_1",
+      "question": "LOG裡的job_id是什麼",
+      "knowledge_scope": "operator",
+      "category": "報表與LOG",
+      "expected_documents": [
+        "operator_log_reading"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "b56e7bc8-7389-5720-9cf7-774b48b64dc2",
+          "document_id": "operator_log_reading",
+          "version": "1.1",
+          "section": "查看與保存LOG",
+          "score": 0.7223047,
+          "cosine_distance": 0.2776953,
+          "band": "reference_only"
+        },
+        {
+          "id": "fec5cacc-70bd-5de7-a809-2fa4060f1da3",
+          "document_id": "operator_log_reading",
+          "version": "1.1",
+          "section": "查看與保存LOG",
+          "score": 0.67355865,
+          "cosine_distance": 0.32644134999999996,
+          "band": "reference_only"
+        },
+        {
+          "id": "e5715ef8-2771-5efe-9faf-7cf207e6edcc",
+          "document_id": "operator_log_reading",
+          "version": "1.1",
+          "section": "重複紀錄與匯入",
+          "score": 0.6518791,
+          "cosine_distance": 0.34812089999999996,
+          "band": "reference_only"
+        },
+        {
+          "id": "2c3a2bda-3855-5f5a-8bbc-330a02d17de2",
+          "document_id": "operator_log_reading",
+          "version": "1.1",
+          "section": "重複紀錄與匯入",
+          "score": 0.6236,
+          "cosine_distance": 0.37639999999999996,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.5128,
+          "embedding": 2.4504,
+          "qdrant": 0.4816,
+          "total": 3.0055
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "expanded_log-reading_2",
+      "question": "新增範例怎麼有很多LOG",
+      "knowledge_scope": "operator",
+      "category": "報表與LOG",
+      "expected_documents": [
+        "operator_log_reading"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "e5715ef8-2771-5efe-9faf-7cf207e6edcc",
+          "document_id": "operator_log_reading",
+          "version": "1.1",
+          "section": "重複紀錄與匯入",
+          "score": 0.62855107,
+          "cosine_distance": 0.37144893,
+          "band": "reference_only"
+        },
+        {
+          "id": "b56e7bc8-7389-5720-9cf7-774b48b64dc2",
+          "document_id": "operator_log_reading",
+          "version": "1.1",
+          "section": "查看與保存LOG",
+          "score": 0.6110477,
+          "cosine_distance": 0.38895230000000003,
+          "band": "reference_only"
+        },
+        {
+          "id": "2c3a2bda-3855-5f5a-8bbc-330a02d17de2",
+          "document_id": "operator_log_reading",
+          "version": "1.1",
+          "section": "重複紀錄與匯入",
+          "score": 0.60938835,
+          "cosine_distance": 0.39061165,
+          "band": "reference_only"
+        },
+        {
+          "id": "4659a0cf-5817-583a-ba8a-18b23b2cb88e",
+          "document_id": "operator_duplicates_packages",
+          "version": "1.1",
+          "section": "辨認重複與拆包",
+          "score": 0.5826218,
+          "cosine_distance": 0.41737820000000003,
+          "band": "reference_only"
+        },
+        {
+          "id": "fec5cacc-70bd-5de7-a809-2fa4060f1da3",
+          "document_id": "operator_log_reading",
+          "version": "1.1",
+          "section": "查看與保存LOG",
+          "score": 0.5807723,
+          "cosine_distance": 0.4192277,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.5819,
+          "embedding": 2.1969,
+          "qdrant": 0.4774,
+          "total": 2.8061
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "expanded_daily-freshness_1",
+      "question": "日報說資料尚未更新",
+      "knowledge_scope": "operator",
+      "category": "報表與LOG",
+      "expected_documents": [
+        "operator_daily_freshness"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "7ca689c3-6020-507f-af65-dfa852590435",
+          "document_id": "operator_daily_freshness",
+          "version": "1.1",
+          "section": "資料變更後重產日報",
+          "score": 0.6792619,
+          "cosine_distance": 0.3207381,
+          "band": "reference_only"
+        },
+        {
+          "id": "b9cd97d1-3a80-5696-a170-970916918c04",
+          "document_id": "operator_daily_freshness",
+          "version": "1.1",
+          "section": "零筆與排程界線",
+          "score": 0.64676124,
+          "cosine_distance": 0.35323876,
+          "band": "reference_only"
+        },
+        {
+          "id": "199e901d-48cc-5503-9c32-fcec02930898",
+          "document_id": "operator_daily_freshness",
+          "version": "1.1",
+          "section": "資料變更後重產日報",
+          "score": 0.6429428,
+          "cosine_distance": 0.35705719999999996,
+          "band": "reference_only"
+        },
+        {
+          "id": "9e83759d-8333-538c-86fb-16946d149ce0",
+          "document_id": "operator_daily_freshness",
+          "version": "1.1",
+          "section": "零筆與排程界線",
+          "score": 0.59954226,
+          "cosine_distance": 0.40045774,
+          "band": "reference_only"
+        },
+        {
+          "id": "86007af8-04f8-55a3-a432-2ac00681fc57",
+          "document_id": "operator_sync_reconcile",
+          "version": "1.1",
+          "section": "更新後為何沒有重新出貨",
+          "score": 0.58193016,
+          "cosine_distance": 0.41806984,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.3255,
+          "embedding": 1.8437,
+          "qdrant": 0.2208,
+          "total": 2.2244
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "expanded_daily-freshness_2",
+      "question": "零筆日報是不是壞了",
+      "knowledge_scope": "operator",
+      "category": "報表與LOG",
+      "expected_documents": [
+        "operator_daily_freshness"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "9e83759d-8333-538c-86fb-16946d149ce0",
+          "document_id": "operator_daily_freshness",
+          "version": "1.1",
+          "section": "零筆與排程界線",
+          "score": 0.6970531,
+          "cosine_distance": 0.3029469,
+          "band": "reference_only"
+        },
+        {
+          "id": "199e901d-48cc-5503-9c32-fcec02930898",
+          "document_id": "operator_daily_freshness",
+          "version": "1.1",
+          "section": "資料變更後重產日報",
+          "score": 0.6702493,
+          "cosine_distance": 0.32975069999999995,
+          "band": "reference_only"
+        },
+        {
+          "id": "7ca689c3-6020-507f-af65-dfa852590435",
+          "document_id": "operator_daily_freshness",
+          "version": "1.1",
+          "section": "資料變更後重產日報",
+          "score": 0.66725063,
+          "cosine_distance": 0.33274937000000004,
+          "band": "reference_only"
+        },
+        {
+          "id": "b9cd97d1-3a80-5696-a170-970916918c04",
+          "document_id": "operator_daily_freshness",
+          "version": "1.1",
+          "section": "零筆與排程界線",
+          "score": 0.6604098,
+          "cosine_distance": 0.33959019999999995,
+          "band": "reference_only"
+        },
+        {
+          "id": "dec73797-ba32-5a32-823a-5f09fba4b381",
+          "document_id": "operator_n8n",
+          "version": "1.1",
+          "section": "如何選日報模式及處理零筆逾時",
+          "score": 0.6329503,
+          "cosine_distance": 0.36704970000000003,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.2526,
+          "embedding": 1.3881,
+          "qdrant": 0.1937,
+          "total": 1.6693
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "expanded_n8n-failures_1",
+      "question": "n8n連不上怎麼辦",
+      "knowledge_scope": "operator",
+      "category": "問答與服務",
+      "expected_documents": [
+        "operator_n8n_failures"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "51cef8df-e198-5dde-baf9-8077c6062d9e",
+          "document_id": "operator_n8n_failures",
+          "version": "1.0",
+          "section": "服務錯誤先核對模式",
+          "score": 0.67617476,
+          "cosine_distance": 0.32382524,
+          "band": "reference_only"
+        },
+        {
+          "id": "eda763f0-bc7f-5830-a6bb-60cc0e333491",
+          "document_id": "operator_n8n_failures",
+          "version": "1.0",
+          "section": "服務錯誤先核對模式",
+          "score": 0.67246586,
+          "cosine_distance": 0.32753414000000003,
+          "band": "reference_only"
+        },
+        {
+          "id": "ef031c92-1fe8-5b43-bbe7-e9f66fd211cb",
+          "document_id": "operator_n8n_failures",
+          "version": "1.0",
+          "section": "逾時與不中斷展示",
+          "score": 0.6347921,
+          "cosine_distance": 0.36520790000000003,
+          "band": "reference_only"
+        },
+        {
+          "id": "8bd7a1b3-1f56-5b7d-ae7b-48012e00eeb5",
+          "document_id": "operator_n8n_failures",
+          "version": "1.0",
+          "section": "逾時與不中斷展示",
+          "score": 0.631572,
+          "cosine_distance": 0.368428,
+          "band": "reference_only"
+        },
+        {
+          "id": "90aae7e7-d9a9-5629-a821-f14f3fc7271a",
+          "document_id": "operator_n8n",
+          "version": "1.1",
+          "section": "如何選日報模式及處理零筆逾時",
+          "score": 0.5766916,
+          "cosine_distance": 0.42330840000000003,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.1312,
+          "embedding": 0.73,
+          "qdrant": 0.0991,
+          "total": 0.8985
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "expanded_n8n-failures_2",
+      "question": "日報逾時是否已寄出",
+      "knowledge_scope": "operator",
+      "category": "問答與服務",
+      "expected_documents": [
+        "operator_n8n_failures"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "8bd7a1b3-1f56-5b7d-ae7b-48012e00eeb5",
+          "document_id": "operator_n8n_failures",
+          "version": "1.0",
+          "section": "逾時與不中斷展示",
+          "score": 0.68469596,
+          "cosine_distance": 0.31530404,
+          "band": "reference_only"
+        },
+        {
+          "id": "51cef8df-e198-5dde-baf9-8077c6062d9e",
+          "document_id": "operator_n8n_failures",
+          "version": "1.0",
+          "section": "服務錯誤先核對模式",
+          "score": 0.6519952,
+          "cosine_distance": 0.3480048,
+          "band": "reference_only"
+        },
+        {
+          "id": "dec73797-ba32-5a32-823a-5f09fba4b381",
+          "document_id": "operator_n8n",
+          "version": "1.1",
+          "section": "如何選日報模式及處理零筆逾時",
+          "score": 0.6507611,
+          "cosine_distance": 0.3492389,
+          "band": "reference_only"
+        },
+        {
+          "id": "90aae7e7-d9a9-5629-a821-f14f3fc7271a",
+          "document_id": "operator_n8n",
+          "version": "1.1",
+          "section": "如何選日報模式及處理零筆逾時",
+          "score": 0.6454451,
+          "cosine_distance": 0.3545549,
+          "band": "reference_only"
+        },
+        {
+          "id": "eda763f0-bc7f-5830-a6bb-60cc0e333491",
+          "document_id": "operator_n8n_failures",
+          "version": "1.0",
+          "section": "服務錯誤先核對模式",
+          "score": 0.6423634,
+          "cosine_distance": 0.35763659999999997,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.2411,
+          "embedding": 1.0086,
+          "qdrant": 0.1939,
+          "total": 1.2873
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "expanded_rag-evidence_1",
+      "question": "RAG分數低怎麼辦",
+      "knowledge_scope": "operator",
+      "category": "問答與服務",
+      "expected_documents": [
+        "operator_rag_evidence"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "b5d69524-427c-5d1a-953f-e627455f8fce",
+          "document_id": "operator_rag_evidence",
+          "version": "1.0",
+          "section": "不足衝突與人工確認",
+          "score": 0.6625639,
+          "cosine_distance": 0.3374361,
+          "band": "reference_only"
+        },
+        {
+          "id": "2315376e-e84e-5309-8e38-6540924878ee",
+          "document_id": "operator_rag_evidence",
+          "version": "1.0",
+          "section": "不足衝突與人工確認",
+          "score": 0.6502685,
+          "cosine_distance": 0.3497315,
+          "band": "reference_only"
+        },
+        {
+          "id": "4ed6a2b9-d43b-55e6-9656-9fe8cf18e484",
+          "document_id": "operator_rag_evidence",
+          "version": "1.0",
+          "section": "分數與回答來源",
+          "score": 0.6290519,
+          "cosine_distance": 0.3709481,
+          "band": "reference_only"
+        },
+        {
+          "id": "fd189df1-fd88-59c0-adc4-8b2a2c478cf5",
+          "document_id": "operator_rag_evidence",
+          "version": "1.0",
+          "section": "分數與回答來源",
+          "score": 0.6259228,
+          "cosine_distance": 0.3740772,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.2342,
+          "embedding": 3.4415,
+          "qdrant": 0.1963,
+          "total": 3.7278
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "expanded_rag-evidence_2",
+      "question": "AI回答會直接改訂單嗎",
+      "knowledge_scope": "operator",
+      "category": "問答與服務",
+      "expected_documents": [
+        "operator_rag_evidence"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "4ed6a2b9-d43b-55e6-9656-9fe8cf18e484",
+          "document_id": "operator_rag_evidence",
+          "version": "1.0",
+          "section": "分數與回答來源",
+          "score": 0.64156204,
+          "cosine_distance": 0.35843796000000006,
+          "band": "reference_only"
+        },
+        {
+          "id": "b5d69524-427c-5d1a-953f-e627455f8fce",
+          "document_id": "operator_rag_evidence",
+          "version": "1.0",
+          "section": "不足衝突與人工確認",
+          "score": 0.6254239,
+          "cosine_distance": 0.37457609999999997,
+          "band": "reference_only"
+        },
+        {
+          "id": "2315376e-e84e-5309-8e38-6540924878ee",
+          "document_id": "operator_rag_evidence",
+          "version": "1.0",
+          "section": "不足衝突與人工確認",
+          "score": 0.6152983,
+          "cosine_distance": 0.38470170000000004,
+          "band": "reference_only"
+        },
+        {
+          "id": "51320a38-a0c0-5be1-922d-72a84844fec0",
+          "document_id": "operator_sync",
+          "version": "1.1",
+          "section": "重複同步與較舊來源會怎樣",
+          "score": 0.5634165,
+          "cosine_distance": 0.4365835,
+          "band": "reference_only"
+        },
+        {
+          "id": "fd189df1-fd88-59c0-adc4-8b2a2c478cf5",
+          "document_id": "operator_rag_evidence",
+          "version": "1.0",
+          "section": "分數與回答來源",
+          "score": 0.56265193,
+          "cosine_distance": 0.43734807,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.3191,
+          "embedding": 1.3986,
+          "qdrant": 0.2515,
+          "total": 1.758
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "expanded_service-recovery_1",
+      "question": "問問題很慢怎麼辦",
+      "knowledge_scope": "operator",
+      "category": "問答與服務",
+      "expected_documents": [
+        "operator_service_recovery"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "589665e2-d77f-5a76-b646-c206ffa4542b",
+          "document_id": "operator_service_recovery",
+          "version": "1.0",
+          "section": "慢查詢與快取",
+          "score": 0.7093189,
+          "cosine_distance": 0.2906811,
+          "band": "reference_only"
+        },
+        {
+          "id": "03a7b621-7fd7-5854-a6f9-07ae8b7fa910",
+          "document_id": "operator_service_recovery",
+          "version": "1.0",
+          "section": "慢查詢與快取",
+          "score": 0.655693,
+          "cosine_distance": 0.34430700000000003,
+          "band": "reference_only"
+        },
+        {
+          "id": "71dc0bc6-9d90-5c84-972c-c055f3ed95fa",
+          "document_id": "operator_service_recovery",
+          "version": "1.0",
+          "section": "服務不可用時的查詢",
+          "score": 0.64017135,
+          "cosine_distance": 0.35982864999999997,
+          "band": "reference_only"
+        },
+        {
+          "id": "a57f82eb-7fa3-51d5-8da4-4c32e5dbf594",
+          "document_id": "operator_service_recovery",
+          "version": "1.0",
+          "section": "服務不可用時的查詢",
+          "score": 0.61148113,
+          "cosine_distance": 0.38851886999999996,
+          "band": "reference_only"
+        },
+        {
+          "id": "4ed6a2b9-d43b-55e6-9656-9fe8cf18e484",
+          "document_id": "operator_rag_evidence",
+          "version": "1.0",
+          "section": "分數與回答來源",
+          "score": 0.5529972,
+          "cosine_distance": 0.44700280000000003,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.1364,
+          "embedding": 3.1985,
+          "qdrant": 0.0995,
+          "total": 3.3761
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "expanded_service-recovery_2",
+      "question": "沒有網路還能查SOP嗎",
+      "knowledge_scope": "operator",
+      "category": "問答與服務",
+      "expected_documents": [
+        "operator_service_recovery"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "a57f82eb-7fa3-51d5-8da4-4c32e5dbf594",
+          "document_id": "operator_service_recovery",
+          "version": "1.0",
+          "section": "服務不可用時的查詢",
+          "score": 0.57653165,
+          "cosine_distance": 0.42346835000000005,
+          "band": "reference_only"
+        },
+        {
+          "id": "03a7b621-7fd7-5854-a6f9-07ae8b7fa910",
+          "document_id": "operator_service_recovery",
+          "version": "1.0",
+          "section": "慢查詢與快取",
+          "score": 0.570842,
+          "cosine_distance": 0.42915800000000004,
+          "band": "reference_only"
+        },
+        {
+          "id": "71dc0bc6-9d90-5c84-972c-c055f3ed95fa",
+          "document_id": "operator_service_recovery",
+          "version": "1.0",
+          "section": "服務不可用時的查詢",
+          "score": 0.5706242,
+          "cosine_distance": 0.4293758,
+          "band": "reference_only"
+        }
+      ],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.75,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.3237,
+          "embedding": 2.4286,
+          "qdrant": 0.2626,
+          "total": 2.7925
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    }
+  ],
+  "offset": 0,
+  "planned_cases": 71,
+  "completed": true,
+  "note": "Self-authored acceptance set, not independent accuracy or production latency SLA.",
+  "answer_provider": "openai",
+  "answer_model": "gpt-6-luna",
+  "embedding_provider": "ollama",
+  "embedding_model": "bge-m3",
+  "collection": "shipping_2688a3848238",
+  "cache_disabled": true,
+  "reason_for_retest": "Scrolling list and LOG daily report SOP revisions; one question wording updated; no score threshold/model changes.",
+  "prior_attempt_summary": {
+    "generated_at": "2026-12-11T00:24:27.425544+08:00",
+    "decisions": {
+      "reference_only": 63,
+      "answered": 3,
+      "refused": 5
+    },
+    "observed_false_negative": "expanded_confirmation-errors_1",
+    "note": "Same supported SOP was conservatively refused before the UI/SOP update; later success does not erase this inconsistency."
+  }
+}

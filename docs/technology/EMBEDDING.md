@@ -15,3 +15,8 @@ embedding_revision從/api/tags取得本機模型digest；同名模型更換權�
 ## 驗證
 
 tests/test_rag_providers.py測格式與模型隔離，tests/test_operator_retrieval.py測別名及舊文字相容。真實索引：`python rag.py index`；每批4段，需本機服務持續可連線。本輪16段批次在本機負載下逾時，改4段後完成104段；全部向量完成後才發布，失敗不寫入半套索引。
+
+
+## 閒置後的冷啟動
+
+實測第一次本機模型載入約23.87秒，雲端核對本身約3.90秒，兩者必須分開量測。embed目前使用keep_alive=-1保留本機向量模型，避免原先30分鐘閒置後卸載；已透過/api/ps核對常駐。這會持續使用模型記憶體，Docker／Ollama重啟後仍可能需要首次載入，不能保證永遠沒有冷啟動。[Ollama記憶體設定說明](https://docs.ollama.com/faq#how-do-i-keep-a-model-loaded-in-memory-or-make-it-unload-immediately)

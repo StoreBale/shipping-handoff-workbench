@@ -76,7 +76,7 @@ def embed(texts):
     provider = config("RAG_PROVIDER", "openai")
     if provider == "ollama":
         data = request("POST", config("OLLAMA_URL", "http://127.0.0.1:11434").rstrip("/") + "/api/embed",
-                       json={"model": model, "input": texts, "truncate": False, "keep_alive": "30m", "options": {"num_thread": 4}}, timeout=90)
+                       json={"model": model, "input": texts, "truncate": False, "keep_alive": -1, "options": {"num_thread": 4}}, timeout=90)
     elif provider == "openai":
         token = config("OPENAI_API_KEY")
         if not token:

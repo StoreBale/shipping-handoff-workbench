@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-10T16:35:10.693803+08:00",
+  "checked_at": "2026-12-11T00:51:00.703022+08:00",
   "collection": "shipping_2688a3848238",
   "documents": 32,
   "points": 104,
@@ -22,5 +22,5 @@
   "critical_restrictions_required_in_same_workflow": true,
   "sample_orders": 120,
   "sample_packages": 121,
-  "index_note": "16-item batch timed out under local load; completed with 4-item batches and verified all IDs and payloads. Standard CLI now uses batches of 4."
+  "index_note": "Reindexed scrolling list and daily LOG SOP revisions with the same local bge-m3 model; no collection/model switch."
 }

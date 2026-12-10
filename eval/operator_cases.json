@@ -1,5 +1,5 @@
 {
-  "note": "目前32份操作文件的自製檢索／回答驗收集；相關文件命中不是完整作答或生產準確率。",
+  "note": "目前32份操作文件的自製檢索／回答驗收集；2026-12-11依捲動清單更新select_pages問法，相關文件命中不是完整作答或生產準確率。",
   "cases": [
     {
       "id": "start",
@@ -83,7 +83,7 @@
     },
     {
       "id": "select_pages",
-      "question": "第二頁勾的包裹回第一頁還會保留嗎？",
+      "question": "往下滑勾選其他包裹，再捲回上方會保留勾選嗎？",
       "knowledge_scope": "operator",
       "category": "跨頁選取",
       "expected_documents": [

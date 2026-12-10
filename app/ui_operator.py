@@ -1,6 +1,5 @@
 """訂單作業畫面：跨頁勾選、確認安排與文件。"""
 import hashlib
-import math
 import streamlit as st
 from app.common import KEY
 from app.demo_operations import (SOURCES, key_of, seed_demo, sync_demo, list_demo_orders,
@@ -10,7 +9,7 @@ from app.order_import import csv_bytes, read_csv
 from app.database import connect
 from app.ui_components import time_label
 
-PAGE_SIZE = 5
+TABLE_HEIGHT = 360
 
 
 @st.dialog("匯入訂單", width="large")
@@ -109,19 +108,15 @@ def operator_page(db, settings):
                 (not search or search.casefold() in (r["order_id"] + r["item_summary"]).casefold()) and
                 (view == "全部" or view == "可下載" and r["label_available"] or r["workflow_label"] == view)]
     scope = (platform, shop, search, carrier, view)
-    if st.session_state.get("grid_scope") != scope:
-        st.session_state.grid_scope, st.session_state.order_page = scope, 1
-    pages = max(1, math.ceil(len(matching) / PAGE_SIZE))
-    page = min(st.session_state.get("order_page", 1), pages)
-    visible = matching[(page - 1) * PAGE_SIZE:page * PAGE_SIZE]
+    visible = matching
     revision = st.session_state.get("grid_revision", 0)
-    identity = hashlib.sha256(repr((scope, page, revision)).encode()).hexdigest()[:12]
+    identity = hashlib.sha256(repr((scope, revision)).encode()).hexdigest()[:12]
     display = [{"勾選": key_of(r) in selected, "訂單／包裹": r["order_id"] + " · " + r["package_id"],
                 "物流": r["logistics"], "商品": r["item_summary"], "件數": r["quantity"],
                 "狀態": r["workflow_label"], "寄件單": "可下載" if r["label_available"] else "—"} for r in visible]
     if visible:
         edited = st.data_editor(display, hide_index=True, width="stretch", key="order_grid_" + identity,
-            disabled=[k for k in display[0] if k != "勾選"], height=36 * (len(visible) + 1) + 3,
+            disabled=[k for k in display[0] if k != "勾選"], height=min(TABLE_HEIGHT, 36 * (len(visible) + 1) + 3),
             column_config={"勾選": st.column_config.CheckboxColumn(width=55), "訂單／包裹": st.column_config.TextColumn(width=155),
                            "物流": st.column_config.TextColumn(width=130), "商品": st.column_config.TextColumn(width=210),
                            "件數": st.column_config.NumberColumn(width=60), "狀態": st.column_config.TextColumn(width=85),
@@ -133,14 +128,8 @@ def operator_page(db, settings):
     if before_edit != selected:
         st.session_state.pop("confirm_batch", None)
     invalid = selected - eligible
-    left, previous, following, action = st.columns([2.8, 0.7, 0.7, 2])
-    left.caption(f"{len(matching)} 個包裹 · 第 {page}/{pages} 頁 · 已選 {len(selected)} 包")
-    if previous.button("上一頁", disabled=page <= 1, width="stretch"):
-        st.session_state.order_page = page - 1
-        st.rerun()
-    if following.button("下一頁", disabled=page >= pages, width="stretch"):
-        st.session_state.order_page = page + 1
-        st.rerun()
+    left, action = st.columns([4, 2])
+    left.caption(f"{len(matching)} 個包裹 · 已選 {len(selected)} 包")
     if action.button("安排出貨", type="primary", disabled=not selected or len(selected) > 50 or bool(invalid), width="stretch"):
         st.session_state.confirm_batch = sorted(selected)
         st.rerun()

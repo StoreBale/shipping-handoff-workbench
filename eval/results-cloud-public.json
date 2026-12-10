@@ -1,0 +1,21 @@
+{
+  "checked_at": "2026-12-11T00:54:05.616430+08:00",
+  "url": "https://maiden-youth-veterans-eclipse.trycloudflare.com",
+  "viewport": "1366x768",
+  "passed": true,
+  "question": "補抓文件後可以交寄嗎？",
+  "first_answer_visible_seconds": 4.087,
+  "first_answer_cache_hit": false,
+  "first_answer_diagnostics": "support_agent\n\n先到「包裹與寄件單」收合區確認正確來源及包裹。已安排、運送中或已完成但缺文件識別時，可在「更多」按「補抓寄件單」建立本機DEMO文件資料；不要為了拿文件再次出貨。\n\n補抓紀錄可在作業中心查看，重複補抓不多建同包文件。它不改來源狀態、不清安排紀錄、不新增物流交接；本版沒有呼叫平台PDF API。\n\n最新來源為已取消時停用文件下載，補抓也不重新開放。之前下載到電腦的檔案不會自動刪掉，但不可據此認為包裹仍可出貨；應以最新狀態為準。\n\n本網站文件為HTML且醒目標示DEMO、非官方，沒有真實收件資料與正式條碼，不可實際交寄。可用瀏覽器開啟或列印供展示，不能把列印成功當成物流已收件。\n\n依據：補抓文件與已取消包裹處理 v1.1\n\nkeyboard_arrow_right\n\n來源資訊\n\nkeyboard_arrow_down\n\n檢索與耗時\n\n範圍：本展示的通用操作文件\n\n查詢方式：向量檢索\n\nCosine 相似度越高越接近；距離 = 1 − 相似度。檢索門檻 0.55（距離 ≤ 0.45），作答錨點 0.75（距離 ≤ 0.25）。分數不代表答案正確率。\n\n每個操作流程至少一段達作答門檻，且必要步驟完整；無證據拒答，條件衝突請人工確認。\n\n補抓文件與已取消包裹處理 v1.1 · 補抓文件、取消與實際交寄的完整限制 · 相似度 0.762 · 距離 0.238 · 已引用\n\n補抓文件與已取消包裹處理 v1.1 · 補抓文件、取消與實際交寄的完整限制 · 相似度 0.756 · 距離 0.244 · 已引用\n\n補抓文件與已取消包裹處理 v1.1 · 補抓文件、取消與實際交寄的完整限制 · 相似度 0.749 · 距離 0.251 · 已引用\n\n補抓文件與已取消包裹處理 v1.1 · 補抓文件、取消與實際交寄的完整限制 · 相似度 0.743 · 距離 0.257 · 已引用\n\n出貨檢查、補抓文件與作業中心 v1.0 · 出貨檢查與補抓寄件單 · 相似度 0.732 · 距離 0.268 · 未引用\n\n問題向量 0.22 秒 · 向量查詢 0.09 秒 · 模型整理 3.07 秒 · 本次總計 3.45 秒",
+  "cached_answer_visible_seconds": 0.944,
+  "sqlite_fact_visible_seconds": 0.932,
+  "no_evidence_refusal_visible_seconds": 1.376,
+  "real_openai_answer": true,
+  "n8n_log_verified": true,
+  "log_download_equal_display": true,
+  "order_count": 120,
+  "package_count": 121,
+  "fact_message_reopen_without_exception": true,
+  "no_pagination_buttons": true,
+  "note": "Browser latency includes network and rendering; single public session, not an SLA."
+}

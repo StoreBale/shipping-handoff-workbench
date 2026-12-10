@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-10T20:39:09.176161+08:00",
+  "generated_at": "2026-12-11T00:57:26.809628+08:00",
   "command": "python -m pytest -q --tb=short",
   "passed": true,
-  "count": 258,
-  "output": "258 passed in 24.29s",
-  "dependencies": "No broken requirements found.",
+  "count": 261,
+  "output": "261 passed in 26.07s",
+  "dependencies": "requirements.txt unchanged",
   "services": "No real keys or external services required",
-  "note": "Hybrid cloud answer / local embedding: default low-cost model, no-reasoning parameters, missing-key preflight and API-failure reference fallback; no paid API calls."
+  "note": "Final regression: cloud/local routing, resident embedding, scrolling selection, daily LOG snapshot/download and SQL-only chat rerender. Real cloud and browser tests recorded separately."
 }

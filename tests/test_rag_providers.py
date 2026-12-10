@@ -16,6 +16,7 @@ def test_local_embedding_api_and_collection_isolation():
         assert embed(["交班問題"]) == [[0.1, 0.2]]
         assert call.call_args.args[1].endswith("/api/embed")
         assert call.call_args.kwargs["json"]["truncate"] is False
+        assert call.call_args.kwargs["json"]["keep_alive"] == -1
         assert collection() != openai_collection
 
 

@@ -1,10 +1,10 @@
 ---
-{"document_id":"operator_source_isolation","title":"工作來源切換與統計範圍","version":"1.1","category":"快速開始","shop":"*","logistics":"*","mode":"*","order_status":"*","status":"published","effective_from":"2026-12-10T00:00:00+08:00","effective_to":null,"aliases":["蝦皮一店二店怎麼切換","Momo是不是另外一個館","切換來源為何勾選不見"]}
+{"document_id":"operator_source_isolation","title":"工作來源切換與統計範圍","version":"1.2","category":"快速開始","shop":"*","logistics":"*","mode":"*","order_status":"*","status":"published","effective_from":"2026-12-11T00:00:00+08:00","effective_to":null,"aliases":["蝦皮一店二店怎麼切換","Momo是不是另外一個館","切換來源為何勾選不見"]}
 ---
 ## 三個入口怎麼區分
 1. 內建範例的「工作來源」有蝦皮一店、蝦皮二店、Momo三個直接入口；匯入含其他來源的模擬CSV時，選單可增加該來源。前兩者的內部platform是蝦皮，Momo入口的platform是Momo；shop保留來源身分，不是要求人員再選一層店鋪。
 2. 訂單清單、物流選項、包裹文件與「匯出目前來源 CSV」依目前入口限縮；四欄platform、shop、order_id、package_id共同識別包裹。即使訂單編號相同，不同來源也不能混成同一包。
 
 ## 切換後的勾選與概覽
-1. 切換工作來源會清掉原勾選與尚未送出的確認清單，並回到新來源的分頁。請在新入口重新勾選及核對，不能把前一來源的選取帶入出貨。
-2. 首頁「全部來源概覽」是所有已載入來源的總數，不是目前入口的小計；表格與分頁件數才是當前篩選範圍。切換入口後概覽不變不代表清單沒有切換。
+1. 切換工作來源會清掉原勾選與尚未送出的確認清單，並顯示新來源的清單。請在新入口重新勾選及核對，不能把前一來源的選取帶入出貨。
+2. 首頁標題下方的訂單與包裹總數涵蓋所有已載入來源，不是目前入口的小計；表格與清單件數才是當前篩選範圍。切換入口後總數不變不代表清單沒有切換。

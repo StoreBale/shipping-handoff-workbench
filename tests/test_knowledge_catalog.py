@@ -40,4 +40,4 @@ def test_manual_category_limits_documents_without_model_access():
     with patch("app.api.request", side_effect=AssertionError("Manual must be local")):
         app.selectbox(key="manual_category").set_value("全部主題").run()
     assert not app.exception
-    assert any("跨頁勾選與清除選取" in option for option in app.selectbox(key="manual_document").options)
+    assert any("捲動清單與保留勾選" in option for option in app.selectbox(key="manual_document").options)

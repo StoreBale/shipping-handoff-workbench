@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-10T20:39:09.177601+08:00",
+  "checked_at": "2026-12-11T00:56:09.212486+08:00",
   "environment": "running website Docker container",
   "answer_provider": "openai",
   "answer_model": "gpt-6-luna",
@@ -14,8 +14,9 @@
   },
   "real_local_retrieval_verified": true,
   "missing_key_guard_verified": true,
-  "openai_key_configured": false,
-  "cloud_live_verified": false,
-  "paid_api_calls": 0,
-  "note": "Actual Docker query confirmed local retrieval and missing-key reference fallback. User must fill web/.env then recreate only web service before cloud latency and quality validation."
+  "openai_key_configured": true,
+  "cloud_live_verified": true,
+  "note": "Key loaded only into website backend. Real OpenAI model, local vector index, public response and n8n LOG verified. Missing-key guard was tested before the key was supplied.",
+  "public_results": "eval/results-cloud-public.json",
+  "paid_api_calls_performed": true
 }

@@ -76,3 +76,20 @@ def send_report(payload):
     except (KeyError, TypeError, ValueError) as exc:
         raise RuntimeError("日報服務回傳格式不符") from exc
     return result
+
+
+def report_log(result, mode):
+    """同一份已核對結果供畫面與LOG下載使用，不重新統計訂單。"""
+    stamp = dt(result["generated_at"]).strftime("%Y/%m/%d %H:%M:%S")
+    lines = [f"[{stamp}] 作業日報 · {mode}",
+             f"全部來源｜訂單數 {result['order_count']}｜包裹數 {result['package_count']}",
+             f"今日作業｜今日同步 {result['activity']['sync_runs']} 次｜今日安排 {result['activity']['arranged_packages']} 包", ""]
+    for group in result["groups"]:
+        states = group["states"]
+        lines.extend([f"[{group['shop']}] 訂單數 {group['order_count']}｜包裹數 {group['package_count']}",
+                      f"  待安排 {states['READY_TO_SHIP']}｜已安排 {states['PROCESSED']}｜運送中 {states['SHIPPED']}｜已完成 {states['COMPLETED']}",
+                      f"  未付款 {states['UNPAID']}｜已取消 {states['CANCELLED']}｜文件可下載 {group['label_count']}", ""])
+    if not result["groups"]:
+        lines.append("目前沒有訂單，請先載入訂單。")
+    lines.append("作業日報結束；安排紀錄不代表物流已收件。")
+    return "\n".join(lines)

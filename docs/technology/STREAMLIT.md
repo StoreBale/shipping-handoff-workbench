@@ -6,7 +6,7 @@
 
 按鈕及widget會觸發程式重跑。使用st.session_state保留頁面、勾選、聊天、設定與SQLite檔案位置；不能把全域變數當訪客狀態。每個新工作階段建立獨立暫存DB，避免公開訪客互改示範訂單。
 
-確認安排使用st.dialog；它可獨立重跑，因此確認時另建SQLite連線並關閉。表格用唯一鍵保存勾選，widget key包含賣場、頁數與revision，避免舊表格選取沿用。
+確認安排使用st.dialog；它可獨立重跑，因此確認時另建SQLite連線並關閉。表格用唯一鍵保存勾選，widget key包含來源、篩選條件與revision，避免舊表格選取沿用。
 
 ## 如何調整
 
@@ -16,4 +16,4 @@
 
 AppTest：tests/test_workbench.py。瀏覽器：`python scripts/browser_check.py`，維護環境需Playwright與Chrome；預設連127.0.0.1:18501，也可透過`--base-url`驗指定網址。
 
-檢查1366×768與1440×900、dialog、跨頁設定、無水平溢出；只看靜態截圖不足以驗證canvas勾選。
+檢查1366×768與1440×900、dialog、跨工作區設定、無水平溢出；只看靜態截圖不足以驗證canvas勾選。

@@ -146,3 +146,20 @@ def test_single_source_picker_clears_selection_and_keeps_documents_in_scope():
     assert not app.exception
     assert any(b.label == "下載本次作業報表" for b in app.get("download_button"))
     db.close()
+
+
+def test_scroll_list_keeps_bottom_package_selected_through_search():
+    app=AppTest.from_file(str(Path(__file__).parents[1]/'main.py'),default_timeout=20).run()
+    next(b for b in app.button if b.label=='載入訂單').click().run()
+    assert len(app.dataframe[0].value)==21
+    db=connect(app.session_state['database'])
+    bottom=next(r for r in list_demo_orders(db) if r['order_id']=='DEMO-035')
+    app.session_state['selected_packages']={key_of(bottom)}
+    app.run()
+    next(t for t in app.text_input if t.label=='搜尋訂單或商品').set_value('DEMO-001').run()
+    assert len(app.dataframe[0].value)==1
+    assert app.session_state['selected_packages']=={key_of(bottom)}
+    next(b for b in app.button if b.label=='安排出貨').click().run()
+    assert app.session_state['confirm_batch']==[key_of(bottom)]
+    assert not app.exception
+    db.close()

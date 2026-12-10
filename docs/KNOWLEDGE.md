@@ -29,14 +29,14 @@
 
 | 文件 | 版本 | 章節／段落 |
 |---|---|---|
-| [日報舊快照零筆與來源日期](../sops/operator-daily-freshness.md) | 1.0 | 2章／4段 |
-| [匯出目前來源與日報CSV](../sops/operator-export.md) | 1.2 | 1章／2段 |
+| [日報舊快照零筆與來源日期](../sops/operator-daily-freshness.md) | 1.1 | 2章／4段 |
+| [匯出目前來源與日報CSV](../sops/operator-export.md) | 1.3 | 1章／2段 |
 | [作業紀錄的內容與查核順序](../sops/operator-history.md) | 1.1 | 1章／2段 |
 | [出貨檢查、補抓文件與作業中心](../sops/operator-jobs.md) | 1.0 | 2章／4段 |
 | [LOG欄位作業編號與重複紀錄](../sops/operator-log-reading.md) | 1.1 | 2章／4段 |
 | [本機日報與n8n模式零筆逾時](../sops/operator-n8n.md) | 1.1 | 1章／2段 |
 | [待出貨報表作業報表與日報的差別](../sops/operator-report-types.md) | 1.0 | 2章／4段 |
-| [n8n作業日報的用途與產生方式](../sops/operator-report.md) | 1.1 | 2章／4段 |
+| [n8n作業日報的用途與產生方式](../sops/operator-report.md) | 1.2 | 2章／4段 |
 
 ## 寄件單與文件
 
@@ -52,7 +52,7 @@
 |---|---|---|
 | [展示版的用途與資料界線](../sops/operator-demo-scope.md) | 1.2 | 1章／2段 |
 | [第一次操作與示範順序](../sops/operator-quickstart.md) | 1.1 | 2章／4段 |
-| [工作來源切換與統計範圍](../sops/operator-source-isolation.md) | 1.1 | 2章／4段 |
+| [工作來源切換與統計範圍](../sops/operator-source-isolation.md) | 1.2 | 2章／4段 |
 
 ## 篩選與出貨
 
@@ -61,10 +61,10 @@
 | [出貨檢查報表的判讀](../sops/operator-check-results.md) | 1.0 | 2章／4段 |
 | [確認失敗重複送出與結果不明](../sops/operator-confirmation-errors.md) | 1.1 | 1章／4段 |
 | [安排前核對與返回修改](../sops/operator-confirmation.md) | 1.1 | 1章／2段 |
-| [跨頁勾選與清除選取](../sops/operator-pagination.md) | 1.2 | 1章／2段 |
+| [捲動清單與保留勾選](../sops/operator-pagination.md) | 1.3 | 1章／2段 |
 | [連線中斷或出貨失敗要不要重送](../sops/operator-retry.md) | 1.1 | 1章／2段 |
 | [賣場物流狀態與商品搜尋](../sops/operator-search.md) | 1.1 | 1章／2段 |
-| [看不到的勾選與批次送出前核對](../sops/operator-selection-safety.md) | 1.0 | 2章／4段 |
+| [看不到的勾選與批次送出前核對](../sops/operator-selection-safety.md) | 1.1 | 2章／4段 |
 | [勾選包裹後怎麼安排出貨](../sops/operator-selection.md) | 1.1 | 1章／2段 |
 | [平台作業狀態與實際交接](../sops/operator-states.md) | 1.0 | 1章／2段 |
 

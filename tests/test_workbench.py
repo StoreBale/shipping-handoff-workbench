@@ -161,7 +161,7 @@ def test_streamlit_seed_sync_and_daily_report():
     next(b for b in app.sidebar.button if b.label == "作業日報").click().run()
     next(b for b in app.button if b.label == "產生作業日報").click().run()
     assert not app.exception
-    assert [metric.value for metric in app.metric] == ['121', '122', '1', '0']
+    assert all(text in app.code[0].value for text in ['訂單數 121','包裹數 122','今日同步 1 次','今日安排 0 包'])
 
 
 def test_equal_timestamp_conflict(db):
@@ -224,8 +224,8 @@ def test_empty_daily_report_is_normal_and_does_not_seed_orders():
     app = AppTest.from_file(str(Path(__file__).parents[1] / 'main.py'), default_timeout=20).run()
     next(b for b in app.sidebar.button if b.label == '作業日報').click().run()
     next(b for b in app.button if b.label == '產生作業日報').click().run()
-    assert [metric.value for metric in app.metric] == ['0', '0', '0', '0']
-    assert any('目前沒有訂單' in message.value for message in app.info)
+    assert all(text in app.code[0].value for text in ['訂單數 0','包裹數 0','今日同步 0 次','今日安排 0 包'])
+    assert '目前沒有訂單' in app.code[0].value
     connection = connect(app.session_state['database'])
     assert not orders(connection)
     connection.close()

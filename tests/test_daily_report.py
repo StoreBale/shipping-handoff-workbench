@@ -154,3 +154,14 @@ def test_actual_n8n_code_zero_and_invalid_inputs(db):
     for bad in [dict(payload, simulated=False), dict(payload, orders=payload['orders'] + [payload['orders'][0]]),
                 dict(payload, activity={'sync_runs': -1, 'arranged_packages': 0}), {'orders': []}]:
         assert run_daily_code(bad)['status'] == 400
+
+
+def test_daily_log_preserves_verified_counts_and_does_not_mutate_snapshot(db):
+    from app.daily_report import report_log
+    report=local_report(report_payload(db))
+    before=deepcopy(report)
+    log=report_log(report,'n8n 工作流')
+    assert 'n8n 工作流' in log and '訂單數 120' in log and '包裹數 121' in log
+    assert all('['+shop+']' in log for shop in ['蝦皮一店','蝦皮二店','Momo'])
+    assert '今日同步 0 次' in log and '今日安排 0 包' in log
+    assert report==before and '不代表物流已收件' in log

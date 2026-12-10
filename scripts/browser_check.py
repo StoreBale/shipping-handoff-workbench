@@ -46,14 +46,17 @@ def check(base_url="http://127.0.0.1:18501"):
                 page.wait_for_timeout(700)
 
             def metrics(values):
-                expect(page.get_by_test_id("stMetricValue")).to_have_text([str(v) for v in values])
+                log = page.locator("pre").first
+                for text in [f"訂單數 {values[0]}", f"包裹數 {values[1]}", f"今日同步 {values[2]} 次", f"今日安排 {values[3]} 包"]:
+                    expect(log).to_contain_text(text)
 
             def shot(label):
-                if label in {"orders", "cross-page-selection", "arranged-document"}:
+                if label in {"orders", "scroll-selection", "arranged-document"}:
                     expect(page.get_by_test_id("stDataFrame").first.locator("canvas").first).to_be_visible()
                     page.wait_for_timeout(500)
                 page.wait_for_timeout(300)
-                assert page.get_by_test_id("stException").count() == 0
+                errors=page.get_by_test_id("stException").all_text_contents()
+                assert not errors, errors
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
                 page.screenshot(path=str(output / f"{label}-{width}.png"))
 
@@ -68,6 +71,10 @@ def check(base_url="http://127.0.0.1:18501"):
                 return reply
 
             def download(label, filename):
+                if label.startswith("下載日報"):
+                    details = page.get_by_test_id("stExpander").filter(has=page.get_by_text("下載日報", exact=True)).locator("details")
+                    if details.get_attribute("open") is None:
+                        details.locator("summary").click()
                 with page.expect_download() as pending:
                     page.get_by_role("button", name=label, exact=True).click()
                 target = output / f"{width}-{filename}"
@@ -81,7 +88,7 @@ def check(base_url="http://127.0.0.1:18501"):
             go("作業日報")
             page.get_by_role("button", name="產生作業日報", exact=True).click()
             metrics([0, 0, 0, 0])
-            expect(page.get_by_text("目前沒有訂單。", exact=False)).to_be_visible()
+            expect(page.get_by_text("目前沒有訂單", exact=False)).to_be_visible()
             assert len(list(csv.DictReader(io.StringIO(download("下載日報 CSV", "report-zero.csv"))))) == 0
             shot("report-zero")
             checks.append("零筆日報與 CSV")
@@ -137,11 +144,11 @@ def check(base_url="http://127.0.0.1:18501"):
             if field.get_attribute("aria-expanded") != "true":
                 field.press("ArrowDown")
             # 文件較多時選單採虛擬捲動，搜尋名稱再檢查，不能只讀首屏選項。
-            field.fill("跨頁勾選與清除選取")
-            expect(page.get_by_role("option", name="跨頁勾選與清除選取 · v1.2", exact=True)).to_be_visible()
-            expect(page.get_by_role("option", name="跨頁勾選與清除選取 · v1.0", exact=True)).to_have_count(0)
-            page.get_by_role("option", name="跨頁勾選與清除選取 · v1.2", exact=True).click()
-            expect(manual).to_contain_text("每頁顯示最多5個包裹")
+            field.fill("捲動清單與保留勾選")
+            expect(page.get_by_role("option", name="捲動清單與保留勾選 · v1.3", exact=True)).to_be_visible()
+            expect(page.get_by_role("option", name="捲動清單與保留勾選 · v1.0", exact=True)).to_have_count(0)
+            page.get_by_role("option", name="捲動清單與保留勾選 · v1.3", exact=True).click()
+            expect(manual).to_contain_text("清單採向下捲動查看")
             expect(manual).to_contain_text("篩選看不到的包裹也可能仍在已選清單")
             expect(manual).to_contain_text("同步或來源取消後，不再符合待安排條件的勾選會移除")
             assert manual.evaluate("el => el.scrollWidth <= el.clientWidth")
@@ -150,34 +157,34 @@ def check(base_url="http://127.0.0.1:18501"):
             expect(manual).to_have_count(0)
             expect(page.get_by_role("heading", name="操作問答", exact=True)).to_be_visible()
             expect(page.get_by_test_id("stChatMessage")).to_have_count(message_count)
-            checks.append("操作手冊不呼叫AI；選單僅現行分頁v1.2／每頁5包，完整條件可讀無水平溢出，關閉返回保留對話")
+            checks.append("操作手冊不呼叫AI；僅現行捲動清單v1.3，完整條件可讀無水平溢出，關閉返回保留對話")
             comparison = send("蝦皮一店和蝦皮二店怎麼切換？")
             expect(comparison).to_contain_text("本機文件")
             expect(comparison).not_to_contain_text("請先指定")
             checks.append("多來源操作比較問題直接查SOP，不誤要求先挑單一店鋪")
             go("訂單作業")
-            for index in range(2):
-                expect(page.get_by_text(f"第 {index + 1}/5 頁", exact=False)).to_be_visible()
-                canvas = page.get_by_test_id("stDataFrame").first.locator("canvas").first
-                canvas.scroll_into_view_if_needed()
-                box = canvas.bounding_box()
-                page.mouse.click(box["x"] + 51, box["y"] + 53)
-                expect(page.get_by_text(f"已選 {index + 1} 包", exact=False)).to_be_visible()
-                page.wait_for_timeout(400)
-                if index == 0:
-                    page.get_by_role("button", name="下一頁", exact=True).click()
-                    expect(page.get_by_text("第 2/5 頁", exact=False)).to_be_visible()
-                    page.wait_for_timeout(400)
-            page.get_by_role("button", name="上一頁", exact=True).click()
-            expect(page.get_by_text("第 1/5 頁", exact=False)).to_be_visible()
+            expect(page.get_by_role("button", name="下一頁", exact=True)).to_have_count(0)
+            canvas = page.get_by_test_id("stDataFrame").first.locator("canvas").first
+            expect(canvas).to_be_visible()
+            canvas.scroll_into_view_if_needed()
+            box = canvas.bounding_box()
+            page.mouse.click(box["x"] + 51, box["y"] + 53)
+            expect(page.get_by_text("已選 1 包", exact=False)).to_be_visible()
+            scroller = page.get_by_test_id("stDataFrame").first.locator(".dvn-scroller")
+            scroller.evaluate("el => el.scrollTop = el.scrollHeight")
+            page.wait_for_timeout(700)
+            box = canvas.bounding_box()
+            page.mouse.click(box["x"] + 51, box["y"] + box["height"] - 18)
             expect(page.get_by_text("已選 2 包", exact=False)).to_be_visible()
-            page.wait_for_timeout(400)
-            shot("cross-page-selection")
+            scroller.evaluate("el => el.scrollTop = 0")
+            page.wait_for_timeout(500)
+            expect(page.get_by_text("已選 2 包", exact=False)).to_be_visible()
+            shot("scroll-selection")
             page.get_by_role("button", name="安排出貨", exact=True).click()
             dialog = page.get_by_role("dialog")
             expect(dialog.get_by_role("heading", name="核對出貨", exact=True)).to_be_visible()
             expect(dialog).to_contain_text("DEMO-001 / P1")
-            expect(dialog).to_contain_text("DEMO-005 / P1")
+            expect(dialog).to_contain_text("DEMO-035 / P1")
             expect(page.get_by_text("共 120 張訂單 · 121 個包裹", exact=True)).to_be_visible()
             shot("confirm-modal")
             dialog.get_by_role("button", name="確認安排", exact=True).click()
@@ -187,14 +194,16 @@ def check(base_url="http://127.0.0.1:18501"):
             assert all(word in html for word in ["DEMO", "SAMPLE", "非官方", "DEMO-001", "P1"])
             expect(page.get_by_text("共 120 張訂單 · 121 個包裹", exact=True)).to_be_visible()
             shot("arranged-document")
-            checks.append("實際跨頁勾選 DEMO-001/P1 與 DEMO-005/P1、返回保留、原生核對、安排及純讀 DEMO 文件下載")
+            checks.append("實際捲動到清單底部勾選 DEMO-035/P1，與 DEMO-001/P1 一起返回保留、原生核對、安排及純讀 DEMO 文件下載")
 
             page.get_by_role("button", name="同步訂單", exact=True).click()
             expect(page.get_by_text("共 121 張訂單 · 122 個包裹", exact=True)).to_be_visible()
             checks.append("補抓新增與舊單更新")
             page.get_by_role("button", name="更多", exact=True).click()
             page.get_by_role("button", name="出貨檢查", exact=True).click()
+            expect(page.get_by_text("檢查完成，報表已存至作業中心。", exact=True)).to_be_visible()
             page.get_by_role("button", name="補抓寄件單", exact=True).click()
+            expect(page.get_by_text("寄件單已核對，可到作業中心查看報表。", exact=True)).to_be_visible()
             page.keyboard.press("Escape")
             go("作業中心")
             operation_rows = list(csv.DictReader(io.StringIO(download("下載本次作業報表", "operation.csv"))))
@@ -231,12 +240,15 @@ def check(base_url="http://127.0.0.1:18501"):
             go("作業日報")
             page.get_by_role("button", name="產生作業日報", exact=True).click()
             metrics([121, 122, 1, 2])
+            shot("report-log")
             rows = list(csv.DictReader(io.StringIO(download("下載日報 CSV", "report.csv"))))
+            log_text = download("下載日報 LOG", "report.log")
+            assert all(word in log_text for word in ["訂單數 121", "包裹數 122", "今日同步 1 次", "今日安排 2 包"])
             assert len(rows) == 3
             assert sum(int(r["訂單數"]) for r in rows) == 121
             assert sum(int(r["包裹數"]) for r in rows) == 122
             shot("report")
-            checks.append("日報區分訂單/包裹與來源/當日安排；CSV 件數正確")
+            checks.append("日報以LOG區分訂單/包裹與今日作業；按需下載CSV與LOG件數一致")
             go("系統設定")
             expect(page.get_by_role("combobox", name="操作問答模式", exact=True)).to_have_value("本機文件查詢")
             expect(page.get_by_role("combobox", name="日報產生方式", exact=True)).to_have_value("本機預覽")
