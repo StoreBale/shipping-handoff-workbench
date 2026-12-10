@@ -1,0 +1,37 @@
+{
+  "note": "Development probe only; exposed questions, not independent evidence. SOP pagination now v1.1 matching actual UI.",
+  "cases": [
+    {
+      "id": "sync_latest",
+      "question": "看不到剛新增的訂單要先做什麼？",
+      "knowledge_scope": "operator",
+      "category": "同步",
+      "expected_documents": [
+        "operator_sync"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "older_source",
+      "question": "較舊的來源更新能不能蓋掉現在的狀態？",
+      "knowledge_scope": "operator",
+      "category": "來源時間",
+      "expected_documents": [
+        "operator_sync"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "exposed_pagination_regression",
+      "evaluation_layer": "sop_rag",
+      "question": "清單一頁的八筆是八張訂單還是八個包裹？同一單拆成P1、P2時應該怎麼看？",
+      "knowledge_scope": "operator",
+      "expected_documents": [
+        "operator_pagination",
+        "operator_selection"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "brief_groundtruth": "Current page size is five; answer package-row unit and separate split packages, not batch fifty."
+    }
+  ]
+}

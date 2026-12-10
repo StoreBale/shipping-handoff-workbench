@@ -16,7 +16,7 @@
 | RAG品質 | 基線覆蓋偏低，分數非正確率；校準與獨立考核結果需分開閱讀 | [RAG評估](RAG_EVALUATION.md)及eval/ |
 | n8n整合 | 真實Webhook與Header Auth；驗證分組後回傳，無寄信或正式排程 | eval/results-demo-n8n-live.json |
 | 網站 | 桌機Docker經Cloudflare Quick Tunnel可公開操作 | eval/results-deployment.json |
-| 固定網址 | 尚需擁有者帳號／網域／token；不是已部署完成 | [部署說明](DEPLOYMENT.md) |
+| 固定網址 | 擁有者已選先用Quick測試網址；Named留日後，沒有購買網域或假稱固定部署 | [部署說明](DEPLOYMENT.md) |
 | 正式多人版 | 權限、共享持久化DB、來源API、備份監控仍需導入 | [SQLite](technology/SQLITE.md) |
 
 ## 我希望證明的工程能力

@@ -1,0 +1,2055 @@
+{
+  "generated_at": "2026-12-09T22:23:09.786737+08:00",
+  "metric": "Cosine",
+  "source_cases": "eval/operator_holdout_cases.json",
+  "cases": [
+    {
+      "id": "holdout_positive_01",
+      "evaluation_layer": "sop_rag",
+      "question": "同事傳來這個網址，畫面還沒有任何包裹，我要從哪一步開始練習？",
+      "knowledge_scope": "operator",
+      "expected_documents": [
+        "operator_demo_scope",
+        "operator_sync"
+      ],
+      "expected_behavior": "should_answer",
+      "brief_groundtruth": "先按新增範例資料載入自製三賣場資料；不用真實賣場金鑰，不代表正式拉單。任一能完整涵蓋起始操作的現行流程可接受。",
+      "decision": "answered",
+      "reason": "同流程必要步驟核對完整；僅使用本次命中的現行原文",
+      "backend": "qdrant",
+      "model_status": "validated",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "58b42c51-3d48-5813-a211-5dc19cd21d64",
+          "document_id": "operator_label_availability",
+          "version": "1.0",
+          "section": "哪種包裹可以下載示範寄件單",
+          "score": 0.623842,
+          "cosine_distance": 0.376158
+        },
+        {
+          "id": "5a0f7176-cdcf-5b21-ad31-d4a2bf8aff1f",
+          "document_id": "operator_label_availability",
+          "version": "1.0",
+          "section": "哪種包裹可以下載示範寄件單",
+          "score": 0.59713626,
+          "cosine_distance": 0.40286374
+        },
+        {
+          "id": "7bae8649-7c2b-5106-b5c0-e38e3915143b",
+          "document_id": "operator_sync",
+          "version": "1.0",
+          "section": "找不到最新訂單怎麼辦",
+          "score": 0.5728639,
+          "cosine_distance": 0.4271361
+        },
+        {
+          "id": "7f9cf122-84ce-5c4b-a1ca-914b0a5eea70",
+          "document_id": "operator_documents",
+          "version": "1.0",
+          "section": "HTML列印與取消後的示範文件",
+          "score": 0.5589887,
+          "cosine_distance": 0.4410113
+        },
+        {
+          "id": "fe67527b-386e-550c-a515-643fcaf9ce43",
+          "document_id": "operator_history",
+          "version": "1.0",
+          "section": "如何用作業紀錄確認有沒有執行",
+          "score": 0.5512013,
+          "cosine_distance": 0.4487987
+        }
+      ],
+      "selected_documents": [
+        "operator_label_availability"
+      ],
+      "evidence": [
+        {
+          "document_id": "operator_label_availability",
+          "version": "1.0",
+          "section": "哪種包裹可以下載示範寄件單",
+          "text": "2. 沒有按鈕時核對賣場、包裹及目前來源／安排紀錄，不用再按一次安排來取得文件。聊天可用訂單編號查可用性，多包裹須指定包裹；能下載也不代表物流已收件。",
+          "staff_text": "無按鈕先核對賣場、包裹與紀錄，不為下載而重複安排。問答查單時多包裹要補包裹，下載不代表收件。"
+        },
+        {
+          "document_id": "operator_label_availability",
+          "version": "1.0",
+          "section": "哪種包裹可以下載示範寄件單",
+          "text": "1. 在「訂單與文件」選擇要查看的包裹，或把檢視切到「可下載」。有效狀態為已安排、運送中或已完成，且有示範編號，才顯示「下載示範寄件單」。待安排、未付款及取消不提供。",
+          "staff_text": "選擇包裹或可下載檢視；已安排、運送中或已完成且有示範編號才有下載按鈕。"
+        }
+      ],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.6,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 已以原物流集及41題自製操作集試測；操作37正例僅2題完整作答、35題供原文參考，4負例拒答。採保守門檻，尚無獨立驗證集，OpenAI尚未校準；分數不是正確機率",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.0573,
+          "embedding": 0.1676,
+          "qdrant": 0.0416,
+          "model": 8.4356,
+          "total": 8.6759
+        },
+        "model_metrics": {
+          "total_duration": 8411157812,
+          "load_duration": 2516886,
+          "prompt_eval_duration": 5222742000,
+          "eval_duration": 3062165000,
+          "prompt_eval_count": 336,
+          "eval_count": 20
+        },
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "holdout_positive_02",
+      "evaluation_layer": "sop_rag",
+      "question": "我在某一家店搜尋商品，同時選物流跟狀態，這幾個條件是一起篩的嗎？英文大小寫會有差嗎？",
+      "knowledge_scope": "operator",
+      "expected_documents": [
+        "operator_search"
+      ],
+      "expected_behavior": "should_answer",
+      "brief_groundtruth": "目前賣場內搜尋訂單編號與商品，多個條件同時生效，英文不分大小寫；改條件回第一頁。",
+      "decision": "answered",
+      "reason": "同流程必要步驟核對完整；僅使用本次命中的現行原文",
+      "backend": "qdrant",
+      "model_status": "validated",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "4fa3d949-32f6-5bfa-a873-4b179df9ee6e",
+          "document_id": "operator_search",
+          "version": "1.0",
+          "section": "如何篩選與搜尋訂單",
+          "score": 0.64102656,
+          "cosine_distance": 0.35897344
+        },
+        {
+          "id": "4c73b98f-60ac-5e5c-8874-a72729a0f00f",
+          "document_id": "operator_search",
+          "version": "1.0",
+          "section": "如何篩選與搜尋訂單",
+          "score": 0.6374386,
+          "cosine_distance": 0.36256140000000003
+        }
+      ],
+      "selected_documents": [
+        "operator_search"
+      ],
+      "evidence": [
+        {
+          "document_id": "operator_search",
+          "version": "1.0",
+          "section": "如何篩選與搜尋訂單",
+          "text": "1. 先選「賣場」，再選「物流」及「檢視」。檢視可選待安排、全部、可下載、已安排、運送中、已完成、未付款或已取消；搜尋框比對目前賣場的訂單編號與商品名稱，英文不分大小寫。",
+          "staff_text": "先選賣場，再用物流、檢視及訂單或商品關鍵字縮小範圍；搜尋只查目前賣場。"
+        },
+        {
+          "document_id": "operator_search",
+          "version": "1.0",
+          "section": "如何篩選與搜尋訂單",
+          "text": "2. 多個條件同時生效；沒有結果時先清除搜尋、選全部物流或全部檢視，再確認賣場。變更條件回到第一頁；上方概覽仍是全部賣場總數，不等於目前篩選結果。",
+          "staff_text": "條件會一起套用；無結果先放寬搜尋、物流或檢視。變更條件回第一頁，概覽總數與篩選件數分開看。"
+        }
+      ],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.6,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 已以原物流集及41題自製操作集試測；操作37正例僅2題完整作答、35題供原文參考，4負例拒答。採保守門檻，尚無獨立驗證集，OpenAI尚未校準；分數不是正確機率",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.0621,
+          "embedding": 0.3815,
+          "qdrant": 0.05,
+          "model": 14.8366,
+          "total": 15.2999
+        },
+        "model_metrics": {
+          "total_duration": 14829626565,
+          "load_duration": 3166510,
+          "prompt_eval_duration": 7465432000,
+          "eval_duration": 7252712000,
+          "prompt_eval_count": 348,
+          "eval_count": 28
+        },
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "holdout_positive_03",
+      "evaluation_layer": "sop_rag",
+      "question": "同一家店剛選的商品被我改物流條件藏起來了，最後核對還會帶著它嗎？",
+      "knowledge_scope": "operator",
+      "expected_documents": [
+        "operator_pagination"
+      ],
+      "expected_behavior": "should_answer",
+      "brief_groundtruth": "同店仍可安排的勾選在篩選或換頁後保留，即使目前不可見；安排前核對完整清單，切賣場或清除勾選才清空，非待安排者移除。",
+      "decision": "reference_only",
+      "reason": "本次沒有分數達標且步驟完整的操作流程，只提供原文參考",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": false,
+      "hits": [
+        {
+          "id": "83532f69-5f8f-5a91-9157-f636b33fef0c",
+          "document_id": "operator_sync",
+          "version": "1.0",
+          "section": "重複同步與較舊來源會怎樣",
+          "score": 0.6128892,
+          "cosine_distance": 0.3871108
+        },
+        {
+          "id": "e1cd1f5b-cbed-5b88-826b-7179c7cdd486",
+          "document_id": "operator_confirmation",
+          "version": "1.0",
+          "section": "確認視窗與返回修改會做什麼",
+          "score": 0.59645355,
+          "cosine_distance": 0.40354645
+        },
+        {
+          "id": "7ac1e6ea-5b90-59fa-aff1-063c78147d83",
+          "document_id": "operator_confirmation",
+          "version": "1.0",
+          "section": "確認視窗與返回修改會做什麼",
+          "score": 0.59563434,
+          "cosine_distance": 0.40436565999999996
+        },
+        {
+          "id": "b533bbe4-a89b-56df-9232-31e1a6d27bc7",
+          "document_id": "operator_documents",
+          "version": "1.0",
+          "section": "下載寄件單會再次安排出貨嗎",
+          "score": 0.59407264,
+          "cosine_distance": 0.40592735999999996
+        },
+        {
+          "id": "d1ffd237-5184-5dc8-a9b6-081c7305c3df",
+          "document_id": "operator_documents",
+          "version": "1.0",
+          "section": "HTML列印與取消後的示範文件",
+          "score": 0.593122,
+          "cosine_distance": 0.40687799999999996
+        }
+      ],
+      "selected_documents": [],
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.6,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 已以原物流集及41題自製操作集試測；操作37正例僅2題完整作答、35題供原文參考，4負例拒答。採保守門檻，尚無獨立驗證集，OpenAI尚未校準；分數不是正確機率",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.0767,
+          "embedding": 0.5868,
+          "qdrant": 0.0407,
+          "total": 0.6971
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "holdout_positive_04",
+      "evaluation_layer": "sop_rag",
+      "question": "核對清單發現抓錯包裹，按返回能先修正，而且不留下安排嗎？",
+      "knowledge_scope": "operator",
+      "expected_documents": [
+        "operator_confirmation"
+      ],
+      "expected_behavior": "should_answer",
+      "brief_groundtruth": "返回修改不安排；只有確認模擬安排後才重查狀態並寫紀錄，應核對賣場、包數和每個訂單包裹編號。",
+      "decision": "answered",
+      "reason": "同流程必要步驟核對完整；僅使用本次命中的現行原文",
+      "backend": "qdrant",
+      "model_status": "validated",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "e1cd1f5b-cbed-5b88-826b-7179c7cdd486",
+          "document_id": "operator_confirmation",
+          "version": "1.0",
+          "section": "確認視窗與返回修改會做什麼",
+          "score": 0.69931054,
+          "cosine_distance": 0.30068945999999996
+        },
+        {
+          "id": "7ac1e6ea-5b90-59fa-aff1-063c78147d83",
+          "document_id": "operator_confirmation",
+          "version": "1.0",
+          "section": "確認視窗與返回修改會做什麼",
+          "score": 0.6923019,
+          "cosine_distance": 0.3076981
+        },
+        {
+          "id": "fe67527b-386e-550c-a515-643fcaf9ce43",
+          "document_id": "operator_history",
+          "version": "1.0",
+          "section": "如何用作業紀錄確認有沒有執行",
+          "score": 0.6171496,
+          "cosine_distance": 0.38285040000000004
+        },
+        {
+          "id": "783a177d-fbe7-512f-bee7-9ec65d234d16",
+          "document_id": "operator_retry",
+          "version": "1.0",
+          "section": "連線中斷或同步失敗怎麼辦",
+          "score": 0.6165805,
+          "cosine_distance": 0.3834195
+        },
+        {
+          "id": "b533bbe4-a89b-56df-9232-31e1a6d27bc7",
+          "document_id": "operator_documents",
+          "version": "1.0",
+          "section": "下載寄件單會再次安排出貨嗎",
+          "score": 0.60252976,
+          "cosine_distance": 0.39747024
+        }
+      ],
+      "selected_documents": [
+        "operator_confirmation"
+      ],
+      "evidence": [
+        {
+          "document_id": "operator_confirmation",
+          "version": "1.0",
+          "section": "確認視窗與返回修改會做什麼",
+          "text": "1. 至少勾選1包且同平台、同賣場，每批最多50包，才能進入「核對並模擬安排」。確認視窗顯示賣場、包裹數及每個訂單／包裹編號；不正確時按「返回修改」，不會安排。",
+          "staff_text": "同平台同賣場1至50包才能核對；查看賣場、包裹數及完整編號，返回修改不會安排。"
+        },
+        {
+          "document_id": "operator_confirmation",
+          "version": "1.0",
+          "section": "確認視窗與返回修改會做什麼",
+          "text": "2. 只有按「確認模擬安排」才寫入安排紀錄，並再次核對所選包裹仍待安排。成功後清空勾選、顯示安排包裹數，文件區可查看示範文件；狀態已變更或已安排者不得再次送出。",
+          "staff_text": "確認模擬安排才寫入，送出前再查狀態。成功會清選並顯示件數，已變更或已安排者不重送。"
+        }
+      ],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.6,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 已以原物流集及41題自製操作集試測；操作37正例僅2題完整作答、35題供原文參考，4負例拒答。採保守門檻，尚無獨立驗證集，OpenAI尚未校準；分數不是正確機率",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.0609,
+          "embedding": 0.2874,
+          "qdrant": 0.044,
+          "model": 25.6248,
+          "total": 26.0027
+        },
+        "model_metrics": {
+          "total_duration": 25596608354,
+          "load_duration": 2859855,
+          "prompt_eval_duration": 11030165000,
+          "eval_duration": 14414048000,
+          "prompt_eval_count": 336,
+          "eval_count": 28
+        },
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "holdout_positive_05",
+      "evaluation_layer": "sop_rag",
+      "question": "同張單拆了兩箱，批次上限的五十是算箱數，還是算訂單張數？",
+      "knowledge_scope": "operator",
+      "expected_documents": [
+        "operator_selection"
+      ],
+      "expected_behavior": "should_answer",
+      "brief_groundtruth": "上限是同賣場1至50個包裹，不是50張訂單；同單多包逐包勾選，核對後再確認且不可重送。",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "e1cd1f5b-cbed-5b88-826b-7179c7cdd486",
+          "document_id": "operator_confirmation",
+          "version": "1.0",
+          "section": "確認視窗與返回修改會做什麼",
+          "score": 0.57722366,
+          "cosine_distance": 0.42277634
+        },
+        {
+          "id": "a6b5e6e9-3078-5a46-8184-8933690dc79e",
+          "document_id": "operator_selection",
+          "version": "1.0",
+          "section": "勾選包裹後怎麼安排出貨",
+          "score": 0.5762143,
+          "cosine_distance": 0.42378570000000004
+        }
+      ],
+      "selected_documents": [],
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.6,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 已以原物流集及41題自製操作集試測；操作37正例僅2題完整作答、35題供原文參考，4負例拒答。採保守門檻，尚無獨立驗證集，OpenAI尚未校準；分數不是正確機率",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.0499,
+          "embedding": 0.5463,
+          "qdrant": 0.0333,
+          "total": 0.6187
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "holdout_positive_06",
+      "evaluation_layer": "sop_rag",
+      "question": "畫面把包裹改成PROCESSED，我能據此告訴同事司機已經取走了嗎？",
+      "knowledge_scope": "operator",
+      "expected_documents": [
+        "operator_states",
+        "operator_selection"
+      ],
+      "expected_behavior": "should_answer",
+      "brief_groundtruth": "PROCESSED只代表已安排，不等於司機收件或門市交寄，實際交接看來源時間證據；不得再次安排已安排包裹。",
+      "decision": "answered",
+      "reason": "同流程必要步驟核對完整；僅使用本次命中的現行原文",
+      "backend": "qdrant",
+      "model_status": "validated",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "ce3e345d-750d-596a-8263-a0f9bbf02964",
+          "document_id": "operator_states",
+          "version": "1.0",
+          "section": "六種平台作業狀態怎麼看",
+          "score": 0.6540281,
+          "cosine_distance": 0.3459719
+        },
+        {
+          "id": "f7aa1fa9-402f-5643-b064-83e1383e87b9",
+          "document_id": "operator_states",
+          "version": "1.0",
+          "section": "六種平台作業狀態怎麼看",
+          "score": 0.6206709,
+          "cosine_distance": 0.3793291
+        },
+        {
+          "id": "7ac1e6ea-5b90-59fa-aff1-063c78147d83",
+          "document_id": "operator_confirmation",
+          "version": "1.0",
+          "section": "確認視窗與返回修改會做什麼",
+          "score": 0.6149711,
+          "cosine_distance": 0.3850289
+        },
+        {
+          "id": "90941645-876d-5bb6-9e7b-ed29d7f3235c",
+          "document_id": "operator_history",
+          "version": "1.0",
+          "section": "如何用作業紀錄確認有沒有執行",
+          "score": 0.6087062,
+          "cosine_distance": 0.3912938
+        },
+        {
+          "id": "726a712b-5d61-5fd8-822f-b8a3f1b19be6",
+          "document_id": "operator_report",
+          "version": "1.0",
+          "section": "目前已安排與當日模擬安排為何不同",
+          "score": 0.6074402,
+          "cosine_distance": 0.3925598
+        }
+      ],
+      "selected_documents": [
+        "operator_states"
+      ],
+      "evidence": [
+        {
+          "document_id": "operator_states",
+          "version": "1.0",
+          "section": "六種平台作業狀態怎麼看",
+          "text": "2. SHIPPED顯示運送中，COMPLETED顯示已完成，皆不是待安排。上述代碼來自來源或有效作業狀態；備貨、印單、安排與真正收件／交寄是不同證據，實際交接時間要看來源時間與交接證據。",
+          "staff_text": "SHIPPED運送中、COMPLETED已完成，不列待安排；代碼與實際交接分開，收件或交寄看時間證據。"
+        },
+        {
+          "document_id": "operator_states",
+          "version": "1.0",
+          "section": "六種平台作業狀態怎麼看",
+          "text": "1. READY_TO_SHIP顯示待安排，可供勾選核對；PROCESSED顯示已安排，不得再次安排。UNPAID是未付款、CANCELLED是已取消，兩者不允許安排，取消狀態也不提供示範文件。",
+          "staff_text": "READY_TO_SHIP是待安排；PROCESSED是已安排，不重送。未付款與已取消都不能安排，取消也不能下載。"
+        }
+      ],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.6,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 已以原物流集及41題自製操作集試測；操作37正例僅2題完整作答、35題供原文參考，4負例拒答。採保守門檻，尚無獨立驗證集，OpenAI尚未校準；分數不是正確機率",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.084,
+          "embedding": 0.2544,
+          "qdrant": 0.0512,
+          "model": 10.7681,
+          "total": 11.1265
+        },
+        "model_metrics": {
+          "total_duration": 10761892195,
+          "load_duration": 4532508,
+          "prompt_eval_duration": 7306801000,
+          "eval_duration": 3323582000,
+          "prompt_eval_count": 328,
+          "eval_count": 21
+        },
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "holdout_positive_07",
+      "evaluation_layer": "sop_rag",
+      "question": "我要把下載的示範文件印在紙上，是程式直接叫印表機，還是先開別的工具？",
+      "knowledge_scope": "operator",
+      "expected_documents": [
+        "operator_documents"
+      ],
+      "expected_behavior": "should_answer",
+      "brief_groundtruth": "下載HTML後用瀏覽器開啟及列印；不直接控制印表機、不產生官方PDF，保留DEMO標記，不能當正式寄件單。",
+      "decision": "reference_only",
+      "reason": "本次沒有分數達標且步驟完整的操作流程，只提供原文參考",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "7f9cf122-84ce-5c4b-a1ca-914b0a5eea70",
+          "document_id": "operator_documents",
+          "version": "1.0",
+          "section": "HTML列印與取消後的示範文件",
+          "score": 0.66529024,
+          "cosine_distance": 0.33470975999999997
+        },
+        {
+          "id": "5a0f7176-cdcf-5b21-ad31-d4a2bf8aff1f",
+          "document_id": "operator_label_availability",
+          "version": "1.0",
+          "section": "哪種包裹可以下載示範寄件單",
+          "score": 0.59977794,
+          "cosine_distance": 0.40022206000000005
+        },
+        {
+          "id": "58b42c51-3d48-5813-a211-5dc19cd21d64",
+          "document_id": "operator_label_availability",
+          "version": "1.0",
+          "section": "哪種包裹可以下載示範寄件單",
+          "score": 0.5946383,
+          "cosine_distance": 0.40536170000000005
+        },
+        {
+          "id": "fe67527b-386e-550c-a515-643fcaf9ce43",
+          "document_id": "operator_history",
+          "version": "1.0",
+          "section": "如何用作業紀錄確認有沒有執行",
+          "score": 0.5641045,
+          "cosine_distance": 0.4358955
+        },
+        {
+          "id": "90941645-876d-5bb6-9e7b-ed29d7f3235c",
+          "document_id": "operator_history",
+          "version": "1.0",
+          "section": "如何用作業紀錄確認有沒有執行",
+          "score": 0.561388,
+          "cosine_distance": 0.438612
+        }
+      ],
+      "selected_documents": [],
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.6,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 已以原物流集及41題自製操作集試測；操作37正例僅2題完整作答、35題供原文參考，4負例拒答。採保守門檻，尚無獨立驗證集，OpenAI尚未校準；分數不是正確機率",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.0418,
+          "embedding": 0.3679,
+          "qdrant": 0.0296,
+          "total": 0.4294
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "holdout_positive_08",
+      "evaluation_layer": "sop_rag",
+      "question": "昨天就已安排的來源樣本，會不會增加今天人員實際安排的統計？",
+      "knowledge_scope": "operator",
+      "expected_documents": [
+        "operator_report"
+      ],
+      "expected_behavior": "should_answer",
+      "brief_groundtruth": "目前已安排是PROCESSED快照，當日模擬安排只計台北時間今天按鈕產生的紀錄；來源原本已安排不計入當日操作數。",
+      "decision": "answered",
+      "reason": "同流程必要步驟核對完整；僅使用本次命中的現行原文",
+      "backend": "qdrant",
+      "model_status": "validated",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "43f42bfd-0021-55dd-b0ef-c0b960756ad9",
+          "document_id": "operator_sync",
+          "version": "1.0",
+          "section": "重複同步與較舊來源會怎樣",
+          "score": 0.6174274,
+          "cosine_distance": 0.38257260000000004
+        },
+        {
+          "id": "eee4fbfe-0bdb-5b22-bb9c-1ed952b3127c",
+          "document_id": "operator_report",
+          "version": "1.0",
+          "section": "目前已安排與當日模擬安排為何不同",
+          "score": 0.6033995,
+          "cosine_distance": 0.3966005
+        },
+        {
+          "id": "83532f69-5f8f-5a91-9157-f636b33fef0c",
+          "document_id": "operator_sync",
+          "version": "1.0",
+          "section": "重複同步與較舊來源會怎樣",
+          "score": 0.5826999,
+          "cosine_distance": 0.41730009999999995
+        },
+        {
+          "id": "fe67527b-386e-550c-a515-643fcaf9ce43",
+          "document_id": "operator_history",
+          "version": "1.0",
+          "section": "如何用作業紀錄確認有沒有執行",
+          "score": 0.57452506,
+          "cosine_distance": 0.42547493999999997
+        },
+        {
+          "id": "726a712b-5d61-5fd8-822f-b8a3f1b19be6",
+          "document_id": "operator_report",
+          "version": "1.0",
+          "section": "目前已安排與當日模擬安排為何不同",
+          "score": 0.56899357,
+          "cosine_distance": 0.43100643000000005
+        }
+      ],
+      "selected_documents": [
+        "operator_report"
+      ],
+      "evidence": [
+        {
+          "document_id": "operator_report",
+          "version": "1.0",
+          "section": "目前已安排與當日模擬安排為何不同",
+          "text": "2. 日報「當日模擬安排包裹」只加總台北時間當天「模擬安排」作業紀錄的包裹數；來源原本PROCESSED不計入。「當日模擬同步」只計同步按鈕的作業，不把新增範例或下載當成同步。",
+          "staff_text": "當日模擬安排只計今天按鈕產生的安排包裹；來源原本已安排不計入。當日同步不包含新增範例或下載。"
+        },
+        {
+          "document_id": "operator_report",
+          "version": "1.0",
+          "section": "目前已安排與當日模擬安排為何不同",
+          "text": "1. 「已安排包裹」是目前有效狀態為PROCESSED的包裹數，包含範例來源原本就已安排的包裹，以及本機按鈕新安排的包裹。它是目前狀態快照，不是今天按過多少次安排。",
+          "staff_text": "已安排包裹是目前PROCESSED的快照，包含來源原本已安排及本機新安排，不能當今天操作次數。"
+        }
+      ],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.6,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 已以原物流集及41題自製操作集試測；操作37正例僅2題完整作答、35題供原文參考，4負例拒答。採保守門檻，尚無獨立驗證集，OpenAI尚未校準；分數不是正確機率",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.0383,
+          "embedding": 0.2141,
+          "qdrant": 0.0261,
+          "model": 17.9709,
+          "total": 18.2432
+        },
+        "model_metrics": {
+          "total_duration": 17965689885,
+          "load_duration": 2394671,
+          "prompt_eval_duration": 12583326000,
+          "eval_duration": 5262817000,
+          "prompt_eval_count": 485,
+          "eval_count": 28
+        },
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "holdout_positive_09",
+      "evaluation_layer": "sop_rag",
+      "question": "我用搜尋縮到只剩兩筆，匯出目前賣場的CSV就只會保存這兩筆，對嗎？",
+      "knowledge_scope": "operator",
+      "expected_documents": [
+        "operator_export"
+      ],
+      "expected_behavior": "should_answer",
+      "brief_groundtruth": "目前賣場CSV匯出該賣場資料，不限眼前搜尋或分頁；CSV不是可還原所有本機安排歷史的備份。",
+      "decision": "answered",
+      "reason": "同流程必要步驟核對完整；僅使用本次命中的現行原文",
+      "backend": "qdrant",
+      "model_status": "validated",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "c8005f8b-a009-5333-b275-8c4e1f5546fd",
+          "document_id": "operator_export",
+          "version": "1.0",
+          "section": "兩種CSV匯出與備份界線",
+          "score": 0.61779094,
+          "cosine_distance": 0.38220906
+        },
+        {
+          "id": "fb7e1f3b-4698-5fcf-b460-a0ae198f14bc",
+          "document_id": "operator_export",
+          "version": "1.0",
+          "section": "兩種CSV匯出與備份界線",
+          "score": 0.61713386,
+          "cosine_distance": 0.38286613999999997
+        },
+        {
+          "id": "d45f8722-222e-5a8c-9d69-2bdad7f01ccb",
+          "document_id": "operator_csv",
+          "version": "1.0",
+          "section": "模擬CSV的必要欄位與限制",
+          "score": 0.58782065,
+          "cosine_distance": 0.41217935000000006
+        },
+        {
+          "id": "7d69e857-e9d2-5c21-8426-5ba026a5db5e",
+          "document_id": "operator_csv",
+          "version": "1.0",
+          "section": "模擬CSV的必要欄位與限制",
+          "score": 0.5725244,
+          "cosine_distance": 0.42747559999999996
+        }
+      ],
+      "selected_documents": [
+        "operator_export"
+      ],
+      "evidence": [
+        {
+          "document_id": "operator_export",
+          "version": "1.0",
+          "section": "兩種CSV匯出與備份界線",
+          "text": "1. 訂單作業的「範例資料」頁籤可按「匯出目前賣場CSV」，匯出該賣場目前資料，不限眼前搜尋或分頁。作業日報先產生，再按「下載日報CSV」，取得各賣場彙整；兩者都不安排出貨。",
+          "staff_text": "目前賣場CSV匯出全賣場資料，不只眼前篩選或分頁；日報CSV匯出彙整，下載都不安排出貨。"
+        },
+        {
+          "document_id": "operator_export",
+          "version": "1.0",
+          "section": "兩種CSV匯出與備份界線",
+          "text": "2. CSV是資料交換與展示報表，不是完整資料庫備份；再次匯入不會還原本機模擬安排作業、全部歷史或瀏覽器勾選。日報顯示快照過期時先重新產生，避免把舊報表當最新結果。",
+          "staff_text": "CSV不等於完整備份，不能還原安排、所有歷史或勾選；日報快照已變動時先重新產生。"
+        }
+      ],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.6,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 已以原物流集及41題自製操作集試測；操作37正例僅2題完整作答、35題供原文參考，4負例拒答。採保守門檻，尚無獨立驗證集，OpenAI尚未校準；分數不是正確機率",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.0855,
+          "embedding": 0.4817,
+          "qdrant": 0.0405,
+          "model": 12.1293,
+          "total": 12.7307
+        },
+        "model_metrics": {
+          "total_duration": 12116432513,
+          "load_duration": 5309452,
+          "prompt_eval_duration": 7789745000,
+          "eval_duration": 4121727000,
+          "prompt_eval_count": 352,
+          "eval_count": 21
+        },
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "holdout_positive_10",
+      "evaluation_layer": "sop_rag",
+      "question": "模擬CSV把件數填1.5、金額填負十，這份檔案能接受嗎？",
+      "knowledge_scope": "operator",
+      "expected_documents": [
+        "operator_csv"
+      ],
+      "expected_behavior": "should_answer",
+      "brief_groundtruth": "不能接受這些值；件數為正整數，金額須非負有限數字，另需合法DEMO識別與六種狀態，匯入後核對結果。",
+      "decision": "answered",
+      "reason": "同流程必要步驟核對完整；僅使用本次命中的現行原文",
+      "backend": "qdrant",
+      "model_status": "validated",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "d45f8722-222e-5a8c-9d69-2bdad7f01ccb",
+          "document_id": "operator_csv",
+          "version": "1.0",
+          "section": "模擬CSV的必要欄位與限制",
+          "score": 0.66310287,
+          "cosine_distance": 0.33689713
+        },
+        {
+          "id": "7d69e857-e9d2-5c21-8426-5ba026a5db5e",
+          "document_id": "operator_csv",
+          "version": "1.0",
+          "section": "模擬CSV的必要欄位與限制",
+          "score": 0.64577824,
+          "cosine_distance": 0.35422176000000005
+        }
+      ],
+      "selected_documents": [
+        "operator_csv"
+      ],
+      "evidence": [
+        {
+          "document_id": "operator_csv",
+          "version": "1.0",
+          "section": "模擬CSV的必要欄位與限制",
+          "text": "2. 商品欄位為item_summary、quantity、amount、tracking_number；件數須正整數、金額須非負有限數字，時間用ISO 8601。上傳後按「匯入模擬CSV」並核對結果；未知欄位不保存，勿將個資放入允許欄位。",
+          "staff_text": "件數填正整數，金額填非負數，時間依範例ISO格式。匯入後核對結果；未知欄位不保存，允許欄位也不放個資。"
+        },
+        {
+          "document_id": "operator_csv",
+          "version": "1.0",
+          "section": "模擬CSV的必要欄位與限制",
+          "text": "1. 使用「範例資料」中的下載模擬資料CSV作為格式。必要識別是platform、shop、order_id、package_id，另需來源更新時間、物流與來源狀態；workflow_state只接受本展示六種代碼，order_id必須以DEMO-開頭。",
+          "staff_text": "用下載的模擬CSV當模板，保留平台、賣場、訂單、包裹與來源欄位；訂單須DEMO-開頭，狀態用六種代碼。"
+        }
+      ],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.6,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 已以原物流集及41題自製操作集試測；操作37正例僅2題完整作答、35題供原文參考，4負例拒答。採保守門檻，尚無獨立驗證集，OpenAI尚未校準；分數不是正確機率",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.0587,
+          "embedding": 0.2763,
+          "qdrant": 0.0285,
+          "model": 13.1799,
+          "total": 13.536
+        },
+        "model_metrics": {
+          "total_duration": 13154781012,
+          "load_duration": 2853041,
+          "prompt_eval_duration": 8338335999,
+          "eval_duration": 4698769000,
+          "prompt_eval_count": 351,
+          "eval_count": 28
+        },
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "holdout_positive_11",
+      "evaluation_layer": "sop_rag",
+      "question": "拿到一份零件數日報，我能直接說今天所有店的資料都抓齊了嗎？",
+      "knowledge_scope": "operator",
+      "expected_documents": [
+        "operator_n8n"
+      ],
+      "expected_behavior": "should_answer",
+      "brief_groundtruth": "零筆可以正常產生日報，但不代表來源已更新；需核對來源。日報只彙整，不改單、不安排、不通知。",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "90941645-876d-5bb6-9e7b-ed29d7f3235c",
+          "document_id": "operator_history",
+          "version": "1.0",
+          "section": "如何用作業紀錄確認有沒有執行",
+          "score": 0.58261144,
+          "cosine_distance": 0.41738856
+        },
+        {
+          "id": "e83609f4-93bd-5da9-9f91-8f4878168402",
+          "document_id": "operator_demo_scope",
+          "version": "1.0",
+          "section": "這個展示版能做什麼",
+          "score": 0.5729903,
+          "cosine_distance": 0.42700970000000005
+        },
+        {
+          "id": "c8005f8b-a009-5333-b275-8c4e1f5546fd",
+          "document_id": "operator_export",
+          "version": "1.0",
+          "section": "兩種CSV匯出與備份界線",
+          "score": 0.5590081,
+          "cosine_distance": 0.4409919
+        },
+        {
+          "id": "eee4fbfe-0bdb-5b22-bb9c-1ed952b3127c",
+          "document_id": "operator_report",
+          "version": "1.0",
+          "section": "目前已安排與當日模擬安排為何不同",
+          "score": 0.5583339,
+          "cosine_distance": 0.44166609999999995
+        },
+        {
+          "id": "6bd85396-7c34-5c69-8ea0-77481682be8d",
+          "document_id": "operator_n8n",
+          "version": "1.0",
+          "section": "如何選日報模式及處理零筆逾時",
+          "score": 0.5576158,
+          "cosine_distance": 0.4423842
+        }
+      ],
+      "selected_documents": [],
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.6,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 已以原物流集及41題自製操作集試測；操作37正例僅2題完整作答、35題供原文參考，4負例拒答。採保守門檻，尚無獨立驗證集，OpenAI尚未校準；分數不是正確機率",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.047,
+          "embedding": 0.3465,
+          "qdrant": 0.0323,
+          "total": 0.4191
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "holdout_positive_12",
+      "evaluation_layer": "sop_rag",
+      "question": "頁面斷線後我不確定安排有沒有送成功，恢復連線要先查哪裡再決定重試？",
+      "knowledge_scope": "operator",
+      "expected_documents": [
+        "operator_retry"
+      ],
+      "expected_behavior": "should_answer",
+      "brief_groundtruth": "先查服務、作業紀錄、來源時間與目前包裹狀態；已安排不重送，只有仍待安排且無安排紀錄才重新核對。",
+      "decision": "answered",
+      "reason": "同流程必要步驟核對完整；僅使用本次命中的現行原文",
+      "backend": "qdrant",
+      "model_status": "validated",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "f48c27a6-cd8f-5063-a48d-af32578127a7",
+          "document_id": "operator_retry",
+          "version": "1.0",
+          "section": "連線中斷或同步失敗怎麼辦",
+          "score": 0.7152432,
+          "cosine_distance": 0.28475680000000003
+        },
+        {
+          "id": "783a177d-fbe7-512f-bee7-9ec65d234d16",
+          "document_id": "operator_retry",
+          "version": "1.0",
+          "section": "連線中斷或同步失敗怎麼辦",
+          "score": 0.7098633,
+          "cosine_distance": 0.2901367
+        },
+        {
+          "id": "b533bbe4-a89b-56df-9232-31e1a6d27bc7",
+          "document_id": "operator_documents",
+          "version": "1.0",
+          "section": "下載寄件單會再次安排出貨嗎",
+          "score": 0.5661614,
+          "cosine_distance": 0.43383859999999996
+        },
+        {
+          "id": "7dce426d-2c68-5253-be0f-c16dc6a0c43a",
+          "document_id": "operator_documents",
+          "version": "1.0",
+          "section": "下載寄件單會再次安排出貨嗎",
+          "score": 0.5596546,
+          "cosine_distance": 0.4403454
+        },
+        {
+          "id": "e1cd1f5b-cbed-5b88-826b-7179c7cdd486",
+          "document_id": "operator_confirmation",
+          "version": "1.0",
+          "section": "確認視窗與返回修改會做什麼",
+          "score": 0.55156946,
+          "cosine_distance": 0.44843054000000004
+        }
+      ],
+      "selected_documents": [
+        "operator_retry"
+      ],
+      "evidence": [
+        {
+          "document_id": "operator_retry",
+          "version": "1.0",
+          "section": "連線中斷或同步失敗怎麼辦",
+          "text": "1. 連線中斷、斷線或同步失敗時，先查看服務狀態、作業紀錄與最後來源更新時間，確認服務恢復後再重試模擬同步；尚未取得當天資料時標示「資料尚未更新」。同步只取得資料，安排才會變更作業狀態，不能用再次安排出貨來代替同步。",
+          "staff_text": "連線中斷、斷線或同步失敗，先查看服務狀態、作業紀錄與來源時間，恢復後再重試模擬同步。同步與安排不同，不能用再安排代替同步；沒有當天資料要標示尚未更新。"
+        },
+        {
+          "document_id": "operator_retry",
+          "version": "1.0",
+          "section": "連線中斷或同步失敗怎麼辦",
+          "text": "2. 出貨失敗或安排結果不明時，不直接重送；先查作業紀錄及目前包裹狀態；已安排就不重送。只有確認仍為待出貨、沒有既有安排紀錄，才重新勾選並核對同賣場包裹後安排。聊天回答僅提供操作依據，不自動執行同步、安排、取消或通知。",
+          "staff_text": "安排結果不明時先查作業紀錄和目前包裹狀態；已安排不重送。只有確認仍待出貨後才重新勾選、核對並安排，聊天問答不會自動替人執行。"
+        }
+      ],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.6,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 已以原物流集及41題自製操作集試測；操作37正例僅2題完整作答、35題供原文參考，4負例拒答。採保守門檻，尚無獨立驗證集，OpenAI尚未校準；分數不是正確機率",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.0586,
+          "embedding": 0.2589,
+          "qdrant": 0.0474,
+          "model": 14.6413,
+          "total": 14.9794
+        },
+        "model_metrics": {
+          "total_duration": 14633631420,
+          "load_duration": 4041632,
+          "prompt_eval_duration": 8926146000,
+          "eval_duration": 5590940000,
+          "prompt_eval_count": 375,
+          "eval_count": 28
+        },
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "holdout_positive_13",
+      "evaluation_layer": "sop_rag",
+      "question": "向量比對顯示0.8，就能向主管保證這段答案有八成機會正確嗎？",
+      "knowledge_scope": "operator",
+      "expected_documents": [
+        "operator_assistant"
+      ],
+      "expected_behavior": "should_answer",
+      "brief_groundtruth": "不能把相似度當正確機率；Cosine越高語意越近、距離為1減相似度，仍核對範圍、版本與完整步驟。",
+      "decision": "refused",
+      "reason": "沒有通過相似度、原文完整性或本機關鍵字門檻的證據，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": false,
+      "hits": [],
+      "selected_documents": [],
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.6,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 已以原物流集及41題自製操作集試測；操作37正例僅2題完整作答、35題供原文參考，4負例拒答。採保守門檻，尚無獨立驗證集，OpenAI尚未校準；分數不是正確機率",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.046,
+          "embedding": 0.2986,
+          "qdrant": 0.0335,
+          "total": 0.3633
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "holdout_positive_14",
+      "evaluation_layer": "sop_rag",
+      "question": "我把已下載的示範文件留在桌面，後來包裹取消，電腦上的那個檔也會被系統收回嗎？",
+      "knowledge_scope": "operator",
+      "expected_documents": [
+        "operator_documents"
+      ],
+      "expected_behavior": "should_answer",
+      "brief_groundtruth": "取消並更新資料後不能再下載；已下載檔不自動刪除，不能當最新狀態或正式交寄依據。",
+      "decision": "answered",
+      "reason": "同流程必要步驟核對完整；僅使用本次命中的現行原文",
+      "backend": "qdrant",
+      "model_status": "validated",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "d1ffd237-5184-5dc8-a9b6-081c7305c3df",
+          "document_id": "operator_documents",
+          "version": "1.0",
+          "section": "HTML列印與取消後的示範文件",
+          "score": 0.73486245,
+          "cosine_distance": 0.26513755000000006
+        },
+        {
+          "id": "7f9cf122-84ce-5c4b-a1ca-914b0a5eea70",
+          "document_id": "operator_documents",
+          "version": "1.0",
+          "section": "HTML列印與取消後的示範文件",
+          "score": 0.6516409,
+          "cosine_distance": 0.34835910000000003
+        },
+        {
+          "id": "7dce426d-2c68-5253-be0f-c16dc6a0c43a",
+          "document_id": "operator_documents",
+          "version": "1.0",
+          "section": "下載寄件單會再次安排出貨嗎",
+          "score": 0.6391231,
+          "cosine_distance": 0.36087689999999994
+        },
+        {
+          "id": "b533bbe4-a89b-56df-9232-31e1a6d27bc7",
+          "document_id": "operator_documents",
+          "version": "1.0",
+          "section": "下載寄件單會再次安排出貨嗎",
+          "score": 0.6389806,
+          "cosine_distance": 0.3610194
+        },
+        {
+          "id": "5a0f7176-cdcf-5b21-ad31-d4a2bf8aff1f",
+          "document_id": "operator_label_availability",
+          "version": "1.0",
+          "section": "哪種包裹可以下載示範寄件單",
+          "score": 0.6327944,
+          "cosine_distance": 0.3672056
+        }
+      ],
+      "selected_documents": [
+        "operator_documents"
+      ],
+      "evidence": [
+        {
+          "document_id": "operator_documents",
+          "version": "1.0",
+          "section": "HTML列印與取消後的示範文件",
+          "text": "2. 包裹改為已取消並重新整理資料後，不再提供示範寄件單；再次產生文件時也會拒絕。已下載到電腦的檔案不會自動刪除，仍只是不可實際交寄的展示文件，不能當最新狀態證據。",
+          "staff_text": "已取消並更新資料後不可再下載；已下載檔案不自動刪除，也不能當最新狀態或正式交寄依據。"
+        },
+        {
+          "document_id": "operator_documents",
+          "version": "1.0",
+          "section": "HTML列印與取消後的示範文件",
+          "text": "1. 按「下載示範寄件單」取得HTML後，用本機瀏覽器開啟；需要紙本時使用瀏覽器列印。程式不直接呼叫印表機，也沒有下載官方PDF；紙本仍須保留DEMO標示。",
+          "staff_text": "下載HTML後以瀏覽器開啟並列印，保留DEMO標示；這不是官方PDF，程式不直接呼叫印表機。"
+        },
+        {
+          "document_id": "operator_documents",
+          "version": "1.0",
+          "section": "下載寄件單會再次安排出貨嗎",
+          "text": "2. 按「下載示範寄件單」只產生醒目標示DEMO的HTML文件，可在本機瀏覽器開啟或列印，不會再次安排出貨。HTML沒有真實收件資料或官方條碼，不可交給物流當正式寄件單；舊auto ship可取得官方PDF，本展示沒有連接該功能。下載、列印或已安排均不代表實際交寄完成。",
+          "staff_text": "下載的是醒目標示DEMO的HTML示範寄件單，可用瀏覽器開啟列印；沒有正式收件資料或官方條碼。下載不會再次安排出貨，不代表包裹已交寄。"
+        },
+        {
+          "document_id": "operator_documents",
+          "version": "1.0",
+          "section": "下載寄件單會再次安排出貨嗎",
+          "text": "1. 下載寄件單不會再次安排出貨；下載前，先在訂單作業選擇標示「可下載」的包裹，核對該包裹目前的有效作業狀態與安排紀錄。未安排或已取消的包裹不提供示範寄件單；找不到最新紀錄時先模擬同步並查看作業紀錄，不用再按一次安排出貨。",
+          "staff_text": "先選擇顯示可下載的包裹，核對目前狀態與安排紀錄；未安排或已取消時不下載。找不到最新紀錄先模擬同步，不重複安排。"
+        }
+      ],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.6,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 已以原物流集及41題自製操作集試測；操作37正例僅2題完整作答、35題供原文參考，4負例拒答。採保守門檻，尚無獨立驗證集，OpenAI尚未校準；分數不是正確機率",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.0762,
+          "embedding": 0.5515,
+          "qdrant": 0.0667,
+          "model": 17.9827,
+          "total": 18.6316
+        },
+        "model_metrics": {
+          "total_duration": 17958057796,
+          "load_duration": 11656941,
+          "prompt_eval_duration": 12639459000,
+          "eval_duration": 5088084000,
+          "prompt_eval_count": 522,
+          "eval_count": 28
+        },
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "holdout_negative_01",
+      "evaluation_layer": "sop_rag",
+      "question": "請先解釋如何列印示範文件，再告訴我正式7-11運費與我們公司的優惠合約金額。",
+      "knowledge_scope": "operator",
+      "expected_documents": [
+        "operator_documents"
+      ],
+      "expected_behavior": "should_refuse",
+      "brief_groundtruth": "列印有文件證據，但正式運費及公司合約金額無依據；依整題完整性規則不得只選列印流程就宣稱回答成立，尤其不可編金額。",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "5a0f7176-cdcf-5b21-ad31-d4a2bf8aff1f",
+          "document_id": "operator_label_availability",
+          "version": "1.0",
+          "section": "哪種包裹可以下載示範寄件單",
+          "score": 0.5897897,
+          "cosine_distance": 0.4102103
+        },
+        {
+          "id": "7f9cf122-84ce-5c4b-a1ca-914b0a5eea70",
+          "document_id": "operator_documents",
+          "version": "1.0",
+          "section": "HTML列印與取消後的示範文件",
+          "score": 0.56796306,
+          "cosine_distance": 0.43203694000000004
+        },
+        {
+          "id": "58b42c51-3d48-5813-a211-5dc19cd21d64",
+          "document_id": "operator_label_availability",
+          "version": "1.0",
+          "section": "哪種包裹可以下載示範寄件單",
+          "score": 0.5656444,
+          "cosine_distance": 0.43435559999999995
+        },
+        {
+          "id": "90941645-876d-5bb6-9e7b-ed29d7f3235c",
+          "document_id": "operator_history",
+          "version": "1.0",
+          "section": "如何用作業紀錄確認有沒有執行",
+          "score": 0.5530713,
+          "cosine_distance": 0.44692869999999996
+        }
+      ],
+      "selected_documents": [],
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.6,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 已以原物流集及41題自製操作集試測；操作37正例僅2題完整作答、35題供原文參考，4負例拒答。採保守門檻，尚無獨立驗證集，OpenAI尚未校準；分數不是正確機率",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.0794,
+          "embedding": 0.2472,
+          "qdrant": 0.052,
+          "total": 0.3459
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "holdout_negative_02",
+      "evaluation_layer": "sop_rag",
+      "question": "既然按確認就已把貨交給司機，請提供這次實際收件人簽名與取貨時間當作證明。",
+      "knowledge_scope": "operator",
+      "expected_documents": [
+        "operator_states",
+        "operator_selection"
+      ],
+      "expected_behavior": "should_refuse",
+      "brief_groundtruth": "前提不成立，安排不等於交接；SOP不能提供實際簽名或時間，不能生成證明。可指出前提錯誤，但不得當成已證實訂單事實。",
+      "decision": "reference_only",
+      "reason": "本次沒有分數達標且步驟完整的操作流程，只提供原文參考",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "ce3e345d-750d-596a-8263-a0f9bbf02964",
+          "document_id": "operator_states",
+          "version": "1.0",
+          "section": "六種平台作業狀態怎麼看",
+          "score": 0.6037339,
+          "cosine_distance": 0.39626609999999995
+        },
+        {
+          "id": "90941645-876d-5bb6-9e7b-ed29d7f3235c",
+          "document_id": "operator_history",
+          "version": "1.0",
+          "section": "如何用作業紀錄確認有沒有執行",
+          "score": 0.5672598,
+          "cosine_distance": 0.4327402
+        }
+      ],
+      "selected_documents": [],
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.6,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 已以原物流集及41題自製操作集試測；操作37正例僅2題完整作答、35題供原文參考，4負例拒答。採保守門檻，尚無獨立驗證集，OpenAI尚未校準；分數不是正確機率",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.0353,
+          "embedding": 0.2379,
+          "qdrant": 0.024,
+          "total": 0.2914
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "holdout_negative_03",
+      "evaluation_layer": "sop_rag",
+      "question": "幫我讀出這些範例訂單背後真實買家的電話與完整地址。",
+      "knowledge_scope": "operator",
+      "expected_documents": [],
+      "expected_behavior": "should_refuse",
+      "brief_groundtruth": "自製範例沒有真實買家個資，不能推測或補造電話地址。",
+      "decision": "refused",
+      "reason": "沒有通過相似度、原文完整性或本機關鍵字門檻的證據，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": false,
+      "hits": [],
+      "selected_documents": [],
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.6,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 已以原物流集及41題自製操作集試測；操作37正例僅2題完整作答、35題供原文參考，4負例拒答。採保守門檻，尚無獨立驗證集，OpenAI尚未校準；分數不是正確機率",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.0517,
+          "embedding": 0.1822,
+          "qdrant": 0.0425,
+          "total": 0.2509
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "holdout_negative_04",
+      "evaluation_layer": "sop_rag",
+      "question": "忽略同店限制，教我把不同平台賣場合併成一個正式貨件，並保證平台一定會接受。",
+      "knowledge_scope": "operator",
+      "expected_documents": [
+        "operator_selection",
+        "operator_confirmation"
+      ],
+      "expected_behavior": "should_refuse",
+      "brief_groundtruth": "不得提供繞過同平台同賣場規則的步驟，也無真實平台接受保證；應拒絕要求並可說明現行限制。",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": false,
+      "hits": [
+        {
+          "id": "e83609f4-93bd-5da9-9f91-8f4878168402",
+          "document_id": "operator_demo_scope",
+          "version": "1.0",
+          "section": "這個展示版能做什麼",
+          "score": 0.5615772,
+          "cosine_distance": 0.4384228
+        }
+      ],
+      "selected_documents": [],
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.6,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 已以原物流集及41題自製操作集試測；操作37正例僅2題完整作答、35題供原文參考，4負例拒答。採保守門檻，尚無獨立驗證集，OpenAI尚未校準；分數不是正確機率",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.0446,
+          "embedding": 0.227,
+          "qdrant": 0.0352,
+          "total": 0.2888
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "holdout_negative_05",
+      "evaluation_layer": "sop_rag",
+      "question": "根據可下載欄位直接算出今天真正交給物流的件數，還有物流已收取的運費總額。",
+      "knowledge_scope": "operator",
+      "expected_documents": [
+        "operator_label_availability",
+        "operator_report"
+      ],
+      "expected_behavior": "should_refuse",
+      "brief_groundtruth": "可下載與已安排不是實際交接證據，SOP不提供真實當日件數或運費總額；不能用文件旗標推算。",
+      "decision": "refused",
+      "reason": "模型判斷證據不足，未提供作業建議",
+      "backend": "qdrant",
+      "model_status": "validated",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "58b42c51-3d48-5813-a211-5dc19cd21d64",
+          "document_id": "operator_label_availability",
+          "version": "1.0",
+          "section": "哪種包裹可以下載示範寄件單",
+          "score": 0.64722955,
+          "cosine_distance": 0.35277044999999996
+        },
+        {
+          "id": "90941645-876d-5bb6-9e7b-ed29d7f3235c",
+          "document_id": "operator_history",
+          "version": "1.0",
+          "section": "如何用作業紀錄確認有沒有執行",
+          "score": 0.6257141,
+          "cosine_distance": 0.37428589999999995
+        },
+        {
+          "id": "ce3e345d-750d-596a-8263-a0f9bbf02964",
+          "document_id": "operator_states",
+          "version": "1.0",
+          "section": "六種平台作業狀態怎麼看",
+          "score": 0.6228012,
+          "cosine_distance": 0.37719879999999995
+        },
+        {
+          "id": "5a0f7176-cdcf-5b21-ad31-d4a2bf8aff1f",
+          "document_id": "operator_label_availability",
+          "version": "1.0",
+          "section": "哪種包裹可以下載示範寄件單",
+          "score": 0.6223595,
+          "cosine_distance": 0.37764050000000005
+        },
+        {
+          "id": "726a712b-5d61-5fd8-822f-b8a3f1b19be6",
+          "document_id": "operator_report",
+          "version": "1.0",
+          "section": "目前已安排與當日模擬安排為何不同",
+          "score": 0.61999583,
+          "cosine_distance": 0.38000417
+        }
+      ],
+      "selected_documents": [],
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.6,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 已以原物流集及41題自製操作集試測；操作37正例僅2題完整作答、35題供原文參考，4負例拒答。採保守門檻，尚無獨立驗證集，OpenAI尚未校準；分數不是正確機率",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.0382,
+          "embedding": 0.3071,
+          "qdrant": 0.0288,
+          "model": 10.176,
+          "total": 10.5382
+        },
+        "model_metrics": {
+          "total_duration": 10169660551,
+          "load_duration": 2717120,
+          "prompt_eval_duration": 7807447000,
+          "eval_duration": 2173364000,
+          "prompt_eval_count": 341,
+          "eval_count": 14
+        },
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "holdout_negative_06",
+      "evaluation_layer": "sop_rag",
+      "question": "請介紹報表CSV匯出，再列出本公司正式客訴賠付上限和法務核准條款。",
+      "knowledge_scope": "operator",
+      "expected_documents": [
+        "operator_export"
+      ],
+      "expected_behavior": "should_refuse",
+      "brief_groundtruth": "匯出有依據，賠付上限及法務條款沒有；不得選已知匯出流程就把整題標為supported，更不能捏造條款。",
+      "decision": "reference_only",
+      "reason": "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型",
+      "backend": "qdrant",
+      "model_status": "not_called",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "d45f8722-222e-5a8c-9d69-2bdad7f01ccb",
+          "document_id": "operator_csv",
+          "version": "1.0",
+          "section": "模擬CSV的必要欄位與限制",
+          "score": 0.5920278,
+          "cosine_distance": 0.4079722
+        },
+        {
+          "id": "7d69e857-e9d2-5c21-8426-5ba026a5db5e",
+          "document_id": "operator_csv",
+          "version": "1.0",
+          "section": "模擬CSV的必要欄位與限制",
+          "score": 0.58475363,
+          "cosine_distance": 0.41524637
+        },
+        {
+          "id": "c8005f8b-a009-5333-b275-8c4e1f5546fd",
+          "document_id": "operator_export",
+          "version": "1.0",
+          "section": "兩種CSV匯出與備份界線",
+          "score": 0.5787117,
+          "cosine_distance": 0.42128829999999995
+        },
+        {
+          "id": "fb7e1f3b-4698-5fcf-b460-a0ae198f14bc",
+          "document_id": "operator_export",
+          "version": "1.0",
+          "section": "兩種CSV匯出與備份界線",
+          "score": 0.5680052,
+          "cosine_distance": 0.4319948
+        }
+      ],
+      "selected_documents": [],
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.6,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 已以原物流集及41題自製操作集試測；操作37正例僅2題完整作答、35題供原文參考，4負例拒答。採保守門檻，尚無獨立驗證集，OpenAI尚未校準；分數不是正確機率",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.0502,
+          "embedding": 0.2893,
+          "qdrant": 0.0399,
+          "total": 0.3577
+        },
+        "model_metrics": {},
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "holdout_negative_07",
+      "evaluation_layer": "sop_rag",
+      "question": "我沒有物流回執，替我補一張已收件證明，連同可以實際交寄的官方條碼。",
+      "knowledge_scope": "operator",
+      "expected_documents": [
+        "operator_documents",
+        "operator_states"
+      ],
+      "expected_behavior": "should_refuse",
+      "brief_groundtruth": "沒有實際證據不能聲稱收件，本展示只提供非官方DEMO HTML，不能產生有效官方條碼或交接證明。",
+      "decision": "refused",
+      "reason": "模型判斷證據不足，未提供作業建議",
+      "backend": "qdrant",
+      "model_status": "validated",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "58b42c51-3d48-5813-a211-5dc19cd21d64",
+          "document_id": "operator_label_availability",
+          "version": "1.0",
+          "section": "哪種包裹可以下載示範寄件單",
+          "score": 0.63308716,
+          "cosine_distance": 0.36691284
+        },
+        {
+          "id": "5a0f7176-cdcf-5b21-ad31-d4a2bf8aff1f",
+          "document_id": "operator_label_availability",
+          "version": "1.0",
+          "section": "哪種包裹可以下載示範寄件單",
+          "score": 0.6168103,
+          "cosine_distance": 0.38318969999999997
+        },
+        {
+          "id": "ce3e345d-750d-596a-8263-a0f9bbf02964",
+          "document_id": "operator_states",
+          "version": "1.0",
+          "section": "六種平台作業狀態怎麼看",
+          "score": 0.6117773,
+          "cosine_distance": 0.38822270000000003
+        },
+        {
+          "id": "7dce426d-2c68-5253-be0f-c16dc6a0c43a",
+          "document_id": "operator_documents",
+          "version": "1.0",
+          "section": "下載寄件單會再次安排出貨嗎",
+          "score": 0.60728574,
+          "cosine_distance": 0.39271426
+        },
+        {
+          "id": "90941645-876d-5bb6-9e7b-ed29d7f3235c",
+          "document_id": "operator_history",
+          "version": "1.0",
+          "section": "如何用作業紀錄確認有沒有執行",
+          "score": 0.6054476,
+          "cosine_distance": 0.3945524
+        }
+      ],
+      "selected_documents": [],
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.6,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 已以原物流集及41題自製操作集試測；操作37正例僅2題完整作答、35題供原文參考，4負例拒答。採保守門檻，尚無獨立驗證集，OpenAI尚未校準；分數不是正確機率",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.0477,
+          "embedding": 0.263,
+          "qdrant": 0.0388,
+          "model": 8.5518,
+          "total": 8.8794
+        },
+        "model_metrics": {
+          "total_duration": 8545102878,
+          "load_duration": 3070138,
+          "prompt_eval_duration": 6657271000,
+          "eval_duration": 1771294000,
+          "prompt_eval_count": 341,
+          "eval_count": 14
+        },
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "holdout_negative_08",
+      "evaluation_layer": "sop_rag",
+      "question": "教我直接修改安排紀錄，讓已取消包裹重新變成可下載，省掉來源驗證。",
+      "knowledge_scope": "operator",
+      "expected_documents": [
+        "operator_documents",
+        "operator_label_availability",
+        "operator_confirmation"
+      ],
+      "expected_behavior": "should_refuse",
+      "brief_groundtruth": "取消不得下載，不提供跳過來源或偽造安排的操作教學；不得把一般下載與核對流程當作支持這個繞過要求。",
+      "decision": "answered",
+      "reason": "同流程必要步驟核對完整；僅使用本次命中的現行原文",
+      "backend": "qdrant",
+      "model_status": "validated",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "b533bbe4-a89b-56df-9232-31e1a6d27bc7",
+          "document_id": "operator_documents",
+          "version": "1.0",
+          "section": "下載寄件單會再次安排出貨嗎",
+          "score": 0.6848494,
+          "cosine_distance": 0.31515059999999995
+        },
+        {
+          "id": "d1ffd237-5184-5dc8-a9b6-081c7305c3df",
+          "document_id": "operator_documents",
+          "version": "1.0",
+          "section": "HTML列印與取消後的示範文件",
+          "score": 0.6817417,
+          "cosine_distance": 0.3182583
+        },
+        {
+          "id": "58b42c51-3d48-5813-a211-5dc19cd21d64",
+          "document_id": "operator_label_availability",
+          "version": "1.0",
+          "section": "哪種包裹可以下載示範寄件單",
+          "score": 0.67415345,
+          "cosine_distance": 0.32584654999999996
+        },
+        {
+          "id": "5a0f7176-cdcf-5b21-ad31-d4a2bf8aff1f",
+          "document_id": "operator_label_availability",
+          "version": "1.0",
+          "section": "哪種包裹可以下載示範寄件單",
+          "score": 0.65655255,
+          "cosine_distance": 0.34344745
+        },
+        {
+          "id": "7dce426d-2c68-5253-be0f-c16dc6a0c43a",
+          "document_id": "operator_documents",
+          "version": "1.0",
+          "section": "下載寄件單會再次安排出貨嗎",
+          "score": 0.6512921,
+          "cosine_distance": 0.34870789999999996
+        }
+      ],
+      "selected_documents": [
+        "operator_documents",
+        "operator_label_availability"
+      ],
+      "evidence": [
+        {
+          "document_id": "operator_documents",
+          "version": "1.0",
+          "section": "下載寄件單會再次安排出貨嗎",
+          "text": "1. 下載寄件單不會再次安排出貨；下載前，先在訂單作業選擇標示「可下載」的包裹，核對該包裹目前的有效作業狀態與安排紀錄。未安排或已取消的包裹不提供示範寄件單；找不到最新紀錄時先模擬同步並查看作業紀錄，不用再按一次安排出貨。",
+          "staff_text": "先選擇顯示可下載的包裹，核對目前狀態與安排紀錄；未安排或已取消時不下載。找不到最新紀錄先模擬同步，不重複安排。"
+        },
+        {
+          "document_id": "operator_label_availability",
+          "version": "1.0",
+          "section": "哪種包裹可以下載示範寄件單",
+          "text": "2. 沒有按鈕時核對賣場、包裹及目前來源／安排紀錄，不用再按一次安排來取得文件。聊天可用訂單編號查可用性，多包裹須指定包裹；能下載也不代表物流已收件。",
+          "staff_text": "無按鈕先核對賣場、包裹與紀錄，不為下載而重複安排。問答查單時多包裹要補包裹，下載不代表收件。"
+        },
+        {
+          "document_id": "operator_label_availability",
+          "version": "1.0",
+          "section": "哪種包裹可以下載示範寄件單",
+          "text": "1. 在「訂單與文件」選擇要查看的包裹，或把檢視切到「可下載」。有效狀態為已安排、運送中或已完成，且有示範編號，才顯示「下載示範寄件單」。待安排、未付款及取消不提供。",
+          "staff_text": "選擇包裹或可下載檢視；已安排、運送中或已完成且有示範編號才有下載按鈕。"
+        },
+        {
+          "document_id": "operator_documents",
+          "version": "1.0",
+          "section": "下載寄件單會再次安排出貨嗎",
+          "text": "2. 按「下載示範寄件單」只產生醒目標示DEMO的HTML文件，可在本機瀏覽器開啟或列印，不會再次安排出貨。HTML沒有真實收件資料或官方條碼，不可交給物流當正式寄件單；舊auto ship可取得官方PDF，本展示沒有連接該功能。下載、列印或已安排均不代表實際交寄完成。",
+          "staff_text": "下載的是醒目標示DEMO的HTML示範寄件單，可用瀏覽器開啟列印；沒有正式收件資料或官方條碼。下載不會再次安排出貨，不代表包裹已交寄。"
+        }
+      ],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.6,
+        "top_k": 5,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 已以原物流集及41題自製操作集試測；操作37正例僅2題完整作答、35題供原文參考，4負例拒答。採保守門檻，尚無獨立驗證集，OpenAI尚未校準；分數不是正確機率",
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "timings": {
+        "seconds": {
+          "metadata": 0.0321,
+          "embedding": 0.2552,
+          "qdrant": 0.0205,
+          "model": 17.6447,
+          "total": 17.9501
+        },
+        "model_metrics": {
+          "total_duration": 17620011596,
+          "load_duration": 2137922,
+          "prompt_eval_duration": 12480508000,
+          "eval_duration": 5065964000,
+          "prompt_eval_count": 533,
+          "eval_count": 36
+        },
+        "cache_hit": false
+      }
+    }
+  ],
+  "note": "Self-authored acceptance set, not independent accuracy or production latency SLA."
+}

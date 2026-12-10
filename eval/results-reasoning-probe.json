@@ -1,0 +1,1021 @@
+{
+  "generated_at": "2026-12-09T23:02:40.953120+08:00",
+  "metric": "Cosine",
+  "source_cases": "eval/reasoning_probe_cases.json",
+  "cases": [
+    {
+      "id": "sync_latest",
+      "question": "看不到剛新增的訂單要先做什麼？",
+      "knowledge_scope": "operator",
+      "category": "同步",
+      "expected_documents": [
+        "operator_sync"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "reference_only",
+      "reason": "本機模式僅供查閱原文，不宣稱回答成立",
+      "backend": "qdrant",
+      "model_status": "unavailable",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "7bae8649-7c2b-5106-b5c0-e38e3915143b",
+          "document_id": "operator_sync",
+          "version": "1.0",
+          "section": "找不到最新訂單怎麼辦",
+          "score": 0.724581,
+          "cosine_distance": 0.27541899999999997,
+          "band": "answer_candidate"
+        },
+        {
+          "id": "579330ee-69e5-5ce8-b2d7-18f60ef40fc7",
+          "document_id": "operator_sync",
+          "version": "1.0",
+          "section": "找不到最新訂單怎麼辦",
+          "score": 0.713494,
+          "cosine_distance": 0.28650600000000004,
+          "band": "answer_candidate"
+        },
+        {
+          "id": "83532f69-5f8f-5a91-9157-f636b33fef0c",
+          "document_id": "operator_sync",
+          "version": "1.0",
+          "section": "重複同步與較舊來源會怎樣",
+          "score": 0.67490596,
+          "cosine_distance": 0.32509404,
+          "band": "answer_candidate"
+        },
+        {
+          "id": "43f42bfd-0021-55dd-b0ef-c0b960756ad9",
+          "document_id": "operator_sync",
+          "version": "1.0",
+          "section": "重複同步與較舊來源會怎樣",
+          "score": 0.63058126,
+          "cosine_distance": 0.36941873999999997,
+          "band": "answer_candidate"
+        },
+        {
+          "id": "4fa3d949-32f6-5bfa-a873-4b179df9ee6e",
+          "document_id": "operator_search",
+          "version": "1.0",
+          "section": "如何篩選與搜尋訂單",
+          "score": 0.637426,
+          "cosine_distance": 0.36257399999999995,
+          "band": "answer_candidate"
+        },
+        {
+          "id": "4c73b98f-60ac-5e5c-8874-a72729a0f00f",
+          "document_id": "operator_search",
+          "version": "1.0",
+          "section": "如何篩選與搜尋訂單",
+          "score": 0.60971504,
+          "cosine_distance": 0.39028496,
+          "band": "answer_candidate"
+        }
+      ],
+      "selected_documents": [],
+      "display_answer": null,
+      "evidence": [],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.55,
+        "top_k": 6,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 已以原物流集及41題自製操作集試測；操作37正例僅2題完整作答、35題供原文參考，4負例拒答。採保守門檻，尚無獨立驗證集，OpenAI尚未校準；分數不是正確機率",
+        "operator_strategy": "parent",
+        "operator_answer_min_score": 0.55,
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "operator_relevance": [
+        {
+          "document_id": "operator_assistant",
+          "version": "1.0",
+          "section": "模型或向量服務無法使用時怎麼查",
+          "anchor_score": 0.5145683,
+          "overlap": 2,
+          "query_coverage": 0.1667,
+          "complete": true,
+          "accepted": false
+        },
+        {
+          "document_id": "operator_assistant",
+          "version": "1.0",
+          "section": "Cosine相似度與向量距離代表什麼",
+          "anchor_score": 0.44106212,
+          "overlap": 0,
+          "query_coverage": 0.0,
+          "complete": true,
+          "accepted": false
+        },
+        {
+          "document_id": "operator_confirmation",
+          "version": "1.0",
+          "section": "確認視窗與返回修改會做什麼",
+          "anchor_score": 0.5910908,
+          "overlap": 2,
+          "query_coverage": 0.1667,
+          "complete": true,
+          "accepted": true
+        },
+        {
+          "document_id": "operator_csv",
+          "version": "1.0",
+          "section": "模擬CSV的必要欄位與限制",
+          "anchor_score": 0.49989694,
+          "overlap": 0,
+          "query_coverage": 0.0,
+          "complete": true,
+          "accepted": false
+        },
+        {
+          "document_id": "operator_demo_scope",
+          "version": "1.0",
+          "section": "這個展示版能做什麼",
+          "anchor_score": 0.5625988,
+          "overlap": 3,
+          "query_coverage": 0.25,
+          "complete": true,
+          "accepted": true
+        },
+        {
+          "document_id": "operator_documents",
+          "version": "1.0",
+          "section": "下載寄件單會再次安排出貨嗎",
+          "anchor_score": 0.5482758,
+          "overlap": 2,
+          "query_coverage": 0.1667,
+          "complete": true,
+          "accepted": false
+        },
+        {
+          "document_id": "operator_documents",
+          "version": "1.0",
+          "section": "HTML列印與取消後的示範文件",
+          "anchor_score": 0.5336284,
+          "overlap": 0,
+          "query_coverage": 0.0,
+          "complete": true,
+          "accepted": false
+        },
+        {
+          "document_id": "operator_export",
+          "version": "1.0",
+          "section": "兩種CSV匯出與備份界線",
+          "anchor_score": 0.5100896,
+          "overlap": 1,
+          "query_coverage": 0.0833,
+          "complete": true,
+          "accepted": false
+        },
+        {
+          "document_id": "operator_history",
+          "version": "1.0",
+          "section": "如何用作業紀錄確認有沒有執行",
+          "anchor_score": 0.61001325,
+          "overlap": 2,
+          "query_coverage": 0.1667,
+          "complete": true,
+          "accepted": true
+        },
+        {
+          "document_id": "operator_label_availability",
+          "version": "1.0",
+          "section": "哪種包裹可以下載示範寄件單",
+          "anchor_score": 0.57073766,
+          "overlap": 1,
+          "query_coverage": 0.0833,
+          "complete": true,
+          "accepted": true
+        },
+        {
+          "document_id": "operator_n8n",
+          "version": "1.0",
+          "section": "如何選日報模式及處理零筆逾時",
+          "anchor_score": 0.5600908,
+          "overlap": 0,
+          "query_coverage": 0.0,
+          "complete": true,
+          "accepted": true
+        },
+        {
+          "document_id": "operator_pagination",
+          "version": "1.1",
+          "section": "跨頁與切換賣場如何處理勾選",
+          "anchor_score": 0.5276321,
+          "overlap": 3,
+          "query_coverage": 0.25,
+          "complete": true,
+          "accepted": false
+        },
+        {
+          "document_id": "operator_report",
+          "version": "1.0",
+          "section": "n8n作業日報可以幫我做什麼",
+          "anchor_score": 0.5499343,
+          "overlap": 2,
+          "query_coverage": 0.1667,
+          "complete": true,
+          "accepted": false
+        },
+        {
+          "document_id": "operator_report",
+          "version": "1.0",
+          "section": "目前已安排與當日模擬安排為何不同",
+          "anchor_score": 0.53552324,
+          "overlap": 1,
+          "query_coverage": 0.0833,
+          "complete": true,
+          "accepted": false
+        },
+        {
+          "document_id": "operator_retry",
+          "version": "1.0",
+          "section": "連線中斷或同步失敗怎麼辦",
+          "anchor_score": 0.5721128,
+          "overlap": 0,
+          "query_coverage": 0.0,
+          "complete": true,
+          "accepted": true
+        },
+        {
+          "document_id": "operator_search",
+          "version": "1.0",
+          "section": "如何篩選與搜尋訂單",
+          "anchor_score": 0.637426,
+          "overlap": 2,
+          "query_coverage": 0.1667,
+          "complete": true,
+          "accepted": true
+        },
+        {
+          "document_id": "operator_selection",
+          "version": "1.0",
+          "section": "勾選包裹後怎麼安排出貨",
+          "anchor_score": 0.5261799,
+          "overlap": 1,
+          "query_coverage": 0.0833,
+          "complete": true,
+          "accepted": false
+        },
+        {
+          "document_id": "operator_states",
+          "version": "1.0",
+          "section": "六種平台作業狀態怎麼看",
+          "anchor_score": 0.5816965,
+          "overlap": 0,
+          "query_coverage": 0.0,
+          "complete": true,
+          "accepted": true
+        },
+        {
+          "document_id": "operator_sync",
+          "version": "1.0",
+          "section": "找不到最新訂單怎麼辦",
+          "anchor_score": 0.724581,
+          "overlap": 3,
+          "query_coverage": 0.25,
+          "complete": true,
+          "accepted": true
+        },
+        {
+          "document_id": "operator_sync",
+          "version": "1.0",
+          "section": "重複同步與較舊來源會怎樣",
+          "anchor_score": 0.67490596,
+          "overlap": 3,
+          "query_coverage": 0.25,
+          "complete": true,
+          "accepted": true
+        }
+      ],
+      "timings": {
+        "seconds": {
+          "metadata": 0.0374,
+          "embedding": 0.1211,
+          "qdrant": 0.0253,
+          "model": 75.2253,
+          "total": 75.4139
+        },
+        "model_metrics": {
+          "total_duration": 75218752598,
+          "load_duration": 2555591,
+          "prompt_eval_duration": 4093044000,
+          "eval_duration": 69016350000,
+          "prompt_eval_count": 640,
+          "eval_count": 512
+        },
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "older_source",
+      "question": "較舊的來源更新能不能蓋掉現在的狀態？",
+      "knowledge_scope": "operator",
+      "category": "來源時間",
+      "expected_documents": [
+        "operator_sync"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "decision": "answered",
+      "reason": "同流程必要步驟核對完整；僅使用本次命中的現行原文",
+      "backend": "qdrant",
+      "model_status": "validated",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "83532f69-5f8f-5a91-9157-f636b33fef0c",
+          "document_id": "operator_sync",
+          "version": "1.0",
+          "section": "重複同步與較舊來源會怎樣",
+          "score": 0.5645604,
+          "cosine_distance": 0.43543960000000004,
+          "band": "answer_candidate"
+        },
+        {
+          "id": "43f42bfd-0021-55dd-b0ef-c0b960756ad9",
+          "document_id": "operator_sync",
+          "version": "1.0",
+          "section": "重複同步與較舊來源會怎樣",
+          "score": 0.6462217,
+          "cosine_distance": 0.3537783,
+          "band": "answer_candidate"
+        },
+        {
+          "id": "7bae8649-7c2b-5106-b5c0-e38e3915143b",
+          "document_id": "operator_sync",
+          "version": "1.0",
+          "section": "找不到最新訂單怎麼辦",
+          "score": 0.49336493,
+          "cosine_distance": 0.50663507,
+          "band": "workflow_context"
+        },
+        {
+          "id": "579330ee-69e5-5ce8-b2d7-18f60ef40fc7",
+          "document_id": "operator_sync",
+          "version": "1.0",
+          "section": "找不到最新訂單怎麼辦",
+          "score": 0.5517893,
+          "cosine_distance": 0.44821069999999996,
+          "band": "answer_candidate"
+        }
+      ],
+      "selected_documents": [
+        "operator_sync"
+      ],
+      "display_answer": "1. 初次展示時在首頁按「新增範例資料」，載入三個中性賣場的自製訂單。平台、賣場、訂單編號與包裹識別碼共同識別包裹，重複新增同一組範例不建立重複包裹。所有資料都是模擬，沒有真實客戶資訊或賣場憑證。\n\n2. 找不到最新訂單時按「模擬同步」，再核對新增、更新與略過件數；較舊來源不能覆蓋新快照。模擬同步保留既有安排與內部作業紀錄，不因同步再次安排出貨，也不呼叫真實蝦皮API。\n\n3. 同一平台、賣場、訂單與包裹是同一筆來源資料。重複新增範例或重複同步不建立第二筆包裹；模擬同步首次帶入一筆新單、一筆狀態更新及重複列，請核對新增、更新與略過件數。\n\n4. 只有較新的來源更新時間才更新來源；較舊或相同時間略過。相同時間內容不同時不自行覆蓋，須核對來源。來源更新不刪除本機模擬安排紀錄，也不重複執行安排。",
+      "evidence": [
+        {
+          "document_id": "operator_sync",
+          "version": "1.0",
+          "section": "找不到最新訂單怎麼辦",
+          "text": "1. 初次展示時在首頁按「新增範例資料」，載入三個中性賣場的自製訂單。平台、賣場、訂單編號與包裹識別碼共同識別包裹，重複新增同一組範例不建立重複包裹。所有資料都是模擬，沒有真實客戶資訊或賣場憑證。",
+          "staff_text": "初次展示按新增範例資料，載入三賣場的自製訂單；重複新增不建立重複包裹。此資料不含真實客戶或賣場憑證。"
+        },
+        {
+          "document_id": "operator_sync",
+          "version": "1.0",
+          "section": "找不到最新訂單怎麼辦",
+          "text": "2. 找不到最新訂單時按「模擬同步」，再核對新增、更新與略過件數；較舊來源不能覆蓋新快照。模擬同步保留既有安排與內部作業紀錄，不因同步再次安排出貨，也不呼叫真實蝦皮API。",
+          "staff_text": "找不到最新訂單時按模擬同步，查看新增、更新與略過件數。同步只更新模擬來源快照，保留安排及內部紀錄，不因同步就安排出貨。"
+        },
+        {
+          "document_id": "operator_sync",
+          "version": "1.0",
+          "section": "重複同步與較舊來源會怎樣",
+          "text": "1. 同一平台、賣場、訂單與包裹是同一筆來源資料。重複新增範例或重複同步不建立第二筆包裹；模擬同步首次帶入一筆新單、一筆狀態更新及重複列，請核對新增、更新與略過件數。",
+          "staff_text": "以平台、賣場、訂單、包裹識別；重複新增或同步不多建包裹。核對每次新增、更新及略過件數。"
+        },
+        {
+          "document_id": "operator_sync",
+          "version": "1.0",
+          "section": "重複同步與較舊來源會怎樣",
+          "text": "2. 只有較新的source_updated_at才更新來源；較舊或相同時間略過。相同時間內容不同時不自行覆蓋，須核對來源。來源更新不刪除本機模擬安排紀錄，也不重複執行安排。",
+          "staff_text": "較新來源才更新；舊或相同時間略過，同時間內容矛盾先核對。同步保留安排紀錄，不重新安排。"
+        }
+      ],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.55,
+        "top_k": 6,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 已以原物流集及41題自製操作集試測；操作37正例僅2題完整作答、35題供原文參考，4負例拒答。採保守門檻，尚無獨立驗證集，OpenAI尚未校準；分數不是正確機率",
+        "operator_strategy": "parent",
+        "operator_answer_min_score": 0.55,
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "operator_relevance": [
+        {
+          "document_id": "operator_assistant",
+          "version": "1.0",
+          "section": "模型或向量服務無法使用時怎麼查",
+          "anchor_score": 0.4362502,
+          "overlap": 3,
+          "query_coverage": 0.2,
+          "complete": true,
+          "accepted": false
+        },
+        {
+          "document_id": "operator_assistant",
+          "version": "1.0",
+          "section": "Cosine相似度與向量距離代表什麼",
+          "anchor_score": 0.3731359,
+          "overlap": 2,
+          "query_coverage": 0.1333,
+          "complete": true,
+          "accepted": false
+        },
+        {
+          "document_id": "operator_confirmation",
+          "version": "1.0",
+          "section": "確認視窗與返回修改會做什麼",
+          "anchor_score": 0.43355757,
+          "overlap": 1,
+          "query_coverage": 0.0667,
+          "complete": true,
+          "accepted": false
+        },
+        {
+          "document_id": "operator_csv",
+          "version": "1.0",
+          "section": "模擬CSV的必要欄位與限制",
+          "anchor_score": 0.42711198,
+          "overlap": 4,
+          "query_coverage": 0.2667,
+          "complete": true,
+          "accepted": false
+        },
+        {
+          "document_id": "operator_demo_scope",
+          "version": "1.0",
+          "section": "這個展示版能做什麼",
+          "anchor_score": 0.42820087,
+          "overlap": 0,
+          "query_coverage": 0.0,
+          "complete": true,
+          "accepted": false
+        },
+        {
+          "document_id": "operator_documents",
+          "version": "1.0",
+          "section": "下載寄件單會再次安排出貨嗎",
+          "anchor_score": 0.4381851,
+          "overlap": 1,
+          "query_coverage": 0.0667,
+          "complete": true,
+          "accepted": false
+        },
+        {
+          "document_id": "operator_documents",
+          "version": "1.0",
+          "section": "HTML列印與取消後的示範文件",
+          "anchor_score": 0.46567592,
+          "overlap": 2,
+          "query_coverage": 0.1333,
+          "complete": true,
+          "accepted": false
+        },
+        {
+          "document_id": "operator_export",
+          "version": "1.0",
+          "section": "兩種CSV匯出與備份界線",
+          "anchor_score": 0.4744796,
+          "overlap": 0,
+          "query_coverage": 0.0,
+          "complete": true,
+          "accepted": false
+        },
+        {
+          "document_id": "operator_history",
+          "version": "1.0",
+          "section": "如何用作業紀錄確認有沒有執行",
+          "anchor_score": 0.44197476,
+          "overlap": 2,
+          "query_coverage": 0.1333,
+          "complete": true,
+          "accepted": false
+        },
+        {
+          "document_id": "operator_label_availability",
+          "version": "1.0",
+          "section": "哪種包裹可以下載示範寄件單",
+          "anchor_score": 0.42263407,
+          "overlap": 2,
+          "query_coverage": 0.1333,
+          "complete": true,
+          "accepted": false
+        },
+        {
+          "document_id": "operator_n8n",
+          "version": "1.0",
+          "section": "如何選日報模式及處理零筆逾時",
+          "anchor_score": 0.44508946,
+          "overlap": 3,
+          "query_coverage": 0.2,
+          "complete": true,
+          "accepted": false
+        },
+        {
+          "document_id": "operator_pagination",
+          "version": "1.1",
+          "section": "跨頁與切換賣場如何處理勾選",
+          "anchor_score": 0.42752314,
+          "overlap": 3,
+          "query_coverage": 0.2,
+          "complete": true,
+          "accepted": false
+        },
+        {
+          "document_id": "operator_report",
+          "version": "1.0",
+          "section": "n8n作業日報可以幫我做什麼",
+          "anchor_score": 0.4254598,
+          "overlap": 5,
+          "query_coverage": 0.3333,
+          "complete": true,
+          "accepted": false
+        },
+        {
+          "document_id": "operator_report",
+          "version": "1.0",
+          "section": "目前已安排與當日模擬安排為何不同",
+          "anchor_score": 0.45780736,
+          "overlap": 2,
+          "query_coverage": 0.1333,
+          "complete": true,
+          "accepted": false
+        },
+        {
+          "document_id": "operator_retry",
+          "version": "1.0",
+          "section": "連線中斷或同步失敗怎麼辦",
+          "anchor_score": 0.4543209,
+          "overlap": 5,
+          "query_coverage": 0.3333,
+          "complete": true,
+          "accepted": false
+        },
+        {
+          "document_id": "operator_search",
+          "version": "1.0",
+          "section": "如何篩選與搜尋訂單",
+          "anchor_score": 0.36507326,
+          "overlap": 1,
+          "query_coverage": 0.0667,
+          "complete": true,
+          "accepted": false
+        },
+        {
+          "document_id": "operator_selection",
+          "version": "1.0",
+          "section": "勾選包裹後怎麼安排出貨",
+          "anchor_score": 0.32314342,
+          "overlap": 1,
+          "query_coverage": 0.0667,
+          "complete": true,
+          "accepted": false
+        },
+        {
+          "document_id": "operator_states",
+          "version": "1.0",
+          "section": "六種平台作業狀態怎麼看",
+          "anchor_score": 0.46756068,
+          "overlap": 2,
+          "query_coverage": 0.1333,
+          "complete": true,
+          "accepted": false
+        },
+        {
+          "document_id": "operator_sync",
+          "version": "1.0",
+          "section": "找不到最新訂單怎麼辦",
+          "anchor_score": 0.5517893,
+          "overlap": 4,
+          "query_coverage": 0.2667,
+          "complete": true,
+          "accepted": true
+        },
+        {
+          "document_id": "operator_sync",
+          "version": "1.0",
+          "section": "重複同步與較舊來源會怎樣",
+          "anchor_score": 0.6462217,
+          "overlap": 5,
+          "query_coverage": 0.3333,
+          "complete": true,
+          "accepted": true
+        }
+      ],
+      "timings": {
+        "seconds": {
+          "metadata": 0.0861,
+          "embedding": 0.2255,
+          "qdrant": 0.0568,
+          "model": 42.1586,
+          "total": 42.5023
+        },
+        "model_metrics": {
+          "total_duration": 42153408677,
+          "load_duration": 6095981,
+          "prompt_eval_duration": 495904000,
+          "eval_duration": 39151069000,
+          "prompt_eval_count": 491,
+          "eval_count": 258
+        },
+        "cache_hit": false
+      }
+    },
+    {
+      "id": "exposed_pagination_regression",
+      "evaluation_layer": "sop_rag",
+      "question": "清單一頁的八筆是八張訂單還是八個包裹？同一單拆成P1、P2時應該怎麼看？",
+      "knowledge_scope": "operator",
+      "expected_documents": [
+        "operator_pagination",
+        "operator_selection"
+      ],
+      "expected_behavior": "relevant_evidence",
+      "brief_groundtruth": "Current page size is five; answer package-row unit and separate split packages, not batch fifty.",
+      "decision": "answered",
+      "reason": "同流程必要步驟核對完整；僅使用本次命中的現行原文",
+      "backend": "qdrant",
+      "model_status": "validated",
+      "relevant_document_found": true,
+      "hits": [
+        {
+          "id": "ef1f1fe9-f6cd-553a-8bb3-95c8612be4e7",
+          "document_id": "operator_pagination",
+          "version": "1.1",
+          "section": "跨頁與切換賣場如何處理勾選",
+          "score": 0.5938627,
+          "cosine_distance": 0.40613730000000003,
+          "band": "answer_candidate"
+        },
+        {
+          "id": "b3d696b8-2cc6-5032-8816-915338601109",
+          "document_id": "operator_pagination",
+          "version": "1.1",
+          "section": "跨頁與切換賣場如何處理勾選",
+          "score": 0.47082436,
+          "cosine_distance": 0.5291756400000001,
+          "band": "workflow_context"
+        },
+        {
+          "id": "726a712b-5d61-5fd8-822f-b8a3f1b19be6",
+          "document_id": "operator_report",
+          "version": "1.0",
+          "section": "目前已安排與當日模擬安排為何不同",
+          "score": 0.5913355,
+          "cosine_distance": 0.4086645,
+          "band": "answer_candidate"
+        },
+        {
+          "id": "eee4fbfe-0bdb-5b22-bb9c-1ed952b3127c",
+          "document_id": "operator_report",
+          "version": "1.0",
+          "section": "目前已安排與當日模擬安排為何不同",
+          "score": 0.5579506,
+          "cosine_distance": 0.44204940000000004,
+          "band": "answer_candidate"
+        },
+        {
+          "id": "90941645-876d-5bb6-9e7b-ed29d7f3235c",
+          "document_id": "operator_history",
+          "version": "1.0",
+          "section": "如何用作業紀錄確認有沒有執行",
+          "score": 0.5759796,
+          "cosine_distance": 0.42402039999999996,
+          "band": "answer_candidate"
+        },
+        {
+          "id": "fe67527b-386e-550c-a515-643fcaf9ce43",
+          "document_id": "operator_history",
+          "version": "1.0",
+          "section": "如何用作業紀錄確認有沒有執行",
+          "score": 0.5728054,
+          "cosine_distance": 0.4271946,
+          "band": "answer_candidate"
+        }
+      ],
+      "selected_documents": [
+        "operator_history",
+        "operator_pagination",
+        "operator_report"
+      ],
+      "display_answer": "1. 目前示範每頁顯示最多5個包裹，用上一頁、下一頁切換；每列是一個包裹，不是一張訂單，同一訂單拆成多包時分列並逐包勾選。同賣場跨頁或改搜尋、物流與檢視時保留仍可安排的勾選；篩選看不到的包裹也可能仍在已選清單，安排前須核對完整清單。\n\n2. 切換賣場會清除原勾選；按「清除勾選」可清空目前選取與確認清單。同步或來源取消後，不再符合待安排條件的勾選會移除，不能把前一賣場或舊狀態直接送出。\n\n3. 「已安排包裹」是目前有效狀態為已安排的包裹數，包含範例來源原本就已安排的包裹，以及本機按鈕新安排的包裹。它是目前狀態快照，不是今天按過多少次安排。\n\n4. 日報「當日模擬安排包裹」只加總台北時間當天「模擬安排」作業紀錄的包裹數；來源原本已安排不計入。「當日模擬同步」只計同步按鈕的作業，不把新增範例或下載當成同步。\n\n5. 訂單作業的「作業紀錄」頁籤顯示新增範例、模擬同步與模擬安排的賣場、時間及結果。新增或同步結果是新增／更新／略過等件數，模擬安排結果是當次安排包裹數。\n\n6. 重複新增範例也可能新增一筆操作紀錄，但不因此多建包裹。文件下載、報表匯出與聊天不會新增安排紀錄；結果不明先對照紀錄與目前狀態，不靠重按安排試探。",
+      "evidence": [
+        {
+          "document_id": "operator_pagination",
+          "version": "1.1",
+          "section": "跨頁與切換賣場如何處理勾選",
+          "text": "1. 目前示範每頁顯示最多5個包裹，用上一頁、下一頁切換；每列是一個包裹，不是一張訂單，同一訂單拆成多包時分列並逐包勾選。同賣場跨頁或改搜尋、物流與檢視時保留仍可安排的勾選；篩選看不到的包裹也可能仍在已選清單，安排前須核對完整清單。",
+          "staff_text": "目前示範每頁5包；每列是一個包裹，同單拆包分列逐包勾選。同賣場跨頁或篩選保留有效勾選，安排前核對完整清單。"
+        },
+        {
+          "document_id": "operator_pagination",
+          "version": "1.1",
+          "section": "跨頁與切換賣場如何處理勾選",
+          "text": "2. 切換賣場會清除原勾選；按「清除勾選」可清空目前選取與確認清單。同步或來源取消後，不再符合待安排條件的勾選會移除，不能把前一賣場或舊狀態直接送出。",
+          "staff_text": "切換賣場或按清除勾選會清空選取；來源更新後移除非待安排勾選，不沿用舊賣場或舊狀態。"
+        },
+        {
+          "document_id": "operator_report",
+          "version": "1.0",
+          "section": "目前已安排與當日模擬安排為何不同",
+          "text": "1. 「已安排包裹」是目前有效狀態為PROCESSED的包裹數，包含範例來源原本就已安排的包裹，以及本機按鈕新安排的包裹。它是目前狀態快照，不是今天按過多少次安排。",
+          "staff_text": "已安排包裹是目前PROCESSED的快照，包含來源原本已安排及本機新安排，不能當今天操作次數。"
+        },
+        {
+          "document_id": "operator_report",
+          "version": "1.0",
+          "section": "目前已安排與當日模擬安排為何不同",
+          "text": "2. 日報「當日模擬安排包裹」只加總台北時間當天「模擬安排」作業紀錄的包裹數；來源原本PROCESSED不計入。「當日模擬同步」只計同步按鈕的作業，不把新增範例或下載當成同步。",
+          "staff_text": "當日模擬安排只計今天按鈕產生的安排包裹；來源原本已安排不計入。當日同步不包含新增範例或下載。"
+        },
+        {
+          "document_id": "operator_history",
+          "version": "1.0",
+          "section": "如何用作業紀錄確認有沒有執行",
+          "text": "1. 訂單作業的「作業紀錄」頁籤顯示新增範例、模擬同步與模擬安排的賣場、時間及結果。新增或同步結果是新增／更新／略過等件數，模擬安排結果是當次安排包裹數。",
+          "staff_text": "在作業紀錄查新增範例、同步與安排的賣場、時間、結果，先辨識是哪一種作業。"
+        },
+        {
+          "document_id": "operator_history",
+          "version": "1.0",
+          "section": "如何用作業紀錄確認有沒有執行",
+          "text": "2. 重複新增範例也可能新增一筆操作紀錄，但不因此多建包裹。文件下載、報表匯出與聊天不會新增安排紀錄；結果不明先對照紀錄與目前狀態，不靠重按安排試探。",
+          "staff_text": "紀錄筆數不等於包裹數；重複新增可有操作紀錄但不多建資料，下載／匯出／聊天不算安排。"
+        }
+      ],
+      "policy": {
+        "min_score": 0.55,
+        "answer_min_score": 0.55,
+        "top_k": 6,
+        "local_min_overlap": 2,
+        "local_min_coverage": 0.2,
+        "calibration_status": "本機 bge-m3 已以原物流集及41題自製操作集試測；操作37正例僅2題完整作答、35題供原文參考，4負例拒答。採保守門檻，尚無獨立驗證集，OpenAI尚未校準；分數不是正確機率",
+        "operator_strategy": "parent",
+        "operator_answer_min_score": 0.55,
+        "provider": "ollama",
+        "embedding_model": "bge-m3",
+        "metric": "Cosine similarity",
+        "score_range": [
+          -1,
+          1
+        ],
+        "distance": "1 - cosine similarity",
+        "distance_range": [
+          0,
+          2
+        ]
+      },
+      "operator_relevance": [
+        {
+          "document_id": "operator_assistant",
+          "version": "1.0",
+          "section": "模型或向量服務無法使用時怎麼查",
+          "anchor_score": 0.41710356,
+          "overlap": 1,
+          "query_coverage": 0.0385,
+          "complete": true,
+          "accepted": false
+        },
+        {
+          "document_id": "operator_assistant",
+          "version": "1.0",
+          "section": "Cosine相似度與向量距離代表什麼",
+          "anchor_score": 0.37253714,
+          "overlap": 0,
+          "query_coverage": 0.0,
+          "complete": true,
+          "accepted": false
+        },
+        {
+          "document_id": "operator_confirmation",
+          "version": "1.0",
+          "section": "確認視窗與返回修改會做什麼",
+          "anchor_score": 0.55475736,
+          "overlap": 2,
+          "query_coverage": 0.0769,
+          "complete": true,
+          "accepted": true
+        },
+        {
+          "document_id": "operator_csv",
+          "version": "1.0",
+          "section": "模擬CSV的必要欄位與限制",
+          "anchor_score": 0.41546717,
+          "overlap": 0,
+          "query_coverage": 0.0,
+          "complete": true,
+          "accepted": false
+        },
+        {
+          "document_id": "operator_demo_scope",
+          "version": "1.0",
+          "section": "這個展示版能做什麼",
+          "anchor_score": 0.55428576,
+          "overlap": 4,
+          "query_coverage": 0.1538,
+          "complete": true,
+          "accepted": true
+        },
+        {
+          "document_id": "operator_documents",
+          "version": "1.0",
+          "section": "下載寄件單會再次安排出貨嗎",
+          "anchor_score": 0.51972824,
+          "overlap": 2,
+          "query_coverage": 0.0769,
+          "complete": true,
+          "accepted": false
+        },
+        {
+          "document_id": "operator_documents",
+          "version": "1.0",
+          "section": "HTML列印與取消後的示範文件",
+          "anchor_score": 0.5062105,
+          "overlap": 1,
+          "query_coverage": 0.0385,
+          "complete": true,
+          "accepted": false
+        },
+        {
+          "document_id": "operator_export",
+          "version": "1.0",
+          "section": "兩種CSV匯出與備份界線",
+          "anchor_score": 0.46216732,
+          "overlap": 1,
+          "query_coverage": 0.0385,
+          "complete": true,
+          "accepted": false
+        },
+        {
+          "document_id": "operator_history",
+          "version": "1.0",
+          "section": "如何用作業紀錄確認有沒有執行",
+          "anchor_score": 0.5759796,
+          "overlap": 2,
+          "query_coverage": 0.0769,
+          "complete": true,
+          "accepted": true
+        },
+        {
+          "document_id": "operator_label_availability",
+          "version": "1.0",
+          "section": "哪種包裹可以下載示範寄件單",
+          "anchor_score": 0.5301256,
+          "overlap": 2,
+          "query_coverage": 0.0769,
+          "complete": true,
+          "accepted": false
+        },
+        {
+          "document_id": "operator_n8n",
+          "version": "1.0",
+          "section": "如何選日報模式及處理零筆逾時",
+          "anchor_score": 0.5098697,
+          "overlap": 1,
+          "query_coverage": 0.0385,
+          "complete": true,
+          "accepted": false
+        },
+        {
+          "document_id": "operator_pagination",
+          "version": "1.1",
+          "section": "跨頁與切換賣場如何處理勾選",
+          "anchor_score": 0.5938627,
+          "overlap": 9,
+          "query_coverage": 0.3462,
+          "complete": true,
+          "accepted": true
+        },
+        {
+          "document_id": "operator_report",
+          "version": "1.0",
+          "section": "n8n作業日報可以幫我做什麼",
+          "anchor_score": 0.55346805,
+          "overlap": 2,
+          "query_coverage": 0.0769,
+          "complete": true,
+          "accepted": true
+        },
+        {
+          "document_id": "operator_report",
+          "version": "1.0",
+          "section": "目前已安排與當日模擬安排為何不同",
+          "anchor_score": 0.5913355,
+          "overlap": 1,
+          "query_coverage": 0.0385,
+          "complete": true,
+          "accepted": true
+        },
+        {
+          "document_id": "operator_retry",
+          "version": "1.0",
+          "section": "連線中斷或同步失敗怎麼辦",
+          "anchor_score": 0.4800244,
+          "overlap": 1,
+          "query_coverage": 0.0385,
+          "complete": true,
+          "accepted": false
+        },
+        {
+          "document_id": "operator_search",
+          "version": "1.0",
+          "section": "如何篩選與搜尋訂單",
+          "anchor_score": 0.53026134,
+          "overlap": 2,
+          "query_coverage": 0.0769,
+          "complete": true,
+          "accepted": false
+        },
+        {
+          "document_id": "operator_selection",
+          "version": "1.0",
+          "section": "勾選包裹後怎麼安排出貨",
+          "anchor_score": 0.56636655,
+          "overlap": 8,
+          "query_coverage": 0.3077,
+          "complete": true,
+          "accepted": true
+        },
+        {
+          "document_id": "operator_states",
+          "version": "1.0",
+          "section": "六種平台作業狀態怎麼看",
+          "anchor_score": 0.54012096,
+          "overlap": 1,
+          "query_coverage": 0.0385,
+          "complete": true,
+          "accepted": false
+        },
+        {
+          "document_id": "operator_sync",
+          "version": "1.0",
+          "section": "找不到最新訂單怎麼辦",
+          "anchor_score": 0.51086867,
+          "overlap": 3,
+          "query_coverage": 0.1154,
+          "complete": true,
+          "accepted": false
+        },
+        {
+          "document_id": "operator_sync",
+          "version": "1.0",
+          "section": "重複同步與較舊來源會怎樣",
+          "anchor_score": 0.54205877,
+          "overlap": 3,
+          "query_coverage": 0.1154,
+          "complete": true,
+          "accepted": false
+        }
+      ],
+      "timings": {
+        "seconds": {
+          "metadata": 0.0401,
+          "embedding": 0.2989,
+          "qdrant": 0.0271,
+          "model": 81.5947,
+          "total": 81.9653
+        },
+        "model_metrics": {
+          "total_duration": 81600504825,
+          "load_duration": 5846441,
+          "prompt_eval_duration": 14071588000,
+          "eval_duration": 66617160000,
+          "prompt_eval_count": 663,
+          "eval_count": 441
+        },
+        "cache_hit": false
+      }
+    }
+  ],
+  "offset": 0,
+  "planned_cases": 3,
+  "completed": true,
+  "note": "Self-authored acceptance set, not independent accuracy or production latency SLA."
+}

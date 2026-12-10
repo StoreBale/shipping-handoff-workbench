@@ -2,6 +2,8 @@
 
 原始碼在StoreBale/shipping-handoff-workbench，main為交付分支。[workflow](../../.github/workflows/tests.yml)在push及pull request以Python 3.13執行requirements安裝及pytest。
 
+CI明確準備Node 22執行真實n8n Code節點測試，並執行本地Markdown連結檢查；避免因執行器剛好沒Node就略過工作流驗證。這不是要求訪客安裝Node。
+
 ## 修改流程
 
 1. 找對應[功能文件](../README.md)，修改業務程式及相關測試。

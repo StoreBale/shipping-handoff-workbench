@@ -13,6 +13,12 @@ from app.rag_runtime import record_seconds, record_model_metrics
 MODEL_OPTIONS = {"temperature": 0, "num_predict": 256, "num_ctx": 4096, "num_thread": 4}
 _model_slot = BoundedSemaphore(1)
 
+
+def answer_options():
+    if config("RAG_PROVIDER", "openai") == "ollama" and config("ANSWER_THINKING", "0") == "1":
+        return dict(MODEL_OPTIONS, num_predict=512)
+    return dict(MODEL_OPTIONS)
+
 def request(method, url, **kwargs):
     """共用 HTTP 連線、逾時及錯誤訊息，呼叫端可指定實際等待秒數。"""
     timeout = kwargs.pop("timeout", 20)
@@ -114,9 +120,9 @@ def _model_response(inputs, schema, instructions):
     """取得模型原始文字；證據 ID 的驗證由 RAG 模組負責。"""
     if config("RAG_PROVIDER", "openai") == "ollama":
         data = request("POST", config("OLLAMA_URL", "http://127.0.0.1:11434").rstrip("/") + "/api/chat", timeout=90, json={
-            "model": config("ANSWER_MODEL", "qwen3:1.7b"), "stream": False, "think": False, "format": schema, "keep_alive": "30m",
+            "model": config("ANSWER_MODEL", "qwen3:1.7b"), "stream": False, "think": config("ANSWER_THINKING", "0") == "1", "format": schema, "keep_alive": "30m",
             "messages": [{"role": "system", "content": instructions}, {"role": "user", "content": inputs}],
-            "options": MODEL_OPTIONS})
+            "options": answer_options()})
         record_model_metrics(data)
         if not data.get("done") or data.get("done_reason") == "length":
             raise RuntimeError("本機模型回應未完成，未產生可驗證的答案")
@@ -147,6 +153,7 @@ def answer_signature():
             raise RuntimeError("本機作答模型版本無法驗證，暫不使用快取")
         revision = matches[0]["digest"]
     return {"provider": provider, "endpoint": endpoint, "model": model, "revision": revision,
-            "options": MODEL_OPTIONS, "auth": hashlib.sha256(config("OPENAI_API_KEY").encode()).hexdigest()}
+            "options": answer_options(), "thinking": provider == "ollama" and config("ANSWER_THINKING", "0") == "1",
+            "auth": hashlib.sha256(config("OPENAI_API_KEY").encode()).hexdigest()}
 
 

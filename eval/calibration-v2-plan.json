@@ -1,0 +1,20 @@
+{
+  "created_before_v2_holdout_run": true,
+  "reason": "V1 lower scalar threshold failed independent semantic review. Do not deploy it or reuse V1 holdout as a new test.",
+  "operator_strategy": "grounded",
+  "candidate_operator_anchor": 0.55,
+  "retrieval_min_score": 0.55,
+  "required_source_token_overlap": 2,
+  "required_query_token_coverage": 0.20,
+  "parameters_reason": "Reuse the existing local source-match limits as an independent original-text relevance gate in addition to real Cosine; aliases and staff summaries cannot establish answer support.",
+  "changes": [
+    "Scope and version remain prefiltered; reject unrelated workflows before model selection.",
+    "Whole workflow neighbours may be context only if actually returned and integrity-verified by this query; never fill from unretrieved local candidates.",
+    "Keep complete workflow groups within top_k; do not cut off mandatory steps.",
+    "Employee output uses full original evidence with deterministic field-label translation, not a shortening staff summary."
+  ],
+  "unchanged": ["strict model evidence IDs", "model must reject unsupported subquestions", "SQL facts only from database", "shipping answer anchor 0.75", "cache revalidation", "no free-text model generation"],
+  "acceptance": {"complete_positive_answers_min": 10, "positive_cases": 14, "unsupported_answers_anywhere": 0, "hard_negative_cases": 8, "clarification_cases_correct": 2, "reviewer": "independent AI interviewer, not human user research"},
+  "if_failed": "Do not deploy candidate and do not tune it on the same V2 holdout. Report remaining limits; a further strategy needs a fresh independent test.",
+  "production_policy": "baseline remains active while this separate-process experiment runs"
+}

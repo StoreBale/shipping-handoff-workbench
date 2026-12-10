@@ -30,7 +30,7 @@ def report_page(db):
             st.session_state.report_snapshot = {"result": result, "mode": mode, "fingerprint": fingerprint}
         except (RuntimeError, ValueError) as exc:
             st.error(str(exc))
-    b.caption("展示用途：工作流只做驗證與分組，不會安排出貨或傳送外部通知。")
+    b.caption(f"產生方式：{mode} · 不會安排出貨或傳送通知。")
     saved = st.session_state.get("report_snapshot")
     if not saved:
         st.info("按一下產生日報，即可查看各賣場件數與下載 CSV。")

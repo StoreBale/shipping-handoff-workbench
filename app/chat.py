@@ -4,7 +4,7 @@ from copy import deepcopy
 from app.common import now, dt, readable_reason, MAX_QUESTION_CHARS
 from app.config import config
 from app.database import orders, history
-from app.demo_operations import SHOPS
+from app.demo_operations import SHOPS, STATES
 from app.rag import ask
 from app.shipping_rules import judge, policy
 
@@ -57,6 +57,19 @@ def fact_question(text):
 def reply(state, text, kind="clarification", choices=None, result=None, facts=None):
     return {"text": text, "kind": kind, "choices": choices or [], "result": result,
             "facts": facts, "context": deepcopy(state["context"]), "created_at": now().isoformat()}
+
+
+def evidence_answer(evidence, grounded=False):
+    """新策略呈現完整原文，僅把欄位名中文化，避免人工摘要漏條件。"""
+    paragraphs = []
+    for hit in evidence:
+        text = hit["text"] if grounded else hit.get("staff_text", hit["text"])
+        if grounded:
+            text = readable_reason(text)
+            for code, label in STATES.items():
+                text = text.replace(code, label)
+        paragraphs.append(re.sub(r'^\d+\.\s*', '', text))
+    return "\n\n".join(f"{i}. {text}" for i, text in enumerate(paragraphs, 1))
 
 
 def ask_employee(db, text, settings, previous=None, online=None):
@@ -231,7 +244,7 @@ def ask_employee(db, text, settings, previous=None, online=None):
         rank = {value: i for i, value in enumerate(result["selected_evidence"])}
         evidence.sort(key=lambda h: rank[h["id"]])
         result["display_evidence"] = deepcopy(evidence)
-        answer = "\n\n".join(f"{i}. {re.sub(r'^\d+\.\s*', '', h.get('staff_text', h['text']))}" for i, h in enumerate(evidence, 1))
+        answer = evidence_answer(evidence, operation)
         return reply(state, answer, "answer", result=result, facts=result.get("order_judgement")), state
     if decision == "reference_only":
         message = "目前只能找到可能相關的文件，還不能確認足以回答這個問題。你可以先查看下方原文，或補充情況。"

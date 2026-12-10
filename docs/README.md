@@ -38,6 +38,7 @@
 | GitHub main與自動測試 | [GitHub及CI](technology/GITHUB_CI.md) |
 | Cosine門檻與拒答規則 | [RAG規則](RAG_RULES.md) |
 | 評估指標、題集與實際結果 | [RAG評估](RAG_EVALUATION.md) |
+| 策略先固定、原始分數與保留集 | [RAG校準](RAG_CALIBRATION.md) |
 
 ## 整體與交付
 

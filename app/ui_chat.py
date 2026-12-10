@@ -41,10 +41,13 @@ def render_reply(message):
             minimum, answer = rule.get("min_score", .55), rule.get("answer_min_score", .75)
             st.caption(f"Cosine 相似度越高越接近；距離 = 1 − 相似度。檢索門檻 {minimum:.2f}（距離 ≤ {1-minimum:.2f}），作答錨點 {answer:.2f}（距離 ≤ {1-answer:.2f}）。分數不代表答案正確率。")
             st.caption("每個操作流程至少一段達作答門檻，且必要步驟完整；無證據拒答，條件衝突請人工確認。")
+            if rule.get("operator_strategy") == "grounded" and result.get("knowledge_scope") == "operator":
+                st.caption(f"另需原文至少{rule['local_min_overlap']}個業務詞對應、問題詞覆蓋率至少{rule['local_min_coverage']:.0%}。同章節補充段只取本次已檢索且核驗的完整步驟，不獨立作為命中。")
         for hit in result.get("hits", []):
             if "score" in hit:
                 cited = "已引用" if hit["id"] in result.get("selected_evidence", []) else "未引用"
-                st.caption(f"{hit['title']} v{hit['version']} · {hit['section']} · 相似度 {hit['score']:.3f} · 距離 {hit['cosine_distance']:.3f} · {cited}")
+                context = " · 同流程補充" if hit.get("band") == "workflow_context" else ""
+                st.caption(f"{hit['title']} v{hit['version']} · {hit['section']} · 相似度 {hit['score']:.3f} · 距離 {hit['cosine_distance']:.3f} · {cited}{context}")
         timing = result.get("timings", message.get("timings", {}))
         seconds = timing.get("seconds", {})
         if seconds:
@@ -87,6 +90,8 @@ def chat_page(db, settings):
     prompt = typed or prompt
     if prompt:
         messages.append({"role": "user", "text": prompt})
+        with st.chat_message("user", avatar=":material/person:"):
+            st.write(prompt)
         with st.status("確認訂單與查詢條件…", expanded=False) as status:
             try:
                 offline = st.session_state.get("rag_mode") == "本機文件查詢"

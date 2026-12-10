@@ -6,7 +6,7 @@ from app.shipping_rules import judge, policy
 from app.config import config
 from app.sop_documents import documents, applicable
 from app.api import collection, embed, embedding_model, embedding_revision, model_response, qdrant, answer_signature
-from app.rag_rules import EvidenceError, complete_workflows, decision_conflicts, load_policy, render_evidence, score_band, verify_selection
+from app.rag_rules import EvidenceError, complete_workflows, decision_conflicts, load_policy, render_evidence, score_band, verify_selection, operator_context
 from app.rag_cache import selection_cache, selection_key
 from app.rag_runtime import timed_answer, progress_stage, mark_cache, cache_hit
 from app.common import MAX_QUESTION_CHARS
@@ -174,6 +174,9 @@ def ask(db, question, settings, order_id="", shop="", logistics="", package_id="
         raise ValueError("物流未對照，請先確認物流作業方式")
     rule = load_policy()
     audit = []
+    grounded = knowledge_scope == "operator" and rule["operator_strategy"] in ["grounded", "parent"]
+    if grounded:
+        rule["answer_min_score"] = rule["operator_answer_min_score"]
     result = {"answer": "找不到適用的 SOP", "status": "尚未檢索", "context": ctx, "hits": [],
               "collection": collection(), "candidate_count": 0, "decision": "refused", "decision_reason": "沒有適用證據",
               "retrieval_backend": "none", "model_status": "not_called",
@@ -213,18 +216,25 @@ def ask(db, question, settings, order_id="", shop="", logistics="", package_id="
             status = f"真實 RAG 無法使用：{exc}；已改本機文件查詢"
     else:
         hits = local_search(question, candidates, audit)
+    grounded_hits = None
+    if remote_ok and grounded:
+        hits, grounded_hits, relevance = operator_context(question, hits, candidates, audit, rule)
+        result["operator_relevance"] = relevance
     result.update(status=status, hits=hits, retrieval_backend="qdrant" if remote_ok else "local")
     if not hits:
         result["decision_reason"] = "沒有通過相似度、原文完整性或本機關鍵字門檻的證據，不呼叫模型"
         return result
     result.update(answer="僅提供可能相關的現行原文，尚未確認能完整回答問題；不產生作業建議。", decision="reference_only", decision_reason="本機模式僅供查閱原文，不宣稱回答成立")
-    strong = [h for h in hits if h.get("band") == "answer_candidate"]
+    strong = [h for h in (grounded_hits if grounded_hits is not None else hits) if h.get("band") == "answer_candidate"]
+    if remote_ok and grounded and not grounded_hits:
+        result["decision_reason"] = "問題的業務詞與本次完整原文流程對應不足，只供原文參考，請補充操作情況"
+        return result
     if remote_ok and not strong:
         result["decision_reason"] = "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型"
     if remote_ok and strong:
         try:
-            model_hits = hits
-            if knowledge_scope == "operator":
+            model_hits = grounded_hits if grounded_hits is not None else hits
+            if knowledge_scope == "operator" and not grounded:
                 # 操作知識以章節為完整流程；缺步驟的片段保留查閱，不交給模型拼湊。
                 strong_workflows = {(h["document_id"], h["version"], h["section"]) for h in strong}
                 model_hits = [h for h in hits if (h["document_id"], h["version"], h["section"]) in strong_workflows

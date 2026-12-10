@@ -1,0 +1,63 @@
+{
+  "checked_at": "2026-12-09T22:41:30.692381+08:00",
+  "runtime": "Docker CPU (GPU experiment not adopted)",
+  "provider": "ollama",
+  "answer_model": "qwen3:1.7b",
+  "answer_revision": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_options": {
+    "temperature": 0,
+    "num_predict": 256,
+    "num_ctx": 4096,
+    "num_thread": 4
+  },
+  "embedding_model": "bge-m3",
+  "embedding_revision": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+  "collection": "shipping_2688a3848238",
+  "vector_config": {
+    "size": 1024,
+    "distance": "Cosine"
+  },
+  "indexed_points": 56,
+  "documents": [
+    "handoff:1.0",
+    "hsinchu:1.0",
+    "operator_assistant:1.0",
+    "operator_confirmation:1.0",
+    "operator_csv:1.0",
+    "operator_demo_scope:1.0",
+    "operator_documents:1.0",
+    "operator_export:1.0",
+    "operator_history:1.0",
+    "operator_label_availability:1.0",
+    "operator_n8n:1.0",
+    "operator_pagination:1.0",
+    "operator_report:1.0",
+    "operator_retry:1.0",
+    "operator_search:1.0",
+    "operator_selection:1.0",
+    "operator_states:1.0",
+    "operator_sync:1.0",
+    "pickup:1.0",
+    "pickup:2.0",
+    "reimport:1.0",
+    "store:1.0"
+  ],
+  "sop_content_sha256": "1ce3ced8e4be6a603e8305ab7febac80e43fa06e4e248e9fa53fb5d5cf401dd0",
+  "calibration_plan": "eval/calibration-plan.json",
+  "note": "Website remains baseline until independent acceptance. V1 holdout is now development regression data, not an independent V2 test.",
+  "strategy": "grounded-shadow-v2",
+  "operator_anchor": 0.55,
+  "original_source_overlap_min": 2,
+  "original_query_coverage_min": 0.2,
+  "display": "full original evidence with deterministic field labels",
+  "module_sha256": {
+    "app/api.py": "cd8b980274e3d4cc0a848f6801fcab7a48569a535c43e31563248c94264baecb",
+    "app/rag.py": "61d96bd02a771f98111cb93d0457393c43cf2d0ac1db533a56b4c3368f0c76b7",
+    "app/rag_rules.py": "21b08b3b5d4c3084fe41150e0721d555738c33aff01039860e7a9ca872ed11e2",
+    "app/chat.py": "2f0ed4d533b05425ea7cfc58ec5a537076238f4f44b774b6ff1a1dc4779c2ab5",
+    "app/sop_documents.py": "c05493c7c9680fa793eb9a515f08e26e9b0c4bdb95ea2fa32613d91e4aa66a37",
+    "scripts/evaluate_operator.py": "21c006c33d37e10401cdd7429edd06b481e296ec37cc86f18635b7c30b7d0d36"
+  },
+  "holdout_sha256": "e031eeb5cf56dd0dd0708a20971ad89394e02e5059d84064ac8215974c304f8d",
+  "plan": "eval/calibration-v2-plan.json"
+}

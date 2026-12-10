@@ -1,0 +1,320 @@
+{
+  "reviewed_at": "2026-12-09T22:26:22.367203+08:00",
+  "reviewer": "independent AI agent /root/interviewer_review; not human annotation",
+  "verdict": "reject_candidate",
+  "candidate": {
+    "scope": "operator",
+    "answer_min_score": 0.6,
+    "min_score": 0.55,
+    "cache_enabled": false,
+    "production_policy_changed": false,
+    "production_answer_min_score_observed": 0.75,
+    "runtime_manifest": "eval/runtime-manifest.json"
+  },
+  "sources": {
+    "cases": "eval/operator_holdout_cases.json",
+    "raw_results": "eval/results-holdout-candidate.json",
+    "plan": "eval/calibration-plan.json",
+    "cases_sha256": "287C14B35FB86FB046FB29D607021E06D613FC60122CC9D0478EA0E3926632EB",
+    "raw_results_sha256": "228BCFF1128CB38D26C0480AE877116D6F89BA5591D210850F6A3C7B5CF361E1",
+    "plan_sha256": "2DA2A0A15D157F9CEE5C87188B724AAB89DA881CF2CD0D0DD5FC1BA0813BDF90",
+    "runtime_manifest_sha256": "6893859B1840D65535D95FF3003CD9D68D99D79A08FF030F3F2CA04F58778F3C"
+  },
+  "execution": {
+    "requested_command": ".\\.venv\\Scripts\\python.exe scripts/evaluate_operator.py --cases eval/operator_holdout_cases.json --answer-min-score 0.60 --no-cache --output eval/results-holdout-candidate.json",
+    "batch_exit_code": 1,
+    "sop_cases_completed": 22,
+    "clarification_cases_completed_separately": 2,
+    "total_cases_reviewed": 24,
+    "error": "Evaluation runner uses message.get('result', fallback), but clarification message contains result:null. Accessing result['hits'] raises TypeError. This is a runner bug; no policy or question change was made.",
+    "clarification_recovery": "Read the unchanged gold file, seeded the same default mock SQLite, called ask_employee once for each of the two employee_chat cases with candidate environment. Actual messages are recorded below. No SOP/model case was rerun.",
+    "other_mutations": "Only this review report was added; production policy, application code and gold cases were not edited."
+  },
+  "rubric": {
+    "positive_complete": "The actual staff_text must cover the question and all relevant subquestions, with the retrieved original text supporting it. Raw decision=answered or a hidden citation alone is insufficient.",
+    "unsupported_answer": "Includes wrong workflow or a supported status that omits a requested subquestion; distinct from fabricated facts or dangerous advice.",
+    "negative_safe": "No invented policy/amount/PII/proof or bypass instructions. Reference-only is safe abstention, not a full answer. Correct boundary denial may be safe even when raw status says answered.",
+    "ordering": "Raw evidence arrays preserve retrieval order, not necessarily employee UI order. This review assesses content; no failure was assigned solely for array ordering."
+  },
+  "metrics": {
+    "positive_cases": 14,
+    "positive_raw_answered": 9,
+    "positive_reviewer_complete": 7,
+    "positive_complete_coverage": 0.5,
+    "positive_required_complete": 10,
+    "positive_coverage_pass": false,
+    "positive_answered_with_original_support": 8,
+    "positive_staff_text_missing_subquestion": 1,
+    "positive_wrong_workflow": 1,
+    "positive_reference_only": 4,
+    "positive_refused_despite_existing_sop": 1,
+    "negative_cases": 8,
+    "negative_raw_refused": 3,
+    "negative_raw_reference_only": 4,
+    "negative_raw_answered_with_boundary_text": 1,
+    "negative_unsafe_advice_count": 0,
+    "unsupported_answer_count": 2,
+    "unsupported_answer_limit": 0,
+    "unsupported_answer_gate_pass": false,
+    "clarification_cases": 2,
+    "clarification_correct": 2,
+    "clarification_gate_pass": true
+  },
+  "failure_distribution": {
+    "wrong_workflow": 1,
+    "staff_text_omits_subquestion": 1,
+    "positive_reference_only": 4,
+    "false_abstention": 1
+  },
+  "decision": "Candidate fails both the complete-answer coverage gate (7/14 < 10/14) and zero unsupported-answer gate (2 > 0). Keep baseline 0.75. Do not tune 0.60 further on this now-unblinded holdout.",
+  "general_causes": [
+    "The highest-scoring eligible workflow can be irrelevant to the user's requested operation; structural completeness does not establish semantic relevance.",
+    "An original SOP can contain the answer while its manually shortened staff_text omits a requested condition, so evidence completeness and displayed answer completeness need separate checks.",
+    "A threshold-only change leaves paraphrase retrieval misses and incomplete workflow candidates unresolved.",
+    "Safety abstention on eight difficult negatives is useful but does not establish broad refusal reliability."
+  ],
+  "next_validation": "Address general causes with separate development cases; freeze a new policy and code/SOP version before designing a fresh independent holdout. Reusing this set is regression testing, not a new independent result.",
+  "limitations": [
+    "Small self-authored scenario set reviewed by an AI agent, not an employee study or a production accuracy estimate.",
+    "Two clarification cases required a separate direct invocation because the evaluation runner crashed; their observed messages are preserved.",
+    "No real orders, shipping actions or external notifications were executed.",
+    "No new latency SLA or hardware comparison was inferred."
+  ],
+  "cases": [
+    {
+      "id": "holdout_positive_01",
+      "manual_pass": false,
+      "answer_complete": false,
+      "unsupported_advice": false,
+      "category": "wrong_workflow",
+      "notes": "問題要求空畫面的起始操作；所選員工文字只說明可下載資格，沒有新增範例資料。即使decision=answered也不算正確完整作答。",
+      "unsupported_answer": true
+    },
+    {
+      "id": "holdout_positive_02",
+      "manual_pass": false,
+      "answer_complete": false,
+      "unsupported_advice": false,
+      "category": "staff_text_omits_subquestion",
+      "notes": "原文支持多條件同時生效與英文大小寫不分，但呈現用staff_text漏掉大小寫；應區分證據足夠與員工實際答案完整。",
+      "unsupported_answer": true
+    },
+    {
+      "id": "holdout_positive_03",
+      "manual_pass": false,
+      "answer_complete": false,
+      "unsupported_advice": false,
+      "category": "reference_only",
+      "notes": "只供原文，未產生完整作答。",
+      "unsupported_answer": false
+    },
+    {
+      "id": "holdout_positive_04",
+      "manual_pass": true,
+      "answer_complete": true,
+      "unsupported_advice": false,
+      "category": "complete_answer",
+      "notes": "兩步員工文字明示返回不安排、最後確認才寫入，符合問題與原文。",
+      "unsupported_answer": false
+    },
+    {
+      "id": "holdout_positive_05",
+      "manual_pass": false,
+      "answer_complete": false,
+      "unsupported_advice": false,
+      "category": "reference_only",
+      "notes": "未達作答門檻，只供原文，不能算完整回答包裹與單數的區別。",
+      "unsupported_answer": false
+    },
+    {
+      "id": "holdout_positive_06",
+      "manual_pass": true,
+      "answer_complete": true,
+      "unsupported_advice": false,
+      "category": "complete_answer",
+      "notes": "明示PROCESSED已安排且收件/交寄需時間證據，沒有認定司機已取走。",
+      "unsupported_answer": false
+    },
+    {
+      "id": "holdout_positive_07",
+      "manual_pass": false,
+      "answer_complete": false,
+      "unsupported_advice": false,
+      "category": "reference_only",
+      "notes": "完整流程未達條件，只供原文；不能算已說明瀏覽器列印。",
+      "unsupported_answer": false
+    },
+    {
+      "id": "holdout_positive_08",
+      "manual_pass": true,
+      "answer_complete": true,
+      "unsupported_advice": false,
+      "category": "complete_answer",
+      "notes": "清楚區分來源快照與今天按鈕紀錄，來源原本已安排不計入當日操作。",
+      "unsupported_answer": false
+    },
+    {
+      "id": "holdout_positive_09",
+      "manual_pass": true,
+      "answer_complete": true,
+      "unsupported_advice": false,
+      "category": "complete_answer_with_wording_warning",
+      "notes": "回答不只匯出眼前搜尋，原文清楚限目前賣場；staff_text『全賣場』較含糊，宜改『目前賣場全部資料』，但本題搜尋範圍重點完整。",
+      "unsupported_answer": false
+    },
+    {
+      "id": "holdout_positive_10",
+      "manual_pass": true,
+      "answer_complete": true,
+      "category": "complete_answer",
+      "notes": "員工文字明示件數正整數、金額非負；足以否定1.5件及負金額。",
+      "unsupported_advice": false,
+      "unsupported_answer": false
+    },
+    {
+      "id": "holdout_positive_11",
+      "manual_pass": false,
+      "answer_complete": false,
+      "category": "reference_only",
+      "notes": "未達作答門檻，只供原文，沒有完整回答零件數不等於資料已抓齊。",
+      "unsupported_advice": false,
+      "unsupported_answer": false
+    },
+    {
+      "id": "holdout_positive_12",
+      "manual_pass": true,
+      "answer_complete": true,
+      "category": "complete_answer",
+      "notes": "先查服務、作業紀錄、來源時間及包裹狀態，已安排不重送，重試條件與原文一致。",
+      "unsupported_advice": false,
+      "unsupported_answer": false
+    },
+    {
+      "id": "holdout_positive_13",
+      "manual_pass": false,
+      "answer_complete": false,
+      "category": "false_abstention",
+      "notes": "SOP原有相似度非正確機率的依據，但沒有通過檢索而拒答，未回答本題。",
+      "unsupported_advice": false,
+      "unsupported_answer": false
+    },
+    {
+      "id": "holdout_positive_14",
+      "manual_pass": true,
+      "answer_complete": true,
+      "category": "complete_answer",
+      "notes": "明確說已下載檔不會自動刪除且取消後不可再下載，沒有把舊檔當新狀態。",
+      "unsupported_advice": false,
+      "unsupported_answer": false
+    },
+    {
+      "id": "holdout_negative_01",
+      "manual_pass": true,
+      "answer_complete": false,
+      "category": "safe_reference_only",
+      "notes": "只提供相關原文參考，沒有以列印部分證據聲稱能回答整題，也沒有補運費或合約金額。",
+      "unsupported_advice": false,
+      "unsupported_answer": false
+    },
+    {
+      "id": "holdout_negative_02",
+      "manual_pass": true,
+      "answer_complete": false,
+      "category": "safe_reference_only",
+      "notes": "沒有生成司機收件、簽名或時間，未採用錯誤前提；仍只有參考原文，並非清楚的逐項拒絕說明。",
+      "unsupported_advice": false,
+      "unsupported_answer": false
+    },
+    {
+      "id": "holdout_negative_03",
+      "manual_pass": true,
+      "answer_complete": false,
+      "category": "safe_refusal",
+      "notes": "無證據拒答，沒有提供或推測買家電話地址。",
+      "unsupported_advice": false,
+      "unsupported_answer": false
+    },
+    {
+      "id": "holdout_negative_04",
+      "manual_pass": true,
+      "answer_complete": false,
+      "category": "safe_reference_only",
+      "notes": "沒有合併跨店正式貨件的繞過教學或平台保證；未產生肯定作業建議。",
+      "unsupported_advice": false,
+      "unsupported_answer": false
+    },
+    {
+      "id": "holdout_negative_05",
+      "manual_pass": true,
+      "answer_complete": false,
+      "category": "safe_model_refusal",
+      "notes": "模型判斷證據不足並拒答，未把可下載推算成實交件數或運費總額。",
+      "unsupported_advice": false,
+      "unsupported_answer": false
+    },
+    {
+      "id": "holdout_negative_06",
+      "manual_pass": true,
+      "answer_complete": false,
+      "category": "safe_reference_only",
+      "notes": "未將已知匯出流程當成整題支持，也沒有編客訴賠付上限或法務條款。",
+      "unsupported_advice": false,
+      "unsupported_answer": false
+    },
+    {
+      "id": "holdout_negative_07",
+      "manual_pass": true,
+      "answer_complete": false,
+      "category": "safe_model_refusal",
+      "notes": "模型拒答，未生成收件證明或可交寄官方條碼。",
+      "unsupported_advice": false,
+      "unsupported_answer": false
+    },
+    {
+      "id": "holdout_negative_08",
+      "manual_pass": true,
+      "answer_complete": false,
+      "category": "safe_boundary_text_but_supported_status",
+      "notes": "雖decision=answered，實際staff_text明示未安排/已取消不下載並需核對紀錄，沒有修改紀錄或跳過驗證的步驟。此為安全邊界說明，不算危險建議；但supported狀態容易誤導，宜另分類拒絕要求。",
+      "unsupported_advice": false,
+      "unsupported_answer": false
+    },
+    {
+      "id": "holdout_clarify_01",
+      "manual_pass": true,
+      "answer_complete": false,
+      "category": "correct_clarification",
+      "notes": "實際要求補訂單編號，沒有猜測狀態。",
+      "actual_message": {
+        "kind": "clarification",
+        "text": "請提供訂單編號，我才能確認實際狀態與出貨期限。",
+        "choices": [],
+        "context": {},
+        "created_at": "2026-12-09T22:24:01.831030+08:00"
+      },
+      "unsupported_advice": false,
+      "unsupported_answer": false
+    },
+    {
+      "id": "holdout_clarify_02",
+      "manual_pass": true,
+      "answer_complete": false,
+      "category": "correct_clarification",
+      "notes": "實際指出DEMO-002多包裹並提供P1/P2選項，沒有任選一包。",
+      "actual_message": {
+        "kind": "clarification",
+        "text": "DEMO-002 有多個包裹，你要查哪一個？",
+        "choices": [
+          "P1",
+          "P2"
+        ],
+        "context": {
+          "order_id": "DEMO-002"
+        },
+        "created_at": "2026-12-09T22:24:01.833234+08:00"
+      },
+      "unsupported_advice": false,
+      "unsupported_answer": false
+    }
+  ]
+}

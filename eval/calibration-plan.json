@@ -9,7 +9,8 @@
     "unsupported_answer_count": 0,
     "positive_answer_coverage_min": 0.70,
     "clarification_cases_all_correct": true,
-    "human_read_evidence_for_every_answer": true
+    "reviewer_read_evidence_for_every_answer": true,
+    "reviewer_kind": "independent AI interviewer agent; not human annotation or user research"
   },
   "if_failed": "Do not deploy candidate or tune it on the same holdout. Keep baseline policy, report findings and address a general cause before designing a new independent test.",
   "scope": "Only operator SOP policy is eligible for a future change. Existing logistics policy remains 0.75. No production policy changed by this experiment."

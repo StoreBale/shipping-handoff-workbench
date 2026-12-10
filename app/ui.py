@@ -42,6 +42,7 @@ def render_app():
       [data-testid=stChatMessageAvatarUser]{background:#e7edf3;color:#4b6375}
       [data-testid=stChatMessageAvatarAssistant]{background:#ddf2ec;color:#087e70}
       [data-testid=stChatInput]{border-radius:12px}
+      [data-testid=stCaptionContainer]{color:#596e7b}
       .stButton>button,.stDownloadButton>button{border-radius:8px}
       [data-testid=stSidebar] [data-testid=stRadio] label{padding:5px 0}
     </style>""", unsafe_allow_html=True)
