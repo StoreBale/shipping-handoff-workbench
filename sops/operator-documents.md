@@ -1,5 +1,5 @@
 ---
-{"document_id":"operator_documents","title":"下載寄件單會再次安排出貨嗎","version":"1.0","shop":"*","logistics":"*","mode":"*","order_status":"*","status":"published","effective_from":"2026-01-01T00:00:00+08:00","effective_to":null,"aliases":["下載寄件單會再次安排出貨嗎","HTML寄件單怎麼列印","已取消為什麼不能下載"]}
+{"document_id":"operator_documents","title":"下載寄件單會再次安排出貨嗎","version":"1.0","shop":"*","logistics":"*","mode":"*","order_status":"*","status":"published","effective_from":"2026-01-01T00:00:00+08:00","effective_to":null,"aliases":["下載寄件單會再次安排出貨嗎","HTML寄件單怎麼列印","已取消為什麼不能下載"],"category":"寄件單與文件"}
 ---
 ## 下載寄件單會再次安排出貨嗎
 1. 下載寄件單不會再次安排出貨；下載前，先在訂單作業選擇標示「可下載」的包裹，核對該包裹目前的有效作業狀態與安排紀錄。未安排或已取消的包裹不提供示範寄件單；找不到最新紀錄時先模擬同步並查看作業紀錄，不用再按一次安排出貨。

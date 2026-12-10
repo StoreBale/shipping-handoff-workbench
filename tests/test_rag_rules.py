@@ -7,13 +7,19 @@ from app.common import TZ
 from app.database import connect
 from app.order_import import import_rows
 from app.config import load_settings
-from tests.shipping_samples import demo_rows
-from app.sop_documents import applicable, documents
+from tests.shipping_samples import demo_rows, sop_chunks
+from app.sop_documents import applicable
 from app.rag import ask, remote_search, summarize
 from app.api import embed
 from app.rag_rules import EvidenceError, decision_conflicts, load_policy, score_band, verify_selection
 
 AT = datetime(2026, 12, 8, 17, tzinfo=TZ)
+
+
+@pytest.fixture(autouse=True)
+def isolated_sop_documents():
+    with patch("app.rag.documents", side_effect=sop_chunks):
+        yield
 
 
 @pytest.fixture
@@ -25,7 +31,7 @@ def db(tmp_path):
 
 
 def hit(score=0.85):
-    chunk = next(c for c in documents() if c["document_id"] == "hsinchu")
+    chunk = next(c for c in sop_chunks() if c["document_id"] == "hsinchu")
     return dict(chunk, score=score, cosine_distance=1-score, band=score_band(score, load_policy()))
 
 
@@ -90,7 +96,7 @@ def test_selected_logistics_must_match_sqlite(db):
 
 
 def test_current_decision_conflicts_block_before_ranking(db):
-    chunks = documents()
+    chunks = sop_chunks()
     base = next(c for c in chunks if c["document_id"] == "hsinchu")
     opposite = dict(base, document_id="other", title="另一份現行 SOP", id="other-id", decision_rules={"pickup_no_show_followup": "next_day"})
     assert decision_conflicts([base, opposite])
@@ -101,7 +107,9 @@ def test_current_decision_conflicts_block_before_ranking(db):
 
 def test_expired_opposite_rule_is_not_a_current_conflict():
     ctx = {"shop": "蝦皮一店", "logistics": "新竹物流", "mode": "pickup", "source_status": "已備貨"}
-    assert not decision_conflicts(applicable(documents(), ctx, AT))
+    current = applicable(sop_chunks(), ctx, AT)
+    assert current and all(c["version"] != "1.0" for c in current if c["document_id"] == "pickup")
+    assert not decision_conflicts(current)
 
 
 @pytest.mark.parametrize("selection", [
@@ -132,7 +140,7 @@ def test_model_cannot_override_original_text():
 
 
 def test_model_cannot_reverse_original_sop_steps():
-    steps = [c for c in documents() if c["document_id"] == "hsinchu"]
+    steps = [c for c in sop_chunks() if c["document_id"] == "hsinchu"]
     selection = {"outcome": "supported", "evidence": [{"chunk_id": c["id"]} for c in reversed(steps)]}
     assert verify_selection(selection, list(reversed(steps))) == steps
 
@@ -184,7 +192,7 @@ def test_bad_embeddings_are_rejected(response):
 
 @pytest.mark.parametrize('missing', [False, True])
 def test_selected_workflow_requires_every_current_step(db, missing):
-    steps = [dict(c,score=.9,band='answer_candidate') for c in documents() if c['document_id']=='hsinchu']
+    steps = [dict(c,score=.9,band='answer_candidate') for c in sop_chunks() if c['document_id']=='hsinchu']
     hits = steps[:1] if missing else steps
     with patch('app.rag.remote_search',return_value=hits), patch('app.rag.summarize',return_value=('supported',steps[:1])):
         result=ask(db,'物流沒來收怎麼處理',load_settings(),order_id='DEMO-001',online=True)
@@ -198,13 +206,13 @@ def test_selected_workflow_requires_every_current_step(db, missing):
 
 def test_one_incomplete_workflow_downgrades_whole_answer():
     from app.rag_rules import complete_workflows
-    special=[c for c in documents() if c['document_id']=='hsinchu']
-    generic=[c for c in documents() if c['document_id']=='pickup' and c['version']=='2.0']
+    special=[c for c in sop_chunks() if c['document_id']=='hsinchu']
+    generic=[c for c in sop_chunks() if c['document_id']=='pickup' and c['version']=='2.0']
     assert complete_workflows([special[0],generic[0]],special+generic[:1],special+generic) is None
 
 
 def test_wrong_version_cannot_complete_current_workflow():
     from app.rag_rules import complete_workflows
-    steps=[c for c in documents() if c['document_id']=='pickup' and c['version']=='2.0']
-    old=[c for c in documents() if c['document_id']=='pickup' and c['version']=='1.0']
+    steps=[c for c in sop_chunks() if c['document_id']=='pickup' and c['version']=='2.0']
+    old=[c for c in sop_chunks() if c['document_id']=='pickup' and c['version']=='1.0']
     assert complete_workflows(steps[:1],steps[:1]+old,steps) is None

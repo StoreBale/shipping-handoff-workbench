@@ -14,4 +14,4 @@ collection名稱依provider＋embedding model雜湊產生。使用單一向量Co
 
 QDRANT_URL／QDRANT_API_KEY放後端。改模型、文件、切段後重新索引；不要刪整個volume。`python rag.py index`可重複執行，點數應與documents一致。
 
-tests/test_rag_rules.py、tests/test_operator_retrieval.py測篩選、偽造payload與失效索引。真實已核對56點、1024維、Cosine；這是本次文件量，不是服務容量上限。
+tests/test_rag_rules.py、tests/test_operator_retrieval.py測篩選、偽造payload與失效索引。重建後應為目前Markdown的104點、1024維、Cosine；實際核對結果見eval/results-index-final.json，不能只看預期數量當成功。

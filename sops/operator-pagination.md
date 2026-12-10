@@ -1,5 +1,5 @@
 ---
-{"document_id":"operator_pagination","title":"跨頁勾選與清除選取","version":"1.2","shop":"*","logistics":"*","mode":"*","order_status":"*","status":"published","effective_from":"2026-12-10T00:00:00+08:00","effective_to":null,"aliases":["第二頁勾選會保留嗎","搜尋後勾選還在嗎","如何清空所選包裹"]}
+{"document_id":"operator_pagination","title":"跨頁勾選與清除選取","version":"1.2","shop":"*","logistics":"*","mode":"*","order_status":"*","status":"published","effective_from":"2026-12-10T00:00:00+08:00","effective_to":null,"aliases":["第二頁勾選會保留嗎","搜尋後勾選還在嗎","如何清空所選包裹"],"category":"篩選與出貨"}
 ---
 ## 跨頁與切換工作來源如何處理勾選
 1. 目前示範每頁顯示最多5個包裹，用上一頁、下一頁切換；每列是一個包裹，不是一張訂單，同一訂單拆成多包時分列並逐包勾選。同工作來源跨頁或改搜尋、物流與檢視時保留仍可安排的勾選；篩選看不到的包裹也可能仍在已選清單，安排前須核對完整清單。

@@ -8,7 +8,7 @@ from app.database import add_note, connect, history, orders
 from app.order_import import import_rows
 from app.shipping_rules import judge
 from app.config import load_settings
-from tests.shipping_samples import demo_rows
+from tests.shipping_samples import demo_rows, sop_chunks
 from app.sop_documents import applicable, documents
 from app.rag import ask, context, remote_search
 
@@ -90,13 +90,14 @@ def test_shop_logistics_override():
 def test_rag_logistics_versions_and_special_sop(db):
     import_rows(db, demo_rows(at=AT), True)
     settings = load_settings()
-    pickup = ask(db, "包裹備好但物流沒來收", settings, order_id="DEMO-001")
-    store = ask(db, "包裹備好但物流沒來收", settings, shop="蝦皮一店", logistics="7-11")
+    with patch("app.rag.documents", side_effect=sop_chunks):
+        pickup = ask(db, "包裹備好但物流沒來收", settings, order_id="DEMO-001")
+        store = ask(db, "包裹備好但物流沒來收", settings, shop="蝦皮一店", logistics="7-11")
+        assert ask(db, "火星量子退款", settings, order_id="DEMO-001")["answer"] == "找不到適用的 SOP"
     assert pickup["hits"][0]["document_id"] == "hsinchu"
     assert any(h["document_id"] == "store" for h in store["hits"])
     assert not any(h["document_id"] == "pickup" for h in store["hits"])
     assert all(h["version"] == "2.0" for h in pickup["hits"] if h["document_id"] == "pickup")
-    assert ask(db, "火星量子退款", settings, order_id="DEMO-001")["answer"] == "找不到適用的 SOP"
     with pytest.raises(ValueError, match="多筆"):
         context(db, "DEMO-002")
     with pytest.raises(ValueError, match="找不到"):
@@ -106,17 +107,19 @@ def test_rag_logistics_versions_and_special_sop(db):
 
 
 def test_version_conflict():
-    chunks = documents()
+    chunks = sop_chunks()
     one = next(c for c in chunks if c["document_id"] == "pickup" and c["version"] == "2.0")
     with pytest.raises(ValueError, match="衝突"):
         applicable([one, dict(one, version="3.0")], {"shop": "蝦皮一店", "logistics": "新竹物流", "mode": "pickup", "source_status": "已備貨"}, AT)
     assert len({c["id"] for c in chunks}) == len(chunks)
-    assert documents() == chunks
+    assert sop_chunks() == chunks
+    actual = documents()
+    assert len({c["id"] for c in actual}) == len(actual) and documents() == actual
 
 
 def test_rag_offline_fallback(db):
     import_rows(db, demo_rows(at=AT), True)
-    with patch("app.rag.remote_search", side_effect=RuntimeError("測試服務中斷")):
+    with patch("app.rag.documents", side_effect=sop_chunks), patch("app.rag.remote_search", side_effect=RuntimeError("測試服務中斷")):
         result = ask(db, "物流沒來收", load_settings(), order_id="DEMO-001", online=True)
     assert "已改本機" in result["status"] and result["hits"]
 
@@ -159,17 +162,6 @@ def test_streamlit_seed_sync_and_daily_report():
     next(b for b in app.button if b.label == "產生作業日報").click().run()
     assert not app.exception
     assert [metric.value for metric in app.metric] == ['31', '32', '1', '0']
-
-
-def test_settings_validation():
-    from app.validation import validate_settings
-    settings = load_settings()
-    validate_settings(settings)
-    with pytest.raises(ValueError):
-        validate_settings(dict(settings, urgent_hours=-1))
-    settings["logistics"]["新竹物流"]["pickup_end"] = "12:00"
-    with pytest.raises(ValueError, match="早於"):
-        validate_settings(settings)
 
 
 def test_equal_timestamp_conflict(db):

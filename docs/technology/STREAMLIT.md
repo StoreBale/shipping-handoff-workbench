@@ -1,6 +1,6 @@
 # Streamlit介面與工作階段
 
-[main.py](../../main.py)呼叫[ui.py](../../app/ui.py)；三主頁分別為ui_operator、ui_chat、ui_reports，管理頁為ui_settings。
+[main.py](../../main.py)呼叫[ui.py](../../app/ui.py)；四主頁分別為ui_operator、ui_jobs、ui_chat、ui_reports，管理頁為ui_settings。
 
 ## 運作方式
 

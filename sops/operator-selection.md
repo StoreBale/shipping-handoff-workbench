@@ -1,5 +1,5 @@
 ---
-{"document_id":"operator_selection","title":"勾選包裹後怎麼安排出貨","version":"1.1","shop":"*","logistics":"*","mode":"*","order_status":"*","status":"published","effective_from":"2026-12-10T00:00:00+08:00","effective_to":null,"aliases":["勾選包裹後怎麼安排出貨","一次最多能安排幾包","可以選不同賣場一起出貨嗎"]}
+{"document_id":"operator_selection","title":"勾選包裹後怎麼安排出貨","version":"1.1","shop":"*","logistics":"*","mode":"*","order_status":"*","status":"published","effective_from":"2026-12-10T00:00:00+08:00","effective_to":null,"aliases":["勾選包裹後怎麼安排出貨","一次最多能安排幾包","可以選不同賣場一起出貨嗎"],"category":"篩選與出貨"}
 ---
 ## 勾選包裹後怎麼安排出貨
 1. 在「訂單作業」先選擇工作來源，再依物流、狀態或訂單編號篩選並勾選待出貨包裹。每次只安排同一工作來源的1至50個包裹，不是50張訂單；一張訂單拆成多包時逐包勾選。切換工作來源後重新勾選，在確認區核對工作來源、訂單與包裹編號。

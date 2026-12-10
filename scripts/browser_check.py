@@ -39,6 +39,7 @@ def check(base_url="http://127.0.0.1:18501"):
                 if field.get_attribute("aria-expanded") != "true":
                     field.press("ArrowDown")
                 page.get_by_role("option", name=value, exact=True).click()
+                page.wait_for_timeout(700)
 
             def metrics(values):
                 expect(page.get_by_test_id("stMetricValue")).to_have_text([str(v) for v in values])
@@ -105,13 +106,24 @@ def check(base_url="http://127.0.0.1:18501"):
             manual = page.get_by_role("dialog")
             expect(manual.get_by_role("heading", name="操作手冊", exact=True)).to_be_visible()
             expect(manual).to_contain_text("目前生效的操作原文，未使用AI")
+            select("主題分類", "報表與LOG")
             field = manual.get_by_role("combobox", name="想看哪個操作", exact=True)
             field.click()
             if field.get_attribute("aria-expanded") != "true":
                 field.press("ArrowDown")
-            options = page.get_by_role("option").all_text_contents()
-            assert "跨頁勾選與清除選取 · v1.2" in options
-            assert "跨頁勾選與清除選取 · v1.0" not in options
+            topics = page.get_by_role("option").all_text_contents()
+            assert any("LOG欄位" in topic for topic in topics)
+            assert not any("補抓文件與已取消" in topic for topic in topics)
+            page.keyboard.press("Escape")
+            select("主題分類", "全部主題")
+            field = manual.get_by_role("combobox", name="想看哪個操作", exact=True)
+            field.click()
+            if field.get_attribute("aria-expanded") != "true":
+                field.press("ArrowDown")
+            # 文件較多時選單採虛擬捲動，搜尋名稱再檢查，不能只讀首屏選項。
+            field.fill("跨頁勾選與清除選取")
+            expect(page.get_by_role("option", name="跨頁勾選與清除選取 · v1.2", exact=True)).to_be_visible()
+            expect(page.get_by_role("option", name="跨頁勾選與清除選取 · v1.0", exact=True)).to_have_count(0)
             page.get_by_role("option", name="跨頁勾選與清除選取 · v1.2", exact=True).click()
             expect(manual).to_contain_text("每頁顯示最多5個包裹")
             expect(manual).to_contain_text("篩選看不到的包裹也可能仍在已選清單")

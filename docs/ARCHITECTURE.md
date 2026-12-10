@@ -5,9 +5,10 @@
 | 分類 | 主要檔案 | 業務責任 |
 |---|---|---|
 | 網站入口 | main.py / Dockerfile | Docker執行Streamlit，訪客直接開網址 |
-| 導航與session | app/ui.py | 三主頁、獨立模擬DB、切頁回頁首 |
+| 導航與session | app/ui.py | 四個工作區、獨立模擬DB、切頁回頁首 |
 | 訂單介面 | app/ui_operator.py | 一鍵資料、篩選勾選、確認對話框、文件與紀錄 |
 | 問答介面 | app/ui_chat.py | 聊天補問、來源與檢索條件、無AI操作手冊 |
+| 作業中心 | app/ui_jobs.py | 每次作業報表、LOG及CSV／JSON下載 |
 | 日報介面 | app/ui_reports.py | 快照與當日作業統計、CSV匯出 |
 | 管理設定 | app/ui_settings.py | 模式切換、健康檢查與診斷 |
 | 模擬操作 | app/demo_operations.py | 範例產生、同步、同賣場1–50包、狀態重查、HTML文件 |
@@ -22,9 +23,9 @@
 | n8n | n8n/daily_report.js / daily-report-workflow.json | 模擬旗標、狀態、唯一包裹、按賣場統計 |
 | 模擬HTTP | mock_api.py | /demo/orders唯讀示範回應 |
 
-RAG_PROVIDER決定文件與問題的Embedding供應者；ANSWER_PROVIDER可獨立指定證據選擇模型供應者（ollama／openai），未設定時沿用RAG_PROVIDER。ANSWER_MODEL指定作答模型；本機預設qwen3:1.7b，OpenAI預設gpt-4.1-mini。模型仍只能選證據，不能自由生成。正式main維持0.55檢索門檻與0.75作答錨點，未採降低門檻實驗；雲端作答路徑尚未真實驗證，不能以可設定等同已驗收。
+RAG_PROVIDER決定文件與問題的Embedding供應者；ANSWER_PROVIDER可獨立指定證據選擇模型供應者（ollama／openai），未設定時沿用RAG_PROVIDER。ANSWER_MODEL指定作答模型；本機預設qwen3:1.7b，OpenAI預設gpt-4.1-mini。模型仍只能選證據，不能自由生成。正式main維持0.55檢索門檻與0.75作答錨點；雲端作答路徑尚未真實驗證，不能以可設定等同已驗收。
 
-「操作手冊」直接查閱目前生效的operator_文件，依文件選擇顯示名稱、版本、章節及完整原文，不呼叫Embedding、Qdrant或作答模型，不計入RAG作答覆蓋。
+「操作手冊」直接查閱目前生效的operator_文件，先選主題分類再選文件，顯示名稱、版本、章節及完整原文，不呼叫Embedding、Qdrant或作答模型，不計入RAG作答覆蓋。
 
 ## 資料流
 
@@ -70,11 +71,11 @@ flowchart LR
 | 來源取消優先、關閉文件 | 取消後仍提供可操作文件 |
 | PROCESSED與交寄時間分開 | 將已安排誤說成物流已收件 |
 | 聊天只讀 | 語言模型替使用者執行未確認的操作 |
-| operator namespace | 工具用法混入舊版物流交班規範 |
+| operator namespace | 問答限定目前工具操作文件，避免混用不相干規範 |
 | 完整流程與來源ID | 只有一小段證據就拼成完整建議 |
 | n8n精確回傳核對 | 同件數但錯單、重複包裹、偽造狀態 |
 
-物流證據規則與SOP仍被聊天及版本驗收使用；專用回歸資料移到tests/shipping_samples.py。舊異常首頁、舊交班工作流及Windows啟動檔已移除，詳見[清理紀錄](CLEANUP.md)。每項功能與技術的維護方式由[文件索引](README.md)進入。
+目前知識庫僅保留32份operator SOP、104段，按六類操作主題管理。shipping_rules保留於SQLite訂單證據守門；系統設定不提供物流規則編輯表單，validation.py已退休。每項功能與技術的維護方式由[文件索引](README.md)進入。
 
 
 本輪改為auto ship網頁模擬版：單層工作來源直接切換蝦皮一店／蝦皮二店／Momo；app/ui_jobs.py為新增的作業中心，提供當次報表及LOG。詳細對照見[AUTOSHIP_WEB](AUTOSHIP_WEB.md)。

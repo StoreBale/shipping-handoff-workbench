@@ -1,5 +1,5 @@
 ---
-{"document_id":"operator_demo_scope","title":"展示版的用途與資料界線","version":"1.1","shop":"*","logistics":"*","mode":"*","order_status":"*","status":"published","effective_from":"2026-12-10T00:00:00+08:00","effective_to":null,"aliases":["這個程式能做什麼","需要蝦皮金鑰嗎","範例有真實客戶嗎"]}
+{"document_id":"operator_demo_scope","title":"展示版的用途與資料界線","version":"1.1","shop":"*","logistics":"*","mode":"*","order_status":"*","status":"published","effective_from":"2026-12-10T00:00:00+08:00","effective_to":null,"aliases":["這個程式能做什麼","需要蝦皮金鑰嗎","範例有真實客戶嗎"],"category":"快速開始"}
 ---
 ## 這個展示版能做什麼
 1. 本展示參考auto ship的日常訂單操作：新增範例、模擬同步、搜尋勾選、核對安排、下載示範文件及產生日報。只操作自製模擬資料，沒有呼叫蝦皮拉單或出貨API。

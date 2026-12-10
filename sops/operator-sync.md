@@ -1,5 +1,5 @@
 ---
-{"document_id":"operator_sync","title":"找不到最新訂單：新增範例與模擬同步","version":"1.1","shop":"*","logistics":"*","mode":"*","order_status":"*","status":"published","effective_from":"2026-12-10T00:00:00+08:00","effective_to":null,"aliases":["找不到最新訂單怎麼辦","新增範例資料會重複嗎","舊來源會蓋掉新資料嗎"]}
+{"document_id":"operator_sync","title":"找不到最新訂單：新增範例與模擬同步","version":"1.1","shop":"*","logistics":"*","mode":"*","order_status":"*","status":"published","effective_from":"2026-12-10T00:00:00+08:00","effective_to":null,"aliases":["找不到最新訂單怎麼辦","新增範例資料會重複嗎","舊來源會蓋掉新資料嗎"],"category":"同步與匯入"}
 ---
 ## 找不到最新訂單怎麼辦
 1. 初次展示時在首頁按「新增範例資料」，載入蝦皮一店、蝦皮二店與Momo三個工作來源的自製訂單。平台、工作來源、訂單編號與包裹識別碼共同識別包裹，重複新增同一組範例不建立重複包裹。所有資料都是模擬，沒有真實客戶資訊或工作來源憑證。

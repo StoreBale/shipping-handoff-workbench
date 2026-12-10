@@ -2,6 +2,30 @@
 from datetime import timedelta
 from app.common import FIELDS, now
 
+
+def sop_chunks():
+    """測試專用物流章節；不依賴或寫回網站的操作知識庫。"""
+    result = []
+    workflows = [
+        ("pickup", "1.0", "舊測試收件流程", "pickup", "*", "*", "2021-01-01T00:00:00+08:00", "next_day"),
+        ("pickup", "2.0", "現行測試收件流程", "pickup", "*", "*", None, "same_day"),
+        ("hsinchu", "1.0", "測試專用收件流程", "pickup", "蝦皮一店", "新竹物流", None, "same_day"),
+        ("store", "1.0", "測試門市交寄流程", "store", "*", "*", None, None),
+    ]
+    for document_id, version, title, mode, shop, logistics, end, followup in workflows:
+        texts = (["1. 包裹備好但物流沒來收，核對備貨時間與當次收件紀錄。",
+                  "2. 物流沒來收時記錄問題，交由當班負責人確認後續處理。"] if mode == "pickup" else
+                 ["1. 包裹備好後送到門市交寄，不等待物流到公司收件。",
+                  "2. 門市交寄完成後保存交寄回執，核對包裹與交寄時間。"])
+        for step, text in enumerate(texts):
+            result.append(dict(id=f"test:{document_id}:{version}:{step}", document_id=document_id,
+                               version=version, title=title, section="測試完整流程", text=text,
+                               shop=shop, logistics=logistics, mode=mode, order_status="*", status="published",
+                               effective_from="2020-01-01T00:00:00+08:00", effective_to=end,
+                               source="tests/shipping_samples.py", position=step, step_order=step,
+                               decision_rules={"pickup_no_show_followup": followup} if followup else {}))
+    return result
+
 def demo_rows(batch="morning", at=None):
     at = at or now()
     day = at.replace(hour=0, minute=0, second=0, microsecond=0)

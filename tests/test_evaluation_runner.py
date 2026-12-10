@@ -13,10 +13,14 @@ def test_employee_clarifications_with_null_or_missing_result(monkeypatch, tmp_pa
     answers = iter([{"kind": "clarification", "text": "請提供訂單", "result": None},
                     {"kind": "clarification", "text": "請選包裹"}])
     monkeypatch.setattr(evaluate_operator, "load_local_config", lambda: None)
-    monkeypatch.setattr(evaluate_operator, "ask_employee", lambda *args, **kwargs: (next(answers), {}))
+    def answer(*args, **kwargs):
+        assert not output.exists()  # 完成全部題目後才原子發布，避免讀到半份報告。
+        return next(answers), {}
+    monkeypatch.setattr(evaluate_operator, "ask_employee", answer)
     monkeypatch.setattr(sys, "argv", ["evaluate_operator", "--cases", str(source), "--output", str(output)])
     evaluate_operator.main()
     report = json.loads(output.read_text(encoding="utf-8"))
     assert report["completed"] and report["planned_cases"] == 2
     assert all(row["decision"] == "clarification" and row["backend"] == "none" for row in report["cases"])
     assert [row["display_answer"] for row in report["cases"]] == ["請提供訂單", "請選包裹"]
+    assert not output.with_suffix(".json.tmp").exists()

@@ -1,5 +1,5 @@
 ---
-{"document_id":"operator_report","title":"n8n作業日報的用途與產生方式","version":"1.1","shop":"*","logistics":"*","mode":"*","order_status":"*","status":"published","effective_from":"2026-12-10T00:00:00+08:00","effective_to":null,"aliases":["n8n作業日報可以幫我做什麼","為什麼訂單和包裹數不同","已安排和當日安排差在哪"]}
+{"document_id":"operator_report","title":"n8n作業日報的用途與產生方式","version":"1.1","shop":"*","logistics":"*","mode":"*","order_status":"*","status":"published","effective_from":"2026-12-10T00:00:00+08:00","effective_to":null,"aliases":["n8n作業日報可以幫我做什麼","為什麼訂單和包裹數不同","已安排和當日安排差在哪"],"category":"報表與LOG"}
 ---
 ## n8n作業日報可以幫我做什麼
 1. n8n作業日報彙整目前訂單、包裹及當日模擬同步與安排件數，讓人員快速核對各工作來源作業量。產生前先核對來源更新時間與作業紀錄。「作業日報」以目前資料按工作來源及作業狀態彙整，訂單數與包裹數分開計算；PROCESSED是已安排，不能算成已實際交寄。

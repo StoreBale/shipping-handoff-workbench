@@ -35,6 +35,17 @@ def test_local_search_can_find_an_alias_only_question_without_editing_original()
     assert "score" not in hits[0]  # 本機關鍵字命中不能偽裝成向量分數。
 
 
+def test_large_index_is_batched_and_no_points_are_published_if_a_batch_fails():
+    chunks = [chunk(id=f"chunk-{i}") for i in range(17)]
+    with patch("app.rag.documents", return_value=chunks), patch("app.rag.embedding_revision", return_value="revision"), \
+         patch("app.rag.embed", side_effect=[[[.1, .2]] * 16, RuntimeError("batch timeout")]) as embedding, \
+         patch("app.rag.qdrant") as vector:
+        with pytest.raises(RuntimeError, match="batch timeout"):
+            index_documents()
+        assert [len(call.args[0]) for call in embedding.call_args_list] == [16, 1]
+        assert not vector.called
+
+
 def test_generic_question_words_in_aliases_do_not_become_off_topic_evidence():
     named = chunk(text="1. 缺少政策依據時停止建議。", aliases=["這是什麼", "可以查哪些內容"])
     assert local_search("火星量子退款政策是什麼？", [named]) == []

@@ -1,5 +1,5 @@
 ---
-{"document_id":"operator_retry","title":"連線中斷或出貨失敗要不要重送","version":"1.1","shop":"*","logistics":"*","mode":"*","order_status":"*","status":"published","effective_from":"2026-12-10T00:00:00+08:00","effective_to":null,"aliases":["連線中斷怎麼辦","出貨失敗要不要重送","結果不明先看哪裡"]}
+{"document_id":"operator_retry","title":"連線中斷或出貨失敗要不要重送","version":"1.1","shop":"*","logistics":"*","mode":"*","order_status":"*","status":"published","effective_from":"2026-12-10T00:00:00+08:00","effective_to":null,"aliases":["連線中斷怎麼辦","出貨失敗要不要重送","結果不明先看哪裡"],"category":"篩選與出貨"}
 ---
 ## 連線中斷或同步失敗怎麼辦
 1. 連線中斷、斷線或同步失敗時，先查看服務狀態、作業紀錄與最後來源更新時間，確認服務恢復後再重試模擬同步；尚未取得當天資料時標示「資料尚未更新」。同步只取得資料，安排才會變更作業狀態，不能用再次安排出貨來代替同步。

@@ -1,5 +1,5 @@
 ---
-{"document_id":"operator_states","title":"平台作業狀態與實際交接","version":"1.0","shop":"*","logistics":"*","mode":"*","order_status":"*","status":"published","effective_from":"2026-01-01T00:00:00+08:00","effective_to":null,"aliases":["READY_TO_SHIP是什麼","PROCESSED算寄出了嗎","未付款和取消可安排嗎"]}
+{"document_id":"operator_states","title":"平台作業狀態與實際交接","version":"1.0","shop":"*","logistics":"*","mode":"*","order_status":"*","status":"published","effective_from":"2026-01-01T00:00:00+08:00","effective_to":null,"aliases":["READY_TO_SHIP是什麼","PROCESSED算寄出了嗎","未付款和取消可安排嗎"],"category":"篩選與出貨"}
 ---
 ## 六種平台作業狀態怎麼看
 1. READY_TO_SHIP顯示待安排，可供勾選核對；PROCESSED顯示已安排，不得再次安排。UNPAID是未付款、CANCELLED是已取消，兩者不允許安排，取消狀態也不提供示範文件。

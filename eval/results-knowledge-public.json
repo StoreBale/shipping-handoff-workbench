@@ -1,0 +1,21 @@
+{
+  "checked_at": "2026-12-10T12:43:25.962973+08:00",
+  "url": "https://maiden-youth-veterans-eclipse.trycloudflare.com",
+  "categories": [
+    "全部主題",
+    "同步與匯入",
+    "問答與服務",
+    "報表與LOG",
+    "寄件單與文件",
+    "快速開始",
+    "篩選與出貨"
+  ],
+  "manual_topic": "LOG欄位作業編號與重複紀錄",
+  "original_text_visible": true,
+  "manual_without_ai": true,
+  "no_horizontal_overflow": true,
+  "passed": true,
+  "critical_checked_at": "2026-12-10T12:52:33.908250+08:00",
+  "critical_workflow_version": "1.1",
+  "document_retry_and_no_handoff_restriction_visible_together": true
+}

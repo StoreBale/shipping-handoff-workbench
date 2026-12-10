@@ -1,5 +1,5 @@
 ---
-{"document_id":"operator_history","title":"作業紀錄的內容與查核順序","version":"1.1","shop":"*","logistics":"*","mode":"*","order_status":"*","status":"published","effective_from":"2026-12-10T00:00:00+08:00","effective_to":null,"aliases":["安排過哪些包裹怎麼查","作業紀錄記哪些事情","下載也算一次安排嗎"]}
+{"document_id":"operator_history","title":"作業紀錄的內容與查核順序","version":"1.1","shop":"*","logistics":"*","mode":"*","order_status":"*","status":"published","effective_from":"2026-12-10T00:00:00+08:00","effective_to":null,"aliases":["安排過哪些包裹怎麼查","作業紀錄記哪些事情","下載也算一次安排嗎"],"category":"報表與LOG"}
 ---
 ## 如何用作業紀錄確認有沒有執行
 1. 訂單作業的「作業紀錄」頁籤顯示新增範例、模擬同步與模擬安排的工作來源、時間及結果。新增或同步結果是新增／更新／略過等件數，模擬安排結果是當次安排包裹數。

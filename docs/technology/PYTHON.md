@@ -5,7 +5,8 @@ Python 3.13執行網站及業務規則。套件統一在[requirements.txt](../..
 ## 分層
 
 - main.py：Streamlit入口；app/ui*.py：畫面與session。
-- demo_operations、order_import、shipping_rules、daily_report：業務與資料規則。
+- demo_operations、order_import、daily_report：模擬操作、來源更新及日報規則。
+- shipping_rules：現行SQLite訂單證據守門；不代表已串正式物流。物流規則編輯表單與validation.py已退休。
 - database：SQL；api：外部HTTP；chat／rag／rag_rules：問答分流與證據。
 - scripts：維護、索引周邊與驗收；tests：回歸測試及專用資料。
 

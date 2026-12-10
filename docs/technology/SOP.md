@@ -4,9 +4,9 @@
 
 ## 需要保存的內容
 
-document_id、title、version、shop、logistics、mode、order_status、status、effective_from／effective_to、來源。可選aliases供自然問法檢索。staff_steps已從SOP與解析器移除，僅維護一份完整原文，供聊天與操作手冊呈現，不再保存另一套摘要。
+document_id、title、version、shop、logistics、mode、order_status、status、effective_from／effective_to、來源。category供操作手冊分類，aliases供自然問法檢索。僅維護一份完整原文，供聊天與操作手冊呈現。
 
-固定段落UUID由document_id／version／section／position推導。改章節或版本會改ID；不能假裝只是文字更新。operator_開頭是工具操作命名空間，物流專用文件另依條件過濾。
+固定段落UUID由document_id／version／section／position推導。改章節或版本會改ID；不能假裝只是文字更新。目前只保留operator_開頭的工具操作文件。共32份104段，category分為快速開始、同步與匯入、篩選與出貨、寄件單與文件、報表與LOG、問答與服務；操作手冊先依「主題分類」縮小文件清單。
 
 ## 更新步驟
 
@@ -19,4 +19,4 @@ document_id、title、version、shop、logistics、mode、order_status、status�
 
 ## 驗證
 
-tests/test_rag_rules.py、tests/test_operator_retrieval.py。現行操作17份44段，連物流共60段；新增文件時數量應以實際文件和索引核對，不硬寫驗收成功。
+tests/test_rag_rules.py、tests/test_operator_retrieval.py。現行32份104段；更新後須以實際文件與索引核對，重新評估，不以文件數量宣稱回答品質。

@@ -1,69 +1,31 @@
-# 重建版驗收紀錄
+# 現行驗收結果
 
-最新驗收日期：2026-12-10（Asia/Taipei）；下列有明示日期的舊報告保留為歷史測量。本輪以訂單作業、操作問答、作業日報為主；前版118項測試與89分評價不能代表本輪結果。
+本輪移除退休物流／交班SOP與舊實驗成績，保留auto ship網頁模擬版的目前測試及原始報告。日期為Asia/Taipei。
 
-## 不需真實金鑰的本機測試
+## 不需金鑰的測試
 
-最新`python -m pytest -q --tb=short`：**240 passed in 14.55s**。新增完整原文／CSV代碼保留、無AI手冊唯讀、作答供應者拆分、評估result=null與SOP分頁一致性測試。`pip check`無相依錯誤。見[摘要](../eval/results-tests.json)；CI實際狀態以[GitHub Actions](https://github.com/StoreBale/shipping-handoff-workbench/actions)為準。
+完整pytest涵蓋匯入唯一鍵與來源時間、來源隔離、批次確認與防重送、補文件不改來源、逐次歷史報表／LOG、n8n契約、Cosine與版本／引用／矛盾守門、快取與分類手冊。本輪最終項數及耗時以[測試摘要](../eval/results-tests.json)為準，不沿用已退休功能的項數。
 
-| 範圍 | 驗證行為 |
-|---|---|
-| 匯入 | 30單31包、重複匯入、下午新增1更新1略過2、舊來源與同時間衝突、附加欄位同交易 |
-| 安排 | 精確包裹、同店1–50包、重複／取消／非待安排整批拒絕、交易原子性 |
-| 文件 | DEMO非官方HTML、取消不可下載、重複下載純讀且不再次安排 |
-| 聊天 | SQLite最新事實、多包裹補問、未知編號不套舊單、條件衝突、聊天不執行安排 |
-| RAG | 現行版本、專用範圍、Cosine邊界、錯metric／維度、索引原文及模型digest、缺步驟、假ID拒絕 |
-| 快取 | TTL／容量／深拷貝、模型與全文metadata失效、每輪重新檢索及SQL、低分和新衝突不可沿用答案 |
-| 日報 | 零筆、單數與包數分開、當日作業、錯單／狀態／逾時／格式、空CSV欄名、Node執行Code節點 |
-| 網頁 | AppTest新增、同步、模式跨頁保留、核對後才安排、dialog獨立資料庫連線 |
-| 原物流 | 公司收件逾時、門市交寄、取消、證據矛盾、急單、缺時段等回歸保留 |
+版本、物流範圍與衝突反例使用測試內臨時SOP，不把舊作業文件保留在正式知識庫。手冊可離線分類查原文且不呼叫API、不改訂單。
 
-逾時與錯誤回應案例使用模擬API，不冒稱所有失敗均曾對真實服務製造故障。
+## 真實本機服務
 
-## 真實本機RAG
+目前知識庫為32份操作文件104段，分類與來源見[知識目錄](KNOWLEDGE.md)。真實索引需核對全部ID與本機清單一致、無退休物流ID，結果以[索引報告](../eval/results-index-final.json)為準；不能只看到文件數就說已更新向量。
 
-實際使用Ollama bge-m3、Qdrant Cosine與qwen3:1.7b。已重新索引60段：17份操作文件44段，加原物流16段；文件與問題使用同一Embedding模型及實際digest。
+新題集與本輪實測見[RAG評估](RAG_EVALUATION.md)。相關文件命中、原文參考與完整回答分開，未知／混合問題仍可能有語意誤判。不把舊知識庫成績移用到目前版本。
 
-[41題自製操作集](../eval/operator_cases.json)有37正例與4負例。[改為三入口與更新SOP前的歷史正式報告](../eval/results-operator-final.json)完整41題，關閉快取；37正例皆命中預期文件，但只有**2題完整作答、35題僅原文參考**。4題未知費用／賠償／私人電話／無關問題皆拒答。不能宣稱37題皆答對，也不是獨立生產準確率。
+獨立n8n的真實Webhook、Header Auth、零筆與件數驗證見[服務報告](../eval/results-demo-n8n-live.json)；逾時案例為mock，不宣稱曾對真實服務製造中斷。OpenAI沒有呼叫付費API，雲端作答尚未真實驗證。
 
-門檻為檢索0.55、作答錨點0.75；距離=1−相似度。每個操作流程至少一段達作答門檻且必要步驟完整，高分仍須證據核對。沒有為了正例回答率直接降低門檻。[4種表徵比較](../eval/results-embedding-representation.json)亦未證明全域更換較好，故保留現有方式。
+## 瀏覽器與公開網站
 
-[冷啟動API剖析](../eval/results-rag-baseline.json)約26.15秒，其中模型載入約7.99秒。[重複問答實測](../eval/results-rag-warm-cache.json)第一次仍約26.45秒，後續約0.42／0.32秒；後兩次使用已驗證的文件選擇快取，但重新執行Embedding、Qdrant與條件核對。不同階段的觀察不能宣稱首次速度已改善或作為SLA。
+[雙尺寸Chrome](../eval/results-browser.json)與[公開入口驗收](../eval/results-autoship-public.json)保留實際操作證據：三來源、篩選勾選、安排、文件、報表、LOG與日報。新增主題分類也須實際核對。
 
-以下耗時報告為本輪提示／原文改動前的歷史觀察，不代表現行首次速度保證。模型設定同時保留兩模型、keep_alive 30分鐘，單一推論、4CPU、6GB；實際ollama ps確認雙模型已載入。OpenAI未配置金鑰，尚未真實驗證。
+公開網址為Cloudflare Quick Tunnel，桌機、Docker及通道需持續運行；重啟通道網址可能改變，Windows重開機與固定網域未驗收。公開SQLite是訪客暫存工作階段，不是正式持久化多人資料庫。沒有正式出貨API、官方PDF或完整重寄流程。
 
-另測GTX1650 SUPER 4GB的Docker GPU：nvidia-smi可見，但兩種Flash Attention設定皆無法在90秒內完成模型初始化，因此**未採用GPU，已恢復CPU**，見eval/results-runtime-experiments.json。不把GPU可見當作加速成功。公開問題上限500字、同網站程序單一模型整理；忙碌供原文，不宣稱生產級限流或SLA。
-
-## 真實本機n8n
-
-新日報workflow已匯入並發布於獨立n8n容器；網站與RAG不與它共用Compose生命週期。執行`python scripts/verify_demo_live.py`通過，見[實測](../eval/results-demo-n8n-live.json)：
-
-- 零筆0單0包；範例30單31包、3個賣場。
-- 安排1包並同步後31單32包，當日同步1次、安排1包。
-- 錯誤Header Auth回傳403，缺漏資料400。
-- Python核對精確包裹、狀態與統計；沒有外部通知或真實出貨。
-
-## Chrome與公開部署
-
-Chrome 1366×768與1440×900皆通過實際勾選、確認、下載、同步、聊天、日報與設定持久驗收，見[瀏覽器報告](../eval/results-browser.json)。
-
-三入口與SOP修改前，Cloudflare臨時HTTPS網址曾以Chrome實測，[公開整合報告](../eval/results-public-live.json)：n8n回傳30單31包；RAG首次瀏覽器約17.90秒（模型16.77秒、API總計17.44秒），第二次約0.95秒（API總計0.33秒，已驗證快取）。介面實際展開Cosine分數、距離、引用版本及耗時。這是本次單機觀察，不是首次速度保證。
-
-部署步驟與限制見[部署說明](DEPLOYMENT.md)。Quick Tunnel已成功，但不等於完成Cloudflare帳號及固定網域設定；固定網址與桌機重開機仍需另驗收。
-
-公開展示只用自製資料，每個瀏覽器工作階段獨立SQLite。正式多人試用需另外處理持久化、備份與存取權限。
+文件連結檢查見[結果](../eval/results-docs.json)，CI以[GitHub Actions](https://github.com/StoreBale/shipping-handoff-workbench/actions)實際狀態為準。
 
 
-## 最後R/A/G診斷與考核
-
-正式0.75設定重跑41題仍為2 answered、35 reference_only、4 refused；兩個完整回答逐讀均符合所問下載／取消情境。未以放寬門檻提高表面回答率。研究分支兩輪候選語意正例7／14及4／14，均未達接受標準。固定正確證據A/G對照由3／7改善為6／7，但混合未知子題仍漏答，不是端到端準確率。詳見[RAG診斷](RAG_DIAGNOSIS.md)、[校準](RAG_CALIBRATION.md)。
-
-目前移除重複摘要metadata，以完整原文為唯一依據，[實際核對Qdrant索引](../eval/results-index-final.json)60段、Cosine1024維且無重複摘要欄位；分頁SOP為1.2版、每頁5包。操作手冊無AI、無HTTP且不改資料庫，已有AppTest驗證。真正OpenAI作答與混合供應者配置未呼叫付費服務，僅契約測試，不宣稱真實驗證。
+公開分類手冊與LOG原文的本輪實測見[結果](../eval/results-knowledge-public.json)；未使用AI，未冒稱向量回答。
 
 
-## auto ship網頁版調整
-
-三個單層工作來源為蝦皮一店／蝦皮二店／Momo，無次級店鋪。新增出貨檢查、補抓本機示範文件、逐次作業中心、CSV報表及JSON LOG；來源同步隔離、補文件不改來源／不出貨、歷史報表不隨後續操作改寫均由tests/test_autoship_web.py驗證。原41題RAG與固定證據結果為更新SOP前的歷史，不冒稱本輪新知識庫的完整作答率。
-
-
-[本輪公開入口驗收](../eval/results-autoship-public.json)另驗證三來源直接切換、Momo檢查與報表／LOG下載。雙尺寸本機Chrome也已驗證來源CSV隔離、出貨檢查與作業中心。
+現行完整pytest為241項通過；已退休的物流設定表單測試不再計入。71題真實RAG的決策分布與限制見[RAG評估](RAG_EVALUATION.md)，不將原文參考當成功回答。

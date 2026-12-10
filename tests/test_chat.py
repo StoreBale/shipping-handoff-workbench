@@ -4,9 +4,8 @@ import pytest
 from app.chat import ask_employee
 from app.config import load_settings
 from app.database import connect, orders, add_note
-from tests.shipping_samples import demo_rows
+from tests.shipping_samples import demo_rows, sop_chunks
 from app.order_import import import_rows
-from app.sop_documents import documents
 
 
 @pytest.fixture
@@ -97,7 +96,7 @@ def test_reimport_refreshes_facts_and_old_reply_is_snapshot(db):
 
 
 def test_answer_only_shows_selected_evidence(db):
-    chunks = [h for h in documents() if h['document_id'] == 'hsinchu']
+    chunks = [h for h in sop_chunks() if h['document_id'] == 'hsinchu']
     result = {'decision':'answered','selected_evidence':[chunks[1]['id']], 'hits':chunks, 'order_judgement':None}
     with patch('app.chat.ask', return_value=result):
         answer, _ = turn(db, '蝦皮一店新竹物流，沒來收怎麼辦？')

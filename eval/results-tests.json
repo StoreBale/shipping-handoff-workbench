@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-10T12:20:44.592062+08:00",
+  "generated_at": "2026-12-10T12:53:08.599523+08:00",
   "command": "python -m pytest -q --tb=short",
   "passed": true,
-  "count": 240,
-  "output": "240 passed in 14.55s",
+  "count": 241,
+  "output": "241 passed in 25.51s",
   "dependencies": "No broken requirements found.",
   "services": "No real keys or external services required",
-  "note": "Includes single-level sources, source-scoped sync, dry-run/document retry without shipping, saved operation report and job-center downloads."
+  "note": "Retired old settings-editor tests; retained evidence/version/scope guards with isolated test SOP. Added categorized 104-chunk knowledge and batch-index failure safety checks."
 }

@@ -68,6 +68,9 @@ def show_manual():
         st.info("目前沒有已生效的操作文件。")
         return
     labels = {c["document_id"]: c["title"] + " · v" + c["version"] for c in chunks}
+    category = st.selectbox("主題分類", ["全部主題"] + sorted({c.get("category", "其他") for c in chunks}), key="manual_category")
+    if category != "全部主題":
+        choices = [key for key in choices if any(c["document_id"] == key and c.get("category", "其他") == category for c in chunks)]
     initial = choices.index("operator_demo_scope") if "operator_demo_scope" in choices else 0
     selected = st.selectbox("想看哪個操作", choices, index=initial, format_func=lambda key: labels[key], key="manual_document")
     selected_chunks = sorted([c for c in chunks if c["document_id"] == selected], key=lambda c: c["step_order"])

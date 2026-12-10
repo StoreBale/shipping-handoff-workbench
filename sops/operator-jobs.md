@@ -1,5 +1,5 @@
 ---
-{"document_id":"operator_jobs","title":"出貨檢查、補抓文件與作業中心","version":"1.0","shop":"*","logistics":"*","mode":"*","order_status":"*","status":"published","effective_from":"2026-12-10T00:00:00+08:00","effective_to":null,"aliases":["出貨檢查會真的出貨嗎","補抓寄件單會重送嗎","哪裡下載每次作業報表和LOG"]}
+{"document_id":"operator_jobs","title":"出貨檢查、補抓文件與作業中心","version":"1.0","shop":"*","logistics":"*","mode":"*","order_status":"*","status":"published","effective_from":"2026-12-10T00:00:00+08:00","effective_to":null,"aliases":["出貨檢查會真的出貨嗎","補抓寄件單會重送嗎","哪裡下載每次作業報表和LOG"],"category":"報表與LOG"}
 ---
 ## 出貨檢查與補抓寄件單
 1. 在訂單作業選擇蝦皮一店、蝦皮二店或Momo後，展開「出貨檢查、寄件單與報表」。按「出貨檢查」只核對目前來源的包裹狀態，列出可模擬出貨或略過原因，保存檢查報表；不安排出貨、不改來源狀態，也不新增物流收件或門市交寄證據。

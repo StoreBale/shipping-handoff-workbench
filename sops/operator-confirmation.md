@@ -1,5 +1,5 @@
 ---
-{"document_id":"operator_confirmation","title":"安排前核對與返回修改","version":"1.1","shop":"*","logistics":"*","mode":"*","order_status":"*","status":"published","effective_from":"2026-12-10T00:00:00+08:00","effective_to":null,"aliases":["確認視窗要核對什麼","返回修改會出貨嗎","勾選後為什麼還不能送出"]}
+{"document_id":"operator_confirmation","title":"安排前核對與返回修改","version":"1.1","shop":"*","logistics":"*","mode":"*","order_status":"*","status":"published","effective_from":"2026-12-10T00:00:00+08:00","effective_to":null,"aliases":["確認視窗要核對什麼","返回修改會出貨嗎","勾選後為什麼還不能送出"],"category":"篩選與出貨"}
 ---
 ## 確認視窗與返回修改會做什麼
 1. 至少勾選1包且同平台、同工作來源，每批最多50包，才能進入「核對並模擬安排」。確認視窗顯示工作來源、包裹數及每個訂單／包裹編號；不正確時按「返回修改」，不會安排。

@@ -68,7 +68,10 @@ def index_documents():
     chunks = documents()
     texts = [c["title"] + "\n" + c["section"] + "\n" + c["text"] + alias_suffix(c) for c in chunks]
     revision = embedding_revision()
-    vectors = embed(texts)
+    # 本機CPU以小批次索引，避免知識庫擴充後整批Embedding超過連線時限。
+    vectors = []
+    for offset in range(0, len(texts), 16):
+        vectors.extend(embed(texts[offset:offset + 16]))
     name = collection()
     existing = qdrant("GET", "/collections")["result"]["collections"]
     if name not in [c["name"] for c in existing]:

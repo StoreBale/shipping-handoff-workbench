@@ -65,10 +65,13 @@ def main():
                           policy=result.get("policy"), timings=result["timings"])
             records.append(record)
             print(case["id"], record["decision"], record["model_status"], record["timings"]["seconds"]["total"], flush=True)
-            report = {"generated_at": now().isoformat(), "metric": "Cosine", "source_cases": args.cases, "cases": records,
-                      "offset": args.offset, "planned_cases": len(cases), "completed": len(records) == len(cases),
-                      "note": "Self-authored acceptance set, not independent accuracy or production latency SLA."}
-            (ROOT / args.output).write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+        report = {"generated_at": now().isoformat(), "metric": "Cosine", "source_cases": args.cases, "cases": records,
+                  "offset": args.offset, "planned_cases": len(cases), "completed": len(records) == len(cases),
+                  "note": "Self-authored acceptance set, not independent accuracy or production latency SLA."}
+        target = ROOT / args.output
+        temporary = target.with_suffix(target.suffix + ".tmp")
+        temporary.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+        temporary.replace(target)
     finally:
         db.close()
 

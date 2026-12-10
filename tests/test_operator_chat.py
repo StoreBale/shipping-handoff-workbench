@@ -96,12 +96,12 @@ def test_chat_never_arranges_or_adds_jobs(db):
 def test_operator_sops_are_current_general_and_complete():
     chunks = applicable(documents(), {"shop":"*", "logistics":"*", "mode":"*", "source_status":"*"})
     operator = [c for c in chunks if c["document_id"].startswith("operator_")]
-    assert 30 <= len(operator) <= 44
-    assert 12 <= len({c["document_id"] for c in operator}) <= 17
+    assert len(operator) >= 100
+    assert len({c["document_id"] for c in operator}) >= 30
     assert all(c.get("text") and "staff_text" not in c and isinstance(c.get("aliases"), list) and len(c["aliases"]) >= 2 for c in operator)
     assert all(c["shop"] == c["logistics"] == c["mode"] == "*" for c in operator)
     chapters = {(c["document_id"], c["version"], c["section"]) for c in operator}
-    assert all(1 <= sum((c["document_id"], c["version"], c["section"]) == key for c in operator) <= 2 for key in chapters)
+    assert all(1 <= sum((c["document_id"], c["version"], c["section"]) == key for c in operator) <= 4 for key in chapters)
 
 
 def test_operation_question_clears_prior_order_when_no_reference_is_used(db):

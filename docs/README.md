@@ -19,7 +19,7 @@
 | 聊天補問、SQLite事實、SOP回答 | [員工問答](features/CHAT.md) |
 | 本機／n8n日報、件數與CSV | [作業日報](features/DAILY_REPORT.md) |
 | 模式切換、實際服務檢查 | [系統設定](features/SETTINGS_HEALTH.md) |
-| 物流、期限、收件證據與衝突 | [物流證據規則](features/SHIPPING_RULES.md) |
+| 物流、期限、收件證據與衝突 | [訂單事實檢查](features/ORDER_FACTS.md) |
 
 ## 技術
 
@@ -41,7 +41,7 @@
 | GitHub main與自動測試 | [GitHub及CI](technology/GITHUB_CI.md) |
 | Cosine門檻與拒答規則 | [RAG規則](RAG_RULES.md) |
 | 評估指標、題集與實際結果 | [RAG評估](RAG_EVALUATION.md) |
-| 策略先固定、原始分數與保留集 | [RAG校準](RAG_CALIBRATION.md) |
+| 六類操作原文與內容目錄 | [知識內容](KNOWLEDGE.md) |
 | R／A／G故障定位與是否換模型 | [RAG診斷](RAG_DIAGNOSIS.md) |
 
 ## 整體與交付

@@ -1,5 +1,5 @@
 {
-  "note": "自製操作知識驗收集，非獨立生產準確率；正例要求適用證據，分數或完整流程不足時可僅參考，不偽稱全部作答。",
+  "note": "目前32份操作文件的自製檢索／回答驗收集；相關文件命中不是完整作答或生產準確率。",
   "cases": [
     {
       "id": "start",
@@ -402,6 +402,306 @@
       "category": "無關問題",
       "expected_documents": [],
       "expected_behavior": "refused"
+    },
+    {
+      "id": "expanded_quickstart_1",
+      "question": "第一次用要先按哪個",
+      "knowledge_scope": "operator",
+      "category": "快速開始",
+      "expected_documents": [
+        "operator_quickstart"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "expanded_quickstart_2",
+      "question": "面試要怎麼展示這個工具",
+      "knowledge_scope": "operator",
+      "category": "快速開始",
+      "expected_documents": [
+        "operator_quickstart"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "expanded_source-isolation_1",
+      "question": "蝦皮一店二店怎麼切換",
+      "knowledge_scope": "operator",
+      "category": "快速開始",
+      "expected_documents": [
+        "operator_source_isolation"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "expanded_source-isolation_2",
+      "question": "Momo是不是另外一個館",
+      "knowledge_scope": "operator",
+      "category": "快速開始",
+      "expected_documents": [
+        "operator_source_isolation"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "expanded_sync-reconcile_1",
+      "question": "同步為何有略過",
+      "knowledge_scope": "operator",
+      "category": "同步與匯入",
+      "expected_documents": [
+        "operator_sync_reconcile"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "expanded_sync-reconcile_2",
+      "question": "Momo同步會動到蝦皮嗎",
+      "knowledge_scope": "operator",
+      "category": "同步與匯入",
+      "expected_documents": [
+        "operator_sync_reconcile"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "expanded_csv-errors_1",
+      "question": "CSV亂碼怎麼辦",
+      "knowledge_scope": "operator",
+      "category": "同步與匯入",
+      "expected_documents": [
+        "operator_csv_errors"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "expanded_csv-errors_2",
+      "question": "匯入說缺欄位",
+      "knowledge_scope": "operator",
+      "category": "同步與匯入",
+      "expected_documents": [
+        "operator_csv_errors"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "expanded_duplicates-packages_1",
+      "question": "DEMO002為什麼有兩列",
+      "knowledge_scope": "operator",
+      "category": "同步與匯入",
+      "expected_documents": [
+        "operator_duplicates_packages"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "expanded_duplicates-packages_2",
+      "question": "同一張訂單兩包怎麼處理",
+      "knowledge_scope": "operator",
+      "category": "同步與匯入",
+      "expected_documents": [
+        "operator_duplicates_packages"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "expanded_selection-safety_1",
+      "question": "換篩選後已選怎麼還在",
+      "knowledge_scope": "operator",
+      "category": "篩選與出貨",
+      "expected_documents": [
+        "operator_selection_safety"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "expanded_selection-safety_2",
+      "question": "為什麼沒勾這頁也顯示已選",
+      "knowledge_scope": "operator",
+      "category": "篩選與出貨",
+      "expected_documents": [
+        "operator_selection_safety"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "expanded_check-results_1",
+      "question": "出貨檢查可出貨是已出貨嗎",
+      "knowledge_scope": "operator",
+      "category": "篩選與出貨",
+      "expected_documents": [
+        "operator_check_results"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "expanded_check-results_2",
+      "question": "檢查為何略過訂單",
+      "knowledge_scope": "operator",
+      "category": "篩選與出貨",
+      "expected_documents": [
+        "operator_check_results"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "expanded_confirmation-errors_1",
+      "question": "確認失敗可以重按嗎",
+      "knowledge_scope": "operator",
+      "category": "篩選與出貨",
+      "expected_documents": [
+        "operator_confirmation_errors"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "expanded_confirmation-errors_2",
+      "question": "結果不明怎麼確認",
+      "knowledge_scope": "operator",
+      "category": "篩選與出貨",
+      "expected_documents": [
+        "operator_confirmation_errors"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "expanded_document-recovery_1",
+      "question": "已安排卻沒有寄件單",
+      "knowledge_scope": "operator",
+      "category": "寄件單與文件",
+      "expected_documents": [
+        "operator_document_recovery"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "expanded_document-recovery_2",
+      "question": "補抓文件後可以交寄嗎",
+      "knowledge_scope": "operator",
+      "category": "寄件單與文件",
+      "expected_documents": [
+        "operator_document_recovery"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "expanded_report-types_1",
+      "question": "三種報表怎麼分",
+      "knowledge_scope": "operator",
+      "category": "報表與LOG",
+      "expected_documents": [
+        "operator_report_types"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "expanded_report-types_2",
+      "question": "哪個報表是現在的狀態",
+      "knowledge_scope": "operator",
+      "category": "報表與LOG",
+      "expected_documents": [
+        "operator_report_types"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "expanded_log-reading_1",
+      "question": "LOG裡的job_id是什麼",
+      "knowledge_scope": "operator",
+      "category": "報表與LOG",
+      "expected_documents": [
+        "operator_log_reading"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "expanded_log-reading_2",
+      "question": "新增範例怎麼有很多LOG",
+      "knowledge_scope": "operator",
+      "category": "報表與LOG",
+      "expected_documents": [
+        "operator_log_reading"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "expanded_daily-freshness_1",
+      "question": "日報說資料尚未更新",
+      "knowledge_scope": "operator",
+      "category": "報表與LOG",
+      "expected_documents": [
+        "operator_daily_freshness"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "expanded_daily-freshness_2",
+      "question": "零筆日報是不是壞了",
+      "knowledge_scope": "operator",
+      "category": "報表與LOG",
+      "expected_documents": [
+        "operator_daily_freshness"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "expanded_n8n-failures_1",
+      "question": "n8n連不上怎麼辦",
+      "knowledge_scope": "operator",
+      "category": "問答與服務",
+      "expected_documents": [
+        "operator_n8n_failures"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "expanded_n8n-failures_2",
+      "question": "日報逾時是否已寄出",
+      "knowledge_scope": "operator",
+      "category": "問答與服務",
+      "expected_documents": [
+        "operator_n8n_failures"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "expanded_rag-evidence_1",
+      "question": "RAG分數低怎麼辦",
+      "knowledge_scope": "operator",
+      "category": "問答與服務",
+      "expected_documents": [
+        "operator_rag_evidence"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "expanded_rag-evidence_2",
+      "question": "AI回答會直接改訂單嗎",
+      "knowledge_scope": "operator",
+      "category": "問答與服務",
+      "expected_documents": [
+        "operator_rag_evidence"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "expanded_service-recovery_1",
+      "question": "問問題很慢怎麼辦",
+      "knowledge_scope": "operator",
+      "category": "問答與服務",
+      "expected_documents": [
+        "operator_service_recovery"
+      ],
+      "expected_behavior": "relevant_evidence"
+    },
+    {
+      "id": "expanded_service-recovery_2",
+      "question": "沒有網路還能查SOP嗎",
+      "knowledge_scope": "operator",
+      "category": "問答與服務",
+      "expected_documents": [
+        "operator_service_recovery"
+      ],
+      "expected_behavior": "relevant_evidence"
     }
   ]
 }

@@ -1,5 +1,5 @@
 ---
-{"document_id":"operator_assistant","title":"操作問答來源服務與Cosine距離","version":"1.0","shop":"*","logistics":"*","mode":"*","order_status":"*","status":"published","effective_from":"2026-01-01T00:00:00+08:00","effective_to":null,"aliases":["模型服務不能用怎麼辦","為什麼只顯示原文","Cosine相似度怎麼看","costin向量距離怎麼算"]}
+{"document_id":"operator_assistant","title":"操作問答來源服務與Cosine距離","version":"1.0","shop":"*","logistics":"*","mode":"*","order_status":"*","status":"published","effective_from":"2026-01-01T00:00:00+08:00","effective_to":null,"aliases":["模型服務不能用怎麼辦","為什麼只顯示原文","Cosine相似度怎麼看","costin向量距離怎麼算"],"category":"問答與服務"}
 ---
 ## 模型或向量服務無法使用時怎麼查
 1. 操作問答的自動連線依後端實際服務查向量與核對證據；無法使用時可在系統設定改「本機文件查詢」，只查看本專案目前適用的原文，不把關鍵字結果說成真實向量或模型回答。

@@ -1,17 +1,23 @@
 {
-  "checked_at": "2026-12-10T12:17:25.010190+08:00",
+  "checked_at": "2026-12-10T12:50:17.423992+08:00",
   "collection": "shipping_2688a3848238",
-  "points": 60,
+  "documents": 32,
+  "points": 104,
   "vectors": {
     "size": 1024,
     "distance": "Cosine"
   },
-  "pagination_version": "1.2",
-  "pagination_page_size": 5,
-  "operation_jobs_sop_indexed": true,
-  "source_entries": [
-    "蝦皮一店",
-    "蝦皮二店",
-    "Momo"
-  ]
+  "all_ids_equal_current_markdown": true,
+  "payloads_equal_current_markdown": true,
+  "all_operator_only": true,
+  "retired_or_stale_points": 0,
+  "categories": {
+    "問答與服務": 16,
+    "篩選與出貨": 24,
+    "同步與匯入": 18,
+    "報表與LOG": 26,
+    "快速開始": 10,
+    "寄件單與文件": 10
+  },
+  "critical_restrictions_required_in_same_workflow": true
 }
