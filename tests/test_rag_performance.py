@@ -269,3 +269,55 @@ def test_new_document_conflict_prevents_reusing_supported_cache():
         assert model.call_count==1 and retrieval.call_count==1
     finally:
         db.close()
+
+
+def test_quick_lookup_keeps_evidence_without_claiming_model_answer():
+    db=connect(':memory:')
+    try:
+        with patch('app.rag.remote_search',return_value=steps('operator_confirmation_errors')), patch('app.rag.summarize') as model:
+            result=ask(db,'確認失敗可以重按嗎',load_settings(),general=True,knowledge_scope='operator',online=True,generate=False)
+        assert result['decision']=='reference_only' and result['model_status']=='deferred'
+        assert not model.called and not result['selected_evidence']
+        assert len(result['display_evidence'])==4
+        assert [h["step_order"] for h in result["display_evidence"]]==sorted(h["step_order"] for h in result["display_evidence"])
+        partial=steps('operator_confirmation_errors')[:1]
+        with patch('app.rag.remote_search',return_value=partial), patch('app.rag.summarize') as model:
+            result=ask(db,'確認失敗',load_settings(),general=True,online=True,generate=False)
+        assert result['decision']=='reference_only' and result['display_evidence']==partial
+        assert not model.called
+
+    finally:
+        db.close()
+
+
+def test_quick_lookup_cannot_bypass_no_evidence_or_document_conflict():
+    db=connect(':memory:')
+    try:
+        with patch('app.rag.remote_search',return_value=[]), patch('app.rag.summarize') as model:
+            result=ask(db,'不存在的政策',load_settings(),general=True,online=True,generate=False)
+        assert result['decision']=='refused' and not model.called
+        hits=steps('operator_confirmation_errors')
+        conflicting=[dict(hits[0],decision_rules={'retry':'yes'}),dict(hits[1],document_id='other',decision_rules={'retry':'no'})]
+        with patch('app.rag.documents',return_value=conflicting), patch('app.rag.remote_search') as retrieval:
+            result=ask(db,'確認失敗',load_settings(),general=True,online=True,generate=False)
+        assert result['decision']=='conflict' and not retrieval.called
+    finally:
+        db.close()
+
+
+def test_ai_review_replaces_reference_without_duplicate_user_message(monkeypatch):
+    from pathlib import Path
+    from streamlit.testing.v1 import AppTest
+    monkeypatch.setenv('RAG_PROVIDER','ollama')
+    monkeypatch.setenv('QDRANT_URL','http://unused-vector-service')
+    app=AppTest.from_file(str(Path(__file__).parents[1]/'main.py'),default_timeout=20).run()
+    next(b for b in app.sidebar.button if b.label=='操作問答').click().run()
+    with patch('app.rag.remote_search',return_value=steps('operator_confirmation_errors')), patch('app.rag.answer_signature',return_value=signature()), patch('app.rag.model_response',return_value=selection()) as model:
+        app.chat_input[0].set_value('確認失敗可以重按嗎').run()
+        assert not app.exception and not model.called
+        assert app.session_state['chat_messages'][-1]['kind']=='reference'
+        next(b for b in app.button if b.label=='AI 核對').click().run()
+        assert not app.exception and model.call_count==1
+        assert len(app.session_state['chat_messages'])==2
+        assert app.session_state['chat_messages'][-1]['kind']=='answer'
+        assert '不能推論出貨失敗' in app.session_state['chat_messages'][-1]['text']

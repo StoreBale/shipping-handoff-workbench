@@ -24,12 +24,16 @@ def render_reply(message):
     sources = list(dict.fromkeys(f"{h['title']} v{h['version']}" for h in hits))
     if sources:
         st.caption(("依據：" if message["kind"] == "answer" else "相關文件：") + "、".join(sources))
-        with st.expander("來源資訊" if message["kind"] == "answer" else "查看相關文件原文"):
+        with st.expander("來源資訊" if message["kind"] == "answer" else "查看相關文件原文", expanded=bool(result.get("quick_lookup"))):
+            shown = set()
             for hit in hits:
-                st.markdown(f"**{hit['title']} · v{hit['version']} · {hit['section']}**")
+                section = (hit["document_id"], hit["version"], hit["section"])
+                if section not in shown:
+                    st.markdown(f"**{hit['title']} · v{hit['version']} · {hit['section']}**")
+                    st.caption("來源：" + hit["source"] + " · 生效：" + time_label(hit["effective_from"]))
+                    shown.add(section)
                 if message["kind"] != "answer":
                     st.write(hit["text"])
-                st.caption("來源：" + hit["source"] + " · 生效：" + time_label(hit["effective_from"]))
     with st.expander("檢索與耗時"):
         condition = result["context"]
         if result.get("knowledge_scope") == "operator":
@@ -94,6 +98,7 @@ def chat_page(db, settings):
     messages = st.session_state.setdefault("chat_messages", [])
     state = st.session_state.setdefault("conversation", new_conversation())
     prompt = None
+    review_index = None
     if not messages:
         with st.container(border=True):
             st.markdown("#### 想知道怎麼操作？")
@@ -107,6 +112,10 @@ def chat_page(db, settings):
                 st.write(message["text"])
             else:
                 render_reply(message)
+                if i == len(messages) - 1 and message.get("result", {}).get("model_status") == "deferred":
+                    if st.button("AI 核對", key=f"review_{i}", help="使用本機模型核對證據，可能需等待約一分鐘。"):
+                        prompt = messages[i - 1]["text"]
+                        review_index = i
                 if i == len(messages) - 1 and message.get("choices"):
                     columns = st.columns(min(len(message["choices"]), 4))
                     for j, choice in enumerate(message["choices"]):
@@ -115,18 +124,24 @@ def chat_page(db, settings):
     typed = st.chat_input("詢問操作方式或訂單狀態…", max_chars=MAX_QUESTION_CHARS)
     prompt = typed or prompt
     if prompt:
-        messages.append({"role": "user", "text": prompt})
-        with st.chat_message("user", avatar=":material/person:"):
-            st.write(prompt)
+        if review_index is None:
+            messages.append({"role": "user", "text": prompt})
+            with st.chat_message("user", avatar=":material/person:"):
+                st.write(prompt)
         with st.status("確認訂單與查詢條件…", expanded=False) as status:
             try:
-                offline = st.session_state.get("rag_mode") == "本機文件查詢"
+                mode = st.session_state.get("rag_mode", "快速查詢")
+                offline = mode == "本機文件查詢"
                 with query_runtime(progress=lambda label: status.update(label=label)) as timing:
-                    answer, state = ask_employee(db, prompt, settings, state, online=False if offline else None)
+                    answer, state = ask_employee(db, prompt, settings, state, online=False if offline else None,
+                                                 generate=review_index is not None or mode == "自動連線")
                     answer["timings"] = snapshot(timing)
             except (ValueError, RuntimeError) as exc:
                 answer = {"text": "目前無法完成查詢，請稍後再試或查閱本機文件。", "kind": "unavailable", "choices": [], "context": state["context"], "error": str(exc)}
             status.update(label="查詢完成", state="complete")
-        messages.append(dict(answer, role="assistant"))
+        if review_index is None:
+            messages.append(dict(answer, role="assistant"))
+        else:
+            messages[review_index] = dict(answer, role="assistant")
         st.session_state.conversation = state
         st.rerun()

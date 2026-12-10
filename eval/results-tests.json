@@ -1,11 +1,10 @@
 {
-  "generated_at": "2026-12-10T16:29:43.249325+08:00",
+  "generated_at": "2026-12-10T20:20:46.154204+08:00",
   "command": "python -m pytest -q --tb=short",
   "passed": true,
-  "count": 252,
-  "output": "252 passed in 65.51s",
+  "count": 255,
+  "output": "255 passed in 58.75s",
   "dependencies": "No broken requirements found.",
   "services": "No real keys or external services required",
-  "note": "UI simplification regression: cross-page selection, confirmation, source change, import preview, manual and reports. No paid service calls.",
-  "followup": "After reducing index batch size to 4: tests/test_operator_retrieval.py, 8 passed in 1.46s."
+  "note": "Quick vector lookup and opt-in model verification; evidence/refusal/conflict guards and in-place chat replacement tested."
 }

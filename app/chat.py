@@ -68,7 +68,7 @@ def evidence_answer(evidence):
     return "\n\n".join(f"{i}. {text}" for i, text in enumerate(parts, 1))
 
 
-def ask_employee(db, text, settings, previous=None, online=None):
+def ask_employee(db, text, settings, previous=None, online=None, generate=True):
     state = deepcopy(previous or new_conversation())
     text = text.strip()
     if not text:
@@ -230,7 +230,7 @@ def ask_employee(db, text, settings, previous=None, online=None):
         online = bool(config("QDRANT_URL") and (config("RAG_PROVIDER", "openai") == "ollama" or config("OPENAI_API_KEY")))
     try:
         scope = {"knowledge_scope": "operator"} if operation else {}
-        result = ask(db, question, settings, **{k: ctx.get(k, "") for k in IDENTITY}, online=online, general=use_general, **scope)
+        result = ask(db, question, settings, **{k: ctx.get(k, "") for k in IDENTITY}, online=online, general=use_general, generate=generate, **scope)
     except ValueError as exc:
         message = str(exc)
         conflict = "衝突" in message
@@ -247,7 +247,9 @@ def ask_employee(db, text, settings, previous=None, online=None):
         return reply(state, answer, "answer", result=result, facts=result.get("order_judgement")), state
     if decision == "reference_only":
         message = "目前只能找到可能相關的文件，還不能確認足以回答這個問題。你可以先查看下方原文，或補充情況。"
-        if result["retrieval_backend"] == "local":
+        if result.get("quick_lookup") and result["retrieval_backend"] == "qdrant":
+            message = "以下是檢索到的現行原文，尚未經 AI 核對是否完整回答問題。"
+        elif result["retrieval_backend"] == "local":
             message = "目前使用本機文件查詢，只提供原文參考，不產生作業建議。"
         elif result["model_status"] == "unavailable":
             message = "目前有其他問題正在整理，請稍後再問；先提供相關文件原文。" if "忙碌" in result["status"] else "問答服務暫時無法完成，先提供相關文件原文供查閱。"

@@ -1,0 +1,13 @@
+{
+  "checked_at": "2026-12-10T20:22:50.137377+08:00",
+  "url": "https://maiden-youth-veterans-eclipse.trycloudflare.com",
+  "viewport": "1366x768",
+  "quick_text_visible_seconds": 2.151,
+  "optional_ai_visible_seconds": 54.514,
+  "quick_not_claimed_as_ai_answer": true,
+  "real_embedding_qdrant": true,
+  "real_optional_local_model": true,
+  "same_two_chat_messages_after_ai": true,
+  "critical_restriction_present": true,
+  "passed": true
+}

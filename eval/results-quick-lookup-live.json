@@ -1,0 +1,41 @@
+{
+  "checked_at": "2026-12-10T20:19:55.173746+08:00",
+  "mode": "quick_lookup",
+  "real_embedding_qdrant": true,
+  "generation_called": false,
+  "records": [
+    {
+      "question": "確認失敗可以重按嗎",
+      "seconds": 0.611,
+      "kind": "reference",
+      "backend": "qdrant",
+      "model_status": "deferred",
+      "hit_count": 5
+    },
+    {
+      "question": "補抓文件後可以交寄嗎",
+      "seconds": 0.439,
+      "kind": "reference",
+      "backend": "qdrant",
+      "model_status": "deferred",
+      "hit_count": 5
+    },
+    {
+      "question": "下載寄件單會再次安排出貨嗎？",
+      "seconds": 0.498,
+      "kind": "reference",
+      "backend": "qdrant",
+      "model_status": "deferred",
+      "hit_count": 5
+    },
+    {
+      "question": "DEMO-001 現在是什麼狀態？",
+      "seconds": 0.013,
+      "kind": "facts",
+      "backend": "sqlite",
+      "model_status": "not_called",
+      "hit_count": 0
+    }
+  ],
+  "note": "Retrieved original text, not an AI-confirmed answer. Historical AI inference took 25-66 seconds; unchanged opt-in model path."
+}

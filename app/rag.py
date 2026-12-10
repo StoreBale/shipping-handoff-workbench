@@ -165,7 +165,7 @@ def summarize(question, hits):
 
 
 @timed_answer
-def ask(db, question, settings, order_id="", shop="", logistics="", package_id="", platform="", online=False, general=False, knowledge_scope=""):
+def ask(db, question, settings, order_id="", shop="", logistics="", package_id="", platform="", online=False, general=False, knowledge_scope="", generate=True):
     if not question.strip():
         raise ValueError("請輸入問題")
     if len(question.strip()) > MAX_QUESTION_CHARS:
@@ -221,6 +221,7 @@ def ask(db, question, settings, order_id="", shop="", logistics="", package_id="
         result["decision_reason"] = "沒有通過相似度、原文完整性或本機關鍵字門檻的證據，不呼叫模型"
         return result
     result.update(answer="僅提供可能相關的現行原文，尚未確認能完整回答問題；不產生作業建議。", decision="reference_only", decision_reason="本機模式僅供查閱原文，不宣稱回答成立")
+    result["quick_lookup"] = not generate
     strong = [h for h in hits if h.get("band") == "answer_candidate"]
     if remote_ok and not strong:
         result["decision_reason"] = "相似度僅達原文參考門檻，未達模型作答門檻，不呼叫模型"
@@ -235,6 +236,10 @@ def ask(db, question, settings, order_id="", shop="", logistics="", package_id="
                 if not any(h.get("band") == "answer_candidate" for h in model_hits):
                     result["decision_reason"] = "本次沒有分數達標且步驟完整的操作流程，只提供原文參考"
                     return result
+            if not generate:
+                result.update(model_status="deferred", display_evidence=complete_workflows(model_hits, hits, candidates) or model_hits,
+                              decision_reason="先提供檢索原文；需人工點選AI核對才呼叫模型")
+                return result
             # 最高分證據通過作答門檻後，保留其他達檢索門檻的完整步驟，避免切掉必要後續流程。
             progress_stage("核對回答依據")
             outcome, selected = summarize(question, model_hits)
