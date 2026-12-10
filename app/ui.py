@@ -30,7 +30,7 @@ def render_app():
     settings = st.session_state.get("settings", load_settings())
     st.markdown("""<style>
       .stApp{background:#f6f8fa;color:#20313c}
-      .block-container{padding:3rem 2.5rem;max-width:1440px}
+      .block-container{padding:2rem 2rem;max-width:1440px}
       [data-testid=stSidebar]{background:#fff;border-right:1px solid #e6ebef;min-width:230px;max-width:230px}
       [data-testid=stSidebar] .stMainBlockContainer{padding:2rem 1.3rem}
       [data-testid=stSidebar] hr{margin:1rem 0}
@@ -49,7 +49,7 @@ def render_app():
     </style>""", unsafe_allow_html=True)
     with st.sidebar:
         st.markdown("### 電商訂單操作台")
-        st.caption("模擬作業 · AI 使用助手")
+        st.caption("訂單、文件與操作問答")
         st.divider()
         page = st.session_state.setdefault("page", "訂單作業")
         for label in ["訂單作業", "作業中心", "操作問答", "作業日報"]:
@@ -63,7 +63,9 @@ def render_app():
                 st.session_state.page = label
                 st.rerun()
         st.divider()
-        st.caption("模擬展示 · 無真實平台連線")
+        with st.expander("關於此作品"):
+            st.caption("使用自製訂單，未串接蝦皮或 Momo 正式 API。安排作業不會實際出貨；下載文件不可實際交寄。")
+            st.caption("AI 問答與 n8n 日報依服務連線狀態運作。此網址依賴主機運行，工作階段資料不作正式保存。")
         st.caption(now().strftime("%m/%d %H:%M") + " · 台北時間")
     db = connect(db_path)
     try:

@@ -1,6 +1,6 @@
 ---
-{"document_id":"operator_label_availability","title":"示範寄件單為何可下載或不可下載","version":"1.1","shop":"*","logistics":"*","mode":"*","order_status":"*","status":"published","effective_from":"2026-12-10T00:00:00+08:00","effective_to":null,"aliases":["為什麼沒有下載按鈕","已安排還不能下載怎麼辦","可下載檢視是什麼"],"category":"寄件單與文件"}
+{"document_id":"operator_label_availability","title":"寄件單為何可下載或不可下載","version":"1.1","shop":"*","logistics":"*","mode":"*","order_status":"*","status":"published","effective_from":"2026-12-10T00:00:00+08:00","effective_to":null,"aliases":["為什麼沒有下載按鈕","已安排還不能下載怎麼辦","可下載檢視是什麼"],"category":"寄件單與文件"}
 ---
-## 哪種包裹可以下載示範寄件單
-1. 在「訂單與文件」選擇要查看的包裹，或把檢視切到「可下載」。有效狀態為已安排、運送中或已完成，且有示範編號，才顯示「下載示範寄件單」。待安排、未付款及取消不提供。
+## 哪種包裹可以下載寄件單
+1. 在「包裹與寄件單」收合區選擇要查看的包裹，或把檢視切到「可下載」。有效狀態為已安排、運送中或已完成，且有示範編號，才顯示「下載寄件單」。待安排、未付款及取消不提供。
 2. 沒有按鈕時核對工作來源、包裹及目前來源／安排紀錄，不用再按一次安排來取得文件。聊天可用訂單編號查可用性，多包裹須指定包裹；能下載也不代表物流已收件。

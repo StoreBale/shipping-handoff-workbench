@@ -36,13 +36,13 @@ def test_local_search_can_find_an_alias_only_question_without_editing_original()
 
 
 def test_large_index_is_batched_and_no_points_are_published_if_a_batch_fails():
-    chunks = [chunk(id=f"chunk-{i}") for i in range(17)]
+    chunks = [chunk(id=f"chunk-{i}") for i in range(5)]
     with patch("app.rag.documents", return_value=chunks), patch("app.rag.embedding_revision", return_value="revision"), \
-         patch("app.rag.embed", side_effect=[[[.1, .2]] * 16, RuntimeError("batch timeout")]) as embedding, \
+         patch("app.rag.embed", side_effect=[[[.1, .2]] * 4, RuntimeError("batch timeout")]) as embedding, \
          patch("app.rag.qdrant") as vector:
         with pytest.raises(RuntimeError, match="batch timeout"):
             index_documents()
-        assert [len(call.args[0]) for call in embedding.call_args_list] == [16, 1]
+        assert [len(call.args[0]) for call in embedding.call_args_list] == [4, 1]
         assert not vector.called
 
 

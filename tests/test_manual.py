@@ -24,7 +24,7 @@ def test_manual_opens_without_model_or_vector_http_and_is_read_only():
         next(b for b in app.button if b.label == "操作手冊").click().run()
     assert not app.exception
     assert any("未使用AI" in c.value for c in app.caption)
-    assert any("新增範例資料" in m.value for m in app.markdown)
+    assert any("載入訂單" in m.value for m in app.markdown)
     db = connect(app.session_state["database"])
     assert db.execute("SELECT COUNT(*) FROM orders").fetchone()[0] == 0
     assert db.execute("SELECT COUNT(*) FROM demo_jobs").fetchone()[0] == 0

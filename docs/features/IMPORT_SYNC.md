@@ -6,7 +6,7 @@
 
 - [order_import.py](../../app/order_import.py)：read_csv、import_rows、csv_bytes。
 - [demo_operations.py](../../app/demo_operations.py)：import_demo_rows、seed_demo、sync_demo。
-- [ui_operator.py](../../app/ui_operator.py)：範例資料分頁的白名單前20列預覽與確認。
+- [ui_operator.py](../../app/ui_operator.py)：從「更多」→「匯入訂單」開啟dialog，提供白名單前20列預覽與「確認匯入」；範例檔在「更多」→「下載範例 CSV」。
 
 ## 規則與修改位置
 
@@ -14,7 +14,7 @@
 
 預覽實際演算後rollback，確認才commit；新增／更新／略過／錯誤包含檔內重複。新欄位需同步改EXTRA、匯入驗證、CSV欄名與文件，不能原樣存整份外部payload。
 
-「模擬同步」使用內建下午快照，每個來源第一次新增1／更新1／略過2；畫面只同步目前選到的來源；再次不新增同單。本機demo_arrangements與demo_jobs獨立，來源補抓不清掉安排紀錄。這個按鈕不呼叫真實蝦皮API。
+「同步訂單」使用內建下午快照，每個來源第一次新增1／更新1／略過2；畫面只同步目前選到的來源；再次不新增同單。本機demo_arrangements與demo_jobs獨立，來源補抓不清掉安排紀錄。這個按鈕不呼叫真實蝦皮API。
 
 ## 驗證
 

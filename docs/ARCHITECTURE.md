@@ -31,7 +31,7 @@
 
 ```mermaid
 flowchart LR
-  Seed[新增範例或模擬同步] --> Import[白名單與來源時間驗證]
+  Seed[載入或同步訂單] --> Import[白名單與來源時間驗證]
   Import --> DB[(SQLite訂單)]
   DB --> List[篩選及勾選]
   List --> Confirm[核對精確包裹]

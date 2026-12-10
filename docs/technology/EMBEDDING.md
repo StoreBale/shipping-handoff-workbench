@@ -14,4 +14,4 @@ embedding_revision從/api/tags取得本機模型digest；同名模型更換權�
 
 ## 驗證
 
-tests/test_rag_providers.py測格式與模型隔離，tests/test_operator_retrieval.py測別名及舊文字相容。真實索引：`python rag.py index`；需本機服務持續可連線。
+tests/test_rag_providers.py測格式與模型隔離，tests/test_operator_retrieval.py測別名及舊文字相容。真實索引：`python rag.py index`；每批4段，需本機服務持續可連線。本輪16段批次在本機負載下逾時，改4段後完成104段；全部向量完成後才發布，失敗不寫入半套索引。

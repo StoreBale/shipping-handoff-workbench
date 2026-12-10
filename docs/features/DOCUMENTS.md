@@ -4,7 +4,7 @@
 
 ## 程式
 
-[demo_operations.py](../../app/demo_operations.py)的list_demo_orders判斷label_available，demo_label回傳HTML；[ui_operator.py](../../app/ui_operator.py)提供下載按鈕。
+[demo_operations.py](../../app/demo_operations.py)的list_demo_orders判斷label_available，demo_label回傳HTML；[ui_operator.py](../../app/ui_operator.py)在「包裹與寄件單」展開區提供「下載寄件單」按鈕。
 
 ## 規則
 
@@ -24,7 +24,7 @@
 
 ## 補抓與資料表
 
-點「補抓示範寄件單」呼叫documents_demo，為已安排／運送中／已完成但缺識別的包裹寫入demo_documents；order_pk唯一，重複補抓不多建。來源payload與安排事實不修改；未安排及已取消不補。
+從「更多」點「補抓寄件單」呼叫documents_demo，為已安排／運送中／已完成但缺識別的包裹寫入demo_documents；order_pk唯一，重複補抓不多建。來源payload與安排事實不修改；未安排及已取消不補。
 
 list_demo_orders綜合來源追蹤碼、本機安排及補抓資料決定label_available。原始來源已取消時有效狀態優先取消，既有文件也停用；新CSV若取消與workflow_state矛盾，匯入拒絕。demo_label只產生目前有效的DEMO HTML，不是官方PDF。
 

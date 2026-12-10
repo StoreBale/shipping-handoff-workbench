@@ -24,10 +24,11 @@ def render_reply(message):
     sources = list(dict.fromkeys(f"{h['title']} v{h['version']}" for h in hits))
     if sources:
         st.caption(("依據：" if message["kind"] == "answer" else "相關文件：") + "、".join(sources))
-        with st.expander("查看引用原文" if message["kind"] == "answer" else "查看相關文件原文"):
+        with st.expander("來源資訊" if message["kind"] == "answer" else "查看相關文件原文"):
             for hit in hits:
                 st.markdown(f"**{hit['title']} · v{hit['version']} · {hit['section']}**")
-                st.write(hit["text"])
+                if message["kind"] != "answer":
+                    st.write(hit["text"])
                 st.caption("來源：" + hit["source"] + " · 生效：" + time_label(hit["effective_from"]))
     with st.expander("檢索與耗時"):
         condition = result["context"]
@@ -96,7 +97,7 @@ def chat_page(db, settings):
     if not messages:
         with st.container(border=True):
             st.markdown("#### 想知道怎麼操作？")
-            st.write("詢問勾選、模擬安排、文件下載或日報；有訂單編號時也能確認目前狀態。")
+            st.write("輸入操作問題，或提供訂單編號查詢狀態。")
             for col, example in zip(st.columns(3), ["勾選包裹後怎麼安排出貨？", "下載寄件單會再次安排出貨嗎？", "DEMO-002 目前狀態是什麼？"]):
                 if col.button(example, width="stretch"):
                     prompt = example
@@ -111,7 +112,7 @@ def chat_page(db, settings):
                     for j, choice in enumerate(message["choices"]):
                         if columns[j % len(columns)].button(choice, key=f"choice_{i}_{j}", width="stretch"):
                             prompt = choice
-    typed = st.chat_input("例如：下載寄件單會再次出貨嗎？或 DEMO-001 現在可以安排嗎？", max_chars=MAX_QUESTION_CHARS)
+    typed = st.chat_input("詢問操作方式或訂單狀態…", max_chars=MAX_QUESTION_CHARS)
     prompt = typed or prompt
     if prompt:
         messages.append({"role": "user", "text": prompt})

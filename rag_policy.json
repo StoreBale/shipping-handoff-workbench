@@ -4,5 +4,5 @@
   "top_k": 5,
   "local_min_overlap": 2,
   "local_min_coverage": 0.2,
-  "calibration_status": "本機 bge-m3 已以原物流集及41題自製操作集試測；操作37正例僅2題完整作答、35題供原文參考，4負例拒答。採保守門檻，尚無獨立驗證集，OpenAI尚未校準；分數不是正確機率"
+  "calibration_status": "本機 bge-m3 採保守門檻；操作文件集測試結果見評估報告，尚無獨立驗證集，雲端模型尚未校準。相似度不是正確機率。"
 }

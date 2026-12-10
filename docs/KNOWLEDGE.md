@@ -13,8 +13,8 @@
 | [CSV匯入錯誤與欄位修正](../sops/operator-csv-errors.md) | 1.1 | 2章／4段 |
 | [模擬CSV欄位與匯入](../sops/operator-csv.md) | 1.1 | 1章／2段 |
 | [重複訂單與一單多包裹辨識](../sops/operator-duplicates-packages.md) | 1.1 | 2章／4段 |
-| [模擬同步的新增更新略過如何核對](../sops/operator-sync-reconcile.md) | 1.1 | 2章／4段 |
-| [找不到最新訂單：新增範例與模擬同步](../sops/operator-sync.md) | 1.1 | 2章／4段 |
+| [同步訂單的新增更新略過如何核對](../sops/operator-sync-reconcile.md) | 1.1 | 2章／4段 |
+| [找不到最新訂單：載入訂單與同步訂單](../sops/operator-sync.md) | 1.1 | 2章／4段 |
 
 ## 問答與服務
 
@@ -44,7 +44,7 @@
 |---|---|---|
 | [補抓文件與已取消包裹處理](../sops/operator-document-recovery.md) | 1.1 | 1章／4段 |
 | [下載寄件單會再次安排出貨嗎](../sops/operator-documents.md) | 1.0 | 2章／4段 |
-| [示範寄件單為何可下載或不可下載](../sops/operator-label-availability.md) | 1.1 | 1章／2段 |
+| [寄件單為何可下載或不可下載](../sops/operator-label-availability.md) | 1.1 | 1章／2段 |
 
 ## 快速開始
 

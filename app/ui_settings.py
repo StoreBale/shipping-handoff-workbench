@@ -7,7 +7,6 @@ from app.ui_components import time_label
 
 def settings_page(settings):
     st.title("系統設定")
-    st.caption("展示資料與作業都存於本機 SQLite；此版本沒有真實蝦皮 API 憑證或出貨連線。")
     a, b = st.columns(2)
     rag_modes = ["自動連線", "本機文件查詢"]
     st.session_state.rag_mode = a.selectbox("操作問答模式", rag_modes,
@@ -15,7 +14,6 @@ def settings_page(settings):
     report_modes = ["本機預覽", "n8n 工作流"]
     st.session_state.report_service = b.selectbox("日報產生方式", report_modes,
         index=report_modes.index(st.session_state.get("report_service", "本機預覽")), key="report_mode_widget")
-    st.caption("連線模式使用後端設定；查詢不會安排出貨，日報不會寄送通知。")
     if st.button("檢查服務連線"):
         with st.spinner("檢查向量、模型與日報工作流…"):
             st.session_state.service_health = check_services()

@@ -1,0 +1,14 @@
+{
+  "checked_at": "2026-12-10T16:34:30.958457+08:00",
+  "url": "https://maiden-youth-veterans-eclipse.trycloudflare.com",
+  "viewport": "1366x768",
+  "passed": true,
+  "checks": [
+    "load 120 orders / 121 packages",
+    "orders primary action in first viewport",
+    "no duplicate metric cards or tabs",
+    "job report download",
+    "chat input visible"
+  ],
+  "scope": "Public UI only; no official platform APIs or live RAG inference verified in this check."
+}

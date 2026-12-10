@@ -70,8 +70,8 @@ def index_documents():
     revision = embedding_revision()
     # 本機CPU以小批次索引，避免知識庫擴充後整批Embedding超過連線時限。
     vectors = []
-    for offset in range(0, len(texts), 16):
-        vectors.extend(embed(texts[offset:offset + 16]))
+    for offset in range(0, len(texts), 4):
+        vectors.extend(embed(texts[offset:offset + 4]))
     name = collection()
     existing = qdrant("GET", "/collections")["result"]["collections"]
     if name not in [c["name"] for c in existing]:

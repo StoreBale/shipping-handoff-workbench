@@ -5,7 +5,7 @@
 ## 建議閱讀順序
 
 - 第一次使用：[專案首頁](../README.md) → 下方頁面導覽。
-- 準備面試：[一頁作品與限制](PROJECT_BRIEF.md) → [三分鐘講稿](INTERVIEW.md) → [測試結果](TEST_RESULTS.md)。
+- 準備面試：[一頁作品與限制](PROJECT_BRIEF.md) → [三分鐘講稿](INTERVIEW.md) → [15題口語追問與回答](INTERVIEW_QA.md) → [測試結果](TEST_RESULTS.md)。
 - 修改程式：[架構分類](ARCHITECTURE.md) → 對應功能文件 → 對應技術文件。
 - 架設主機：[部署](DEPLOYMENT.md) → [Docker](technology/DOCKER.md) → [私有設定](technology/CONFIGURATION.md)。
 
@@ -13,10 +13,10 @@
 
 | 要做什麼 | 頁面與文件 |
 |---|---|
-| 新增範例、選來源、搜尋與跨頁勾選 | 訂單作業：[工作台](features/ORDERS.md) |
-| 模擬同步、CSV匯入、重複與舊資料處理 | 訂單作業：[匯入同步](features/IMPORT_SYNC.md) |
-| 核對包裹後模擬安排，避免重送 | 訂單作業：[安排規則](features/ARRANGEMENT.md) |
-| 下載DEMO HTML，了解補抓不會重送 | 訂單作業：[示範文件](features/DOCUMENTS.md) |
+| 載入訂單、選來源、搜尋與跨頁勾選 | 訂單作業：[工作台](features/ORDERS.md) |
+| 同步訂單、匯入訂單、重複與舊資料處理 | 訂單作業：[匯入同步](features/IMPORT_SYNC.md) |
+| 安排出貨、核對包裹後確認安排，避免重送 | 訂單作業：[安排規則](features/ARRANGEMENT.md) |
+| 補抓寄件單、下載寄件單，了解文件不會重送 | 訂單作業：[示範文件](features/DOCUMENTS.md) |
 | 查某次操作結果、下載CSV或JSON LOG | 作業中心：[報表與LOG](features/JOBS.md) |
 | 聊天查用法、查單號，或開分類操作手冊 | 操作問答：[聊天](features/CHAT.md)、[知識目錄](KNOWLEDGE.md) |
 | 看各來源快照及今日作業量 | 作業日報：[日報](features/DAILY_REPORT.md) |
@@ -24,6 +24,8 @@
 | 理解狀態、時間與實際交寄證據的區別 | [SQLite訂單事實](features/ORDER_FACTS.md) |
 
 作業中心是「某一次操作的紀錄」；作業日報是「目前與今日的彙總」。n8n只驗證、分組並回傳日報，不負責拉單、出貨、通知或已啟用排程。
+
+上述按鈕操作的都是自製展示資料，沒有送出正式平台出貨；下載文件保留DEMO標示，不可實際交寄。
 
 ## 技術分類
 

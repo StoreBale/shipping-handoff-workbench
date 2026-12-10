@@ -147,17 +147,17 @@ def test_streamlit_pages():
 def test_streamlit_seed_sync_and_daily_report():
     from streamlit.testing.v1 import AppTest
     app = AppTest.from_file(str(Path(__file__).parents[1] / "main.py"), default_timeout=20).run()
-    assert next(b for b in app.button if b.label == "模擬同步").disabled
-    next(b for b in app.button if b.label == "新增範例資料").click().run()
+    assert not any(b.label == "同步訂單" for b in app.button)
+    next(b for b in app.button if b.label == "載入訂單").click().run()
     assert not app.exception
-    assert int(app.metric[0].value) == 120
-    next(b for b in app.button if b.label == "新增範例資料").click().run()
-    assert int(app.metric[0].value) == 120
+    assert any("共 120 張訂單 · 121 個包裹" in c.value for c in app.caption)
+    next(b for b in app.button if b.label == "載入訂單").click().run()
+    assert any("共 120 張訂單 · 121 個包裹" in c.value for c in app.caption)
     connection = connect(app.session_state['database'])
     assert len(orders(connection)) == 121
     connection.close()
-    next(b for b in app.button if b.label == "模擬同步").click().run()
-    assert int(app.metric[0].value) == 121
+    next(b for b in app.button if b.label == "同步訂單").click().run()
+    assert any("共 121 張訂單 · 122 個包裹" in c.value for c in app.caption)
     next(b for b in app.sidebar.button if b.label == "作業日報").click().run()
     next(b for b in app.button if b.label == "產生作業日報").click().run()
     assert not app.exception
@@ -236,7 +236,7 @@ def test_arrange_requires_confirmation_and_shop_change_clears_selection():
     from streamlit.testing.v1 import AppTest
     from app.demo_operations import key_of, list_demo_orders
     app = AppTest.from_file(str(Path(__file__).parents[1] / 'main.py'), default_timeout=20).run()
-    next(b for b in app.button if b.label == '新增範例資料').click().run()
+    next(b for b in app.button if b.label == '載入訂單').click().run()
     connection = connect(app.session_state['database'])
     shop = app.selectbox(key='operator_shop').value[1]
     keys = [key_of(row) for row in list_demo_orders(connection) if row['shop'] == shop and row['workflow_state'] == 'READY_TO_SHIP'][:2]
@@ -245,7 +245,7 @@ def test_arrange_requires_confirmation_and_shop_change_clears_selection():
     app.session_state['selected_packages'] = set(keys)
     app.session_state['grid_revision'] = app.session_state.get('grid_revision', 0) + 1
     app.run()
-    button = next(b for b in app.button if b.label == '核對並模擬安排')
+    button = next(b for b in app.button if b.label == '安排出貨')
     assert not button.disabled
     button.click().run()
     assert not app.exception
@@ -256,7 +256,7 @@ def test_arrange_requires_confirmation_and_shop_change_clears_selection():
     app.selectbox(key='operator_shop').set_value(different).run()
     assert not app.session_state['selected_packages']
     assert 'confirm_batch' not in app.session_state
-    assert next(b for b in app.button if b.label == '核對並模擬安排').disabled
+    assert next(b for b in app.button if b.label == '安排出貨').disabled
     assert list(connection.execute('SELECT * FROM demo_jobs WHERE kind="模擬安排"')) == before
     connection.close()
     assert not app.exception
@@ -266,15 +266,15 @@ def test_mock_sync_invalidates_pending_confirmation():
     from streamlit.testing.v1 import AppTest
     from app.demo_operations import key_of, list_demo_orders
     app = AppTest.from_file(str(Path(__file__).parents[1] / 'main.py'), default_timeout=20).run()
-    next(b for b in app.button if b.label == '新增範例資料').click().run()
+    next(b for b in app.button if b.label == '載入訂單').click().run()
     connection = connect(app.session_state['database'])
     row = next(row for row in list_demo_orders(connection) if row['order_id'] == 'DEMO-001')
     app.session_state['selected_packages'] = {key_of(row)}
     app.session_state['grid_revision'] = app.session_state.get('grid_revision', 0) + 1
     app.run()
-    next(b for b in app.button if b.label == '核對並模擬安排').click().run()
+    next(b for b in app.button if b.label == '安排出貨').click().run()
     assert app.session_state['confirm_batch']
-    next(b for b in app.button if b.label == '模擬同步').click().run()
+    next(b for b in app.button if b.label == '同步訂單').click().run()
     assert 'confirm_batch' not in app.session_state
     assert key_of(row) not in app.session_state['selected_packages']
     assert not list(connection.execute('SELECT * FROM demo_jobs WHERE kind="模擬安排"'))
@@ -286,18 +286,18 @@ def test_confirmed_mock_arrangement_updates_only_selected_packages():
     from streamlit.testing.v1 import AppTest
     from app.demo_operations import key_of, list_demo_orders
     app = AppTest.from_file(str(Path(__file__).parents[1] / 'main.py'), default_timeout=20).run()
-    next(b for b in app.button if b.label == '新增範例資料').click().run()
+    next(b for b in app.button if b.label == '載入訂單').click().run()
     connection = connect(app.session_state['database'])
     shop = app.selectbox(key='operator_shop').value[1]
     selected = [key_of(row) for row in list_demo_orders(connection) if row['shop'] == shop and row['workflow_state'] == 'READY_TO_SHIP'][:2]
-    initial_ready = int(app.metric[1].value)
+    initial_ready = sum(r["workflow_state"] == "READY_TO_SHIP" for r in list_demo_orders(connection))
     app.session_state['selected_packages'] = set(selected)
     app.session_state['grid_revision'] = app.session_state.get('grid_revision', 0) + 1
     app.run()
-    next(b for b in app.button if b.label == '核對並模擬安排').click().run()
-    next(b for b in app.button if b.label == '確認模擬安排').click().run()
+    next(b for b in app.button if b.label == '安排出貨').click().run()
+    next(b for b in app.button if b.label == '確認安排').click().run()
     assert not app.exception
-    assert int(app.metric[1].value) == initial_ready - 2
+    assert sum(r["workflow_state"] == "READY_TO_SHIP" for r in list_demo_orders(connection)) == initial_ready - 2
     assert not app.session_state['selected_packages'] and 'confirm_batch' not in app.session_state
     jobs = list(connection.execute('SELECT * FROM demo_jobs WHERE kind="模擬安排"'))
     assert len(jobs) == 1

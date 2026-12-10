@@ -129,7 +129,7 @@ def test_saved_operation_report_is_not_rewritten_by_later_shipping():
 
 def test_single_source_picker_clears_selection_and_keeps_documents_in_scope():
     app = AppTest.from_file(str(Path(__file__).parents[1] / "main.py"), default_timeout=20).run()
-    next(b for b in app.button if b.label == "新增範例資料").click().run()
+    next(b for b in app.button if b.label == "載入訂單").click().run()
     picker = app.selectbox(key="operator_shop")
     assert picker.options == ["蝦皮一店", "蝦皮二店", "Momo"]
     assert not any(s.label in ["賣場", "店鋪", "平台"] for s in app.selectbox)

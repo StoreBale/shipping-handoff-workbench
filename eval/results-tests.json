@@ -1,10 +1,11 @@
 {
-  "generated_at": "2026-12-10T15:33:29.894306+08:00",
+  "generated_at": "2026-12-10T16:29:43.249325+08:00",
   "command": "python -m pytest -q --tb=short",
   "passed": true,
   "count": 252,
-  "output": "252 passed in 21.08s",
+  "output": "252 passed in 65.51s",
   "dependencies": "No broken requirements found.",
   "services": "No real keys or external services required",
-  "note": "Expanded demo to 120 orders / 121 packages; source separation, idempotency, n8n and SOP sample-count consistency checked."
+  "note": "UI simplification regression: cross-page selection, confirmation, source change, import preview, manual and reports. No paid service calls.",
+  "followup": "After reducing index batch size to 4: tests/test_operator_retrieval.py, 8 passed in 1.46s."
 }

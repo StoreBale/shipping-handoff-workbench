@@ -11,7 +11,7 @@ from app.ui_components import time_label
 
 def report_page(db):
     st.title("作業日報")
-    st.caption("依來源整理目前訂單快照，以及今天實際按過的模擬同步與安排作業。")
+    st.caption("彙整各來源訂單與今日作業量。")
     source_rows = list_demo_orders(db)
     if source_rows:
         latest = max(r["source_updated_at"] for r in source_rows)
@@ -30,17 +30,17 @@ def report_page(db):
             st.session_state.report_snapshot = {"result": result, "mode": mode, "fingerprint": fingerprint}
         except (RuntimeError, ValueError) as exc:
             st.error(str(exc))
-    b.caption(f"產生方式：{mode} · 不會安排出貨或傳送通知。")
+    b.caption(f"產生方式：{mode}")
     saved = st.session_state.get("report_snapshot")
     if not saved:
-        st.info("按一下產生日報，即可查看各來源件數與下載 CSV。")
+        st.info("產生日報後可查看各來源件數並下載 CSV。")
         return
     if saved["fingerprint"] != fingerprint:
         st.warning("訂單或作業已變動，以下是舊快照，請重新產生。")
     result = saved["result"]
     st.caption("產生於 " + time_label(result["generated_at"]) + " · " + saved["mode"])
     for col, (label, value) in zip(st.columns(4), [("目前訂單", result["order_count"]), ("目前包裹", result["package_count"]),
-                        ("當日模擬同步", result["activity"]["sync_runs"]), ("當日模擬安排包裹", result["activity"]["arranged_packages"])]):
+                        ("今日同步", result["activity"]["sync_runs"]), ("今日安排包裹", result["activity"]["arranged_packages"])]):
         col.metric(label, value)
     rows = [{"來源": group["shop"], "訂單數": group["order_count"], "包裹數": group["package_count"],
              "待安排": group["states"]["READY_TO_SHIP"], "已安排": group["states"]["PROCESSED"],
@@ -52,9 +52,5 @@ def report_page(db):
         st.dataframe(rows, hide_index=True, width="stretch", column_config={
             k: st.column_config.TextColumn(width=110) if k == "來源" else st.column_config.NumberColumn(width=82) for k in headers})
     else:
-        st.info("目前沒有訂單。可以先到訂單作業新增範例資料。")
-    st.download_button("下載日報 CSV", csv_bytes(rows, headers), "demo-daily-report.csv", "text/csv", type="primary")
-    with st.expander("查看日報內容"):
-        st.write("目前訂單快照依來源與本機操作狀態彙整；當日安排只計算本展示按鈕產生的作業。")
-        for row in rows:
-            st.write(f"{row['來源']}：{row['訂單數']} 張訂單／{row['包裹數']} 個包裹，待安排 {row['待安排']} 包。")
+        st.info("目前沒有訂單。請先到訂單作業載入訂單。")
+    st.download_button("下載日報 CSV", csv_bytes(rows, headers), "demo-daily-report.csv", "text/csv")
