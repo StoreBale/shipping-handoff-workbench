@@ -1,5 +1,5 @@
 ---
-{"document_id":"operator_assistant","title":"操作問答來源服務與Cosine距離","version":"1.0","shop":"*","logistics":"*","mode":"*","order_status":"*","status":"published","effective_from":"2026-01-01T00:00:00+08:00","effective_to":null,"aliases":["模型服務不能用怎麼辦","為什麼只顯示原文","Cosine相似度怎麼看","costin向量距離怎麼算"],"staff_steps":["服務無法使用可改本機文件查詢，只看適用原文；這不代表真實向量或模型回答成功。","訂單事實查SQLite，聊天不安排。運費、賠償及私人資料無依據，不編政策或數字；缺證據就拒答。","Cosine越大越接近，距離是1減相似度、越小越接近；分數不是答案正確機率。","預設0.55檢索、0.75作答，實際看本次查詢資訊。高分仍核對範圍、版本與完整步驟，缺證據或衝突不肯定作答。"]}
+{"document_id":"operator_assistant","title":"操作問答來源服務與Cosine距離","version":"1.0","shop":"*","logistics":"*","mode":"*","order_status":"*","status":"published","effective_from":"2026-01-01T00:00:00+08:00","effective_to":null,"aliases":["模型服務不能用怎麼辦","為什麼只顯示原文","Cosine相似度怎麼看","costin向量距離怎麼算"]}
 ---
 ## 模型或向量服務無法使用時怎麼查
 1. 操作問答的自動連線依後端實際服務查向量與核對證據；無法使用時可在系統設定改「本機文件查詢」，只查看本專案目前適用的原文，不把關鍵字結果說成真實向量或模型回答。

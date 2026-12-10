@@ -1,5 +1,5 @@
 ---
-{"document_id":"operator_export","title":"匯出目前賣場與日報CSV","version":"1.0","shop":"*","logistics":"*","mode":"*","order_status":"*","status":"published","effective_from":"2026-01-01T00:00:00+08:00","effective_to":null,"aliases":["如何匯出目前賣場","匯出會安排出貨嗎","CSV能當資料庫備份嗎"],"staff_steps":["目前賣場CSV匯出全賣場資料，不只眼前篩選或分頁；日報CSV匯出彙整，下載都不安排出貨。","CSV不等於完整備份，不能還原安排、所有歷史或勾選；日報快照已變動時先重新產生。"]}
+{"document_id":"operator_export","title":"匯出目前賣場與日報CSV","version":"1.0","shop":"*","logistics":"*","mode":"*","order_status":"*","status":"published","effective_from":"2026-01-01T00:00:00+08:00","effective_to":null,"aliases":["如何匯出目前賣場","匯出會安排出貨嗎","CSV能當資料庫備份嗎"]}
 ---
 ## 兩種CSV匯出與備份界線
 1. 訂單作業的「範例資料」頁籤可按「匯出目前賣場CSV」，匯出該賣場目前資料，不限眼前搜尋或分頁。作業日報先產生，再按「下載日報CSV」，取得各賣場彙整；兩者都不安排出貨。

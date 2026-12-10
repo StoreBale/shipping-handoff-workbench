@@ -4,13 +4,13 @@
 
 ## 需要保存的內容
 
-document_id、title、version、shop、logistics、mode、order_status、status、effective_from／effective_to、來源。可選aliases供自然問法檢索；staff_steps是人工簡明文字，逐段對應原文，數量必須一致。
+document_id、title、version、shop、logistics、mode、order_status、status、effective_from／effective_to、來源。可選aliases供自然問法檢索。staff_steps已從SOP與解析器移除，僅維護一份完整原文，供聊天與操作手冊呈現，不再保存另一套摘要。
 
 固定段落UUID由document_id／version／section／position推導。改章節或版本會改ID；不能假裝只是文字更新。operator_開頭是工具操作命名空間，物流專用文件另依條件過濾。
 
 ## 更新步驟
 
-1. 修改原文與對應staff_steps，確認新流程完整且不含客戶資料。
+1. 修改完整原文，保留欄位、狀態代碼與否定條件，確認流程完整且不含客戶資料。
 2. 新版本設定生效與舊版結束時間，不能同一文件同時兩有效版本。
 3. 執行`python rag.py index`或容器內同指令。
 4. 重跑範圍／版本／引用測試與真實問題集。桌機網站映像也要重建，才能讀到新Markdown。

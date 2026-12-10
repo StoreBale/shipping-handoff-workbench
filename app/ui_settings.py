@@ -104,6 +104,7 @@ def settings_page(settings):
     with st.expander("問答證據與分數規則"):
         st.json(load_policy())
         st.write("向量相似度不是正確率。版本、適用條件、原文與完整流程都須通過核對；資料不足只提供原文或拒答。")
+        st.caption("本機模型仍可能漏答混合問題的部分子題；引用存在不代表整題正確。請一次詢問一個流程，必要時直接查閱操作手冊。")
     with st.expander("本次聊天檢索紀錄"):
         for message in st.session_state.get("chat_messages", []):
             result = message.get("result")

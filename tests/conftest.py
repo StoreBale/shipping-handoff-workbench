@@ -4,7 +4,7 @@ import pytest
 
 @pytest.fixture(autouse=True)
 def isolated_service_settings(monkeypatch):
-    defaults = {"RAG_PROVIDER": "openai", "OLLAMA_URL": "http://127.0.0.1:11434", "OPENAI_API_KEY": "",
+    defaults = {"RAG_PROVIDER": "openai", "ANSWER_PROVIDER": "", "OLLAMA_URL": "http://127.0.0.1:11434", "OPENAI_API_KEY": "",
                 "EMBEDDING_MODEL": "text-embedding-3-small", "ANSWER_MODEL": "gpt-4.1-mini",
                 "QDRANT_URL": "", "QDRANT_API_KEY": "", "N8N_REPORT_WEBHOOK_URL": "", "N8N_HEADER_TOKEN": "",
                 "APP_MODE": "public_demo", "DATABASE_PATH": "",

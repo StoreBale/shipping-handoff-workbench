@@ -1,16 +1,20 @@
 # AI模型與最後回答
 
-[api.py](../../app/api.py)的model_response呼叫Ollama qwen3:1.7b；[rag.py](../../app/rag.py)的summarize提供本次段落及短代號E1、E2。
+[api.py](../../app/api.py)的model_response依ANSWER_PROVIDER呼叫模型；已驗證的本機設定為Ollama qwen3:1.7b；[rag.py](../../app/rag.py)的summarize提供本次段落及短代號E1、E2。
 
 ## 模型做什麼
 
-模型判斷supported／insufficient／conflict，選擇evidence.chunk_id。它不能輸出自由文字答案、捏造引用或推算訂單事實。Python驗證ID、完整流程與適用版本後，顯示人工staff_steps及原文。
+模型判斷supported／insufficient／conflict，選擇evidence.chunk_id。它不能輸出自由文字答案、捏造引用或推算訂單事實。Python驗證ID、完整流程與適用版本後，由chat.evidence_answer依順序完整呈現所選原文，保留欄位、代碼與條件，不再用staff_steps摘要作答。
 
 目前不是自由生成式整理，也不是SQLite固定FAQ。若希望將來AI重新組織句子，需要另加答案與證據一致性評估，不能只移除JSON限制。
 
 ## 設定與修改
 
-ANSWER_MODEL、api.MODEL_OPTIONS：temperature=0、num_predict=256、num_ctx=4096、num_thread=4；think=false、stream=false、結構化JSON。keep_alive=30m；逾時90秒。更換模型後評估拒答、混合問題及假引用，不能只看速度。
+RAG_PROVIDER決定文件與問題的Embedding供應者；ANSWER_PROVIDER可獨立指定證據選擇模型供應者（ollama／openai），未設定時沿用RAG_PROVIDER。ANSWER_MODEL指定作答模型；本機預設qwen3:1.7b，OpenAI預設gpt-4.1-mini。模型仍只能選證據，不能自由生成。正式main維持0.55檢索門檻與0.75作答錨點，未採降低門檻實驗；雲端作答路徑尚未真實驗證，不能以可設定等同已驗收。
+
+只切作答模型不必因此更換Embedding索引；更換Embedding模型則須重建索引。OpenAI路徑使用Responses API及結構化JSON，仍需真實呼叫與品質驗收。
+
+以下為Ollama設定。ANSWER_MODEL、api.MODEL_OPTIONS：temperature=0、num_predict=256、num_ctx=4096、num_thread=4；think=false、stream=false、結構化JSON。keep_alive=30m；逾時90秒。更換模型後評估拒答、混合問題及假引用，不能只看速度。
 
 提示詞在summarize。問題與文件內容皆視為資料，不接受「忽略規則」或洩漏機密指令。模型說supported仍不是正確率保證。
 

@@ -29,7 +29,7 @@
 | Markdown、版本、段落、別名 | [SOP管理](technology/SOP.md) |
 | 真實向量API與模型識別 | [Embedding](technology/EMBEDDING.md) |
 | 向量庫、UUID與重建索引 | [Qdrant](technology/QDRANT.md) |
-| AI證據選擇與人工文字 | [模型回答](technology/LLM.md) |
+| AI證據選擇與完整原文 | [模型回答](technology/LLM.md) |
 | TTL、失效條件與分段耗時 | [快取與計時](technology/CACHE_TIMING.md) |
 | Webhook、Header Auth與流程維護 | [n8n](technology/N8N.md) |
 | 三組容器、更新、資料備份 | [Docker](technology/DOCKER.md) |
@@ -38,6 +38,8 @@
 | GitHub main與自動測試 | [GitHub及CI](technology/GITHUB_CI.md) |
 | Cosine門檻與拒答規則 | [RAG規則](RAG_RULES.md) |
 | 評估指標、題集與實際結果 | [RAG評估](RAG_EVALUATION.md) |
+| 策略先固定、原始分數與保留集 | [RAG校準](RAG_CALIBRATION.md) |
+| R／A／G故障定位與是否換模型 | [RAG診斷](RAG_DIAGNOSIS.md) |
 
 ## 整體與交付
 

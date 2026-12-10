@@ -1,5 +1,5 @@
 ---
-{"document_id":"store","title":"超商門市交寄","version":"1.0","shop":"*","logistics":"*","mode":"store","order_status":"*","status":"published","effective_from":"2026-01-01T00:00:00+08:00","effective_to":null,"staff_steps":["已備貨但無交寄紀錄，列為待門市交寄。核對物流、包裹與寄件單，安排當班送到對應門市，不等待公司收件司機。","門市交寄後保留回執與實際時間；印單、安排出貨不能代替交寄證據。接近截止依急單清單優先交寄，並回報交班。"]}
+{"document_id":"store","title":"超商門市交寄","version":"1.0","shop":"*","logistics":"*","mode":"store","order_status":"*","status":"published","effective_from":"2026-01-01T00:00:00+08:00","effective_to":null}
 ---
 ## 包裹備好後的門市交寄
 1. 包裹已備好但尚無交寄紀錄，列為待門市交寄。核對指定物流、包裹識別碼及寄件單，安排當班人員送往對應門市。超商物流不等待公司收件司機。

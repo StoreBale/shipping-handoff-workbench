@@ -13,6 +13,13 @@ from app.rag_runtime import record_seconds, record_model_metrics
 MODEL_OPTIONS = {"temperature": 0, "num_predict": 256, "num_ctx": 4096, "num_thread": 4}
 _model_slot = BoundedSemaphore(1)
 
+
+def answer_provider():
+    provider = config("ANSWER_PROVIDER") or config("RAG_PROVIDER", "openai")
+    if provider not in ["openai", "ollama"]:
+        raise RuntimeError("ANSWER_PROVIDER只接受openai或ollama")
+    return provider
+
 def request(method, url, **kwargs):
     """共用 HTTP 連線、逾時及錯誤訊息，呼叫端可指定實際等待秒數。"""
     timeout = kwargs.pop("timeout", 20)
@@ -112,7 +119,7 @@ def model_response(inputs, schema, instructions):
 
 def _model_response(inputs, schema, instructions):
     """取得模型原始文字；證據 ID 的驗證由 RAG 模組負責。"""
-    if config("RAG_PROVIDER", "openai") == "ollama":
+    if answer_provider() == "ollama":
         data = request("POST", config("OLLAMA_URL", "http://127.0.0.1:11434").rstrip("/") + "/api/chat", timeout=90, json={
             "model": config("ANSWER_MODEL", "qwen3:1.7b"), "stream": False, "think": False, "format": schema, "keep_alive": "30m",
             "messages": [{"role": "system", "content": instructions}, {"role": "user", "content": inputs}],
@@ -124,6 +131,7 @@ def _model_response(inputs, schema, instructions):
     else:
         data = request("POST", "https://api.openai.com/v1/responses", headers={"Authorization": f"Bearer {config('OPENAI_API_KEY')}"}, json={
             "model": config("ANSWER_MODEL", "gpt-4.1-mini"), "store": False, "instructions": instructions,
+            "temperature": MODEL_OPTIONS["temperature"], "max_output_tokens": MODEL_OPTIONS["num_predict"],
             "text": {"format": {"type": "json_schema", "name": "sop_evidence", "strict": True, "schema": schema}}, "input": inputs})
         if data.get("status") != "completed":
             raise RuntimeError("模型回應未完成，未產生可驗證的答案")
@@ -133,7 +141,7 @@ def _model_response(inputs, schema, instructions):
 
 def answer_signature():
     """同名本機模型換權重也必須失效；只回非機密模型指紋。"""
-    provider = config("RAG_PROVIDER", "openai")
+    provider = answer_provider()
     model = config("ANSWER_MODEL", "qwen3:1.7b" if provider == "ollama" else "gpt-4.1-mini")
     endpoint = config("OLLAMA_URL", "http://127.0.0.1:11434").rstrip("/") if provider == "ollama" else "https://api.openai.com/v1/responses"
     revision = model
@@ -147,6 +155,7 @@ def answer_signature():
             raise RuntimeError("本機作答模型版本無法驗證，暫不使用快取")
         revision = matches[0]["digest"]
     return {"provider": provider, "endpoint": endpoint, "model": model, "revision": revision,
-            "options": MODEL_OPTIONS, "auth": hashlib.sha256(config("OPENAI_API_KEY").encode()).hexdigest()}
+            "options": MODEL_OPTIONS if provider == "ollama" else {"temperature": MODEL_OPTIONS["temperature"], "max_output_tokens": MODEL_OPTIONS["num_predict"]},
+            "auth": hashlib.sha256(config("OPENAI_API_KEY").encode()).hexdigest()}
 
 

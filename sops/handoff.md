@@ -1,5 +1,5 @@
 ---
-{"document_id":"handoff","title":"班別交接與結案","version":"1.0","shop":"*","logistics":"*","mode":"*","order_status":"*","status":"published","effective_from":"2026-01-01T00:00:00+08:00","effective_to":null,"staff_steps":["交班前更新來源與待辦，留下問題、目前狀態、聯絡結果與下一步。使用待確認、處理中、已結案；內部結案不代表物流交接完成。","產生清單，依賣場與問題核對件數和包裹。零筆也要確認今天資料已更新；工作流逾時不代表已通知同事。","由授權人員確認通知草稿後交付。公開示範不自動寄信；內部試用先確認結案權限，保留紀錄並備份資料庫。"]}
+{"document_id":"handoff","title":"班別交接與結案","version":"1.0","shop":"*","logistics":"*","mode":"*","order_status":"*","status":"published","effective_from":"2026-01-01T00:00:00+08:00","effective_to":null}
 ---
 ## 交班清單與通知確認
 1. 交班前重新整理來源與待辦，紀錄問題、目前狀態、聯絡結果及下一步。使用待確認、處理中或已結案表示內部處理狀態。內部結案不代表物流交接完成。

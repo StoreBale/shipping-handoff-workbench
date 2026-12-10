@@ -1,6 +1,7 @@
 """員工聊天畫面；檢索細節收在查核資訊內。"""
 import streamlit as st
-from app.chat import ask_employee, new_conversation
+from app.chat import ask_employee, new_conversation, evidence_answer
+from app.sop_documents import applicable, documents
 from app.ui_components import time_label
 from app.rag_runtime import query_runtime, snapshot
 from app.common import MAX_QUESTION_CHARS
@@ -53,9 +54,33 @@ def render_reply(message):
                 st.caption("使用已驗證的文件選擇快取；本次已重新查詢訂單、檢索並核對適用條件，未重新呼叫作答模型。")
 
 
+@st.dialog("操作手冊", width="large")
+def show_manual():
+    st.caption("直接查閱目前生效的操作原文，未使用AI。")
+    try:
+        chunks = applicable([c for c in documents() if c["document_id"].startswith("operator_")],
+                            {"shop": "*", "logistics": "*", "mode": "*", "source_status": "*"})
+    except ValueError:
+        st.error("操作文件格式或版本需要維護人員確認。")
+        return
+    choices = list(dict.fromkeys(c["document_id"] for c in chunks))
+    if not choices:
+        st.info("目前沒有已生效的操作文件。")
+        return
+    labels = {c["document_id"]: c["title"] + " · v" + c["version"] for c in chunks}
+    initial = choices.index("operator_demo_scope") if "operator_demo_scope" in choices else 0
+    selected = st.selectbox("想看哪個操作", choices, index=initial, format_func=lambda key: labels[key], key="manual_document")
+    selected_chunks = sorted([c for c in chunks if c["document_id"] == selected], key=lambda c: c["step_order"])
+    for section in dict.fromkeys(c["section"] for c in selected_chunks):
+        st.markdown("#### " + section)
+        st.markdown(evidence_answer([c for c in selected_chunks if c["section"] == section]))
+
+
 def chat_page(db, settings):
-    a, b = st.columns([5, 1])
+    a, manual, b = st.columns([4, 1.2, 1])
     a.title("操作問答")
+    if manual.button("操作手冊", width="stretch"):
+        show_manual()
     if b.button("新對話", width="stretch"):
         st.session_state.chat_messages = []
         st.session_state.conversation = new_conversation()
@@ -87,6 +112,8 @@ def chat_page(db, settings):
     prompt = typed or prompt
     if prompt:
         messages.append({"role": "user", "text": prompt})
+        with st.chat_message("user", avatar=":material/person:"):
+            st.write(prompt)
         with st.status("確認訂單與查詢條件…", expanded=False) as status:
             try:
                 offline = st.session_state.get("rag_mode") == "本機文件查詢"

@@ -7,7 +7,7 @@
 | 網站入口 | main.py / Dockerfile | Docker執行Streamlit，訪客直接開網址 |
 | 導航與session | app/ui.py | 三主頁、獨立模擬DB、切頁回頁首 |
 | 訂單介面 | app/ui_operator.py | 一鍵資料、篩選勾選、確認對話框、文件與紀錄 |
-| 問答介面 | app/ui_chat.py | 聊天補問、來源與檢索條件 |
+| 問答介面 | app/ui_chat.py | 聊天補問、來源與檢索條件、無AI操作手冊 |
 | 日報介面 | app/ui_reports.py | 快照與當日作業統計、CSV匯出 |
 | 管理設定 | app/ui_settings.py | 模式切換、健康檢查與診斷 |
 | 模擬操作 | app/demo_operations.py | 範例產生、同步、同賣場1–50包、狀態重查、HTML文件 |
@@ -15,12 +15,16 @@
 | 匯入 | app/order_import.py | 複合唯一鍵、來源時間順序、白名單同交易更新 |
 | API | app/api.py | HTTP、真實Embedding、模型、Qdrant；不包含蝦皮正式API |
 | 日報 | app/daily_report.py | SQL事實、統計、n8n回傳精確核對 |
-| 對話 | app/chat.py | 通用操作FAQ、訂單查詢分流、缺條件補問；不能執行安排 |
+| 對話 | app/chat.py | 通用操作FAQ、訂單查詢分流、缺條件補問、evidence_answer完整原文；不能執行安排 |
 | RAG流程 | app/rag.py | 適用範圍、namespace、真實檢索、完整流程閘門 |
 | RAG規則 | app/rag_rules.py | 分數、版本、引用、缺步驟與衝突 |
-| 文件 | app/sop_documents.py / sops/ | Markdown切段、人工staff_steps、固定UUID |
+| 文件 | app/sop_documents.py / sops/ | Markdown完整原文切段、版本與固定UUID |
 | n8n | n8n/daily_report.js / daily-report-workflow.json | 模擬旗標、狀態、唯一包裹、按賣場統計 |
 | 模擬HTTP | mock_api.py | /demo/orders唯讀示範回應 |
+
+RAG_PROVIDER決定文件與問題的Embedding供應者；ANSWER_PROVIDER可獨立指定證據選擇模型供應者（ollama／openai），未設定時沿用RAG_PROVIDER。ANSWER_MODEL指定作答模型；本機預設qwen3:1.7b，OpenAI預設gpt-4.1-mini。模型仍只能選證據，不能自由生成。正式main維持0.55檢索門檻與0.75作答錨點，未採降低門檻實驗；雲端作答路徑尚未真實驗證，不能以可設定等同已驗收。
+
+「操作手冊」直接查閱目前生效的operator_文件，依文件選擇顯示名稱、版本、章節及完整原文，不呼叫Embedding、Qdrant或作答模型，不計入RAG作答覆蓋。
 
 ## 資料流
 

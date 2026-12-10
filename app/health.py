@@ -1,6 +1,6 @@
 """按需檢查實際服務；不把『有填設定』當作『連線成功』。"""
 from app.common import now
-from app.api import collection, embedding_model, request
+from app.api import collection, embedding_model, request, answer_provider
 from app.config import config
 from app.daily_report import send_report
 
@@ -22,14 +22,28 @@ def check_services():
         checks["n8n"] = {"ok": True, "message": "Webhook／Header Auth／零筆日報實際驗證成功"}
     except RuntimeError as exc:
         checks["n8n"] = {"ok": False, "message": str(exc)}
+    try:
+        generation_provider = answer_provider()
+    except RuntimeError as exc:
+        checks["models"] = {"ok": False, "message": str(exc)}
+        return {"checked_at": checked_at, "checks": checks}
+    local_models = []
     if config("RAG_PROVIDER", "openai") == "ollama":
+        local_models.append(embedding_model())
+    if generation_provider == "ollama":
+        local_models.append(config("ANSWER_MODEL", "qwen3:1.7b"))
+    if local_models:
         try:
             data = request("GET", config("OLLAMA_URL", "http://127.0.0.1:11434").rstrip("/") + "/api/tags", timeout=5)
             names = {m["name"] for m in data["models"]}
-            missing = [name for name in [embedding_model(), config("ANSWER_MODEL", "qwen3:1.7b")] if name not in names and name+":latest" not in names]
+            missing = [name for name in local_models if name not in names and name+":latest" not in names]
             checks["models"] = {"ok": not missing, "message": "本機模型 API 已連線；模型已下載" if not missing else "API 已連線；尚缺模型：" + ", ".join(missing)}
         except (RuntimeError, KeyError, TypeError) as exc:
             checks["models"] = {"ok": False, "message": str(exc) if isinstance(exc, RuntimeError) else "回應格式不符"}
     else:
         checks["models"] = {"ok": False, "message": "OpenAI 以實際查詢驗證；此檢查不呼叫計費模型"}
+    if local_models and generation_provider == "openai":
+        checks["answer"] = {"ok": False, "message": "雲端作答尚未實際驗證；本檢查不呼叫計費模型" if config("OPENAI_API_KEY") else "雲端作答未設定OpenAI API key"}
+    if local_models and config("RAG_PROVIDER", "openai") == "openai":
+        checks["embedding"] = {"ok": False, "message": "雲端Embedding需實際查詢驗證；本檢查不呼叫計費服務"}
     return {"checked_at": checked_at, "checks": checks}

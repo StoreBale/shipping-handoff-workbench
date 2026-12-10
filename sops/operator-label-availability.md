@@ -1,5 +1,5 @@
 ---
-{"document_id":"operator_label_availability","title":"示範寄件單為何可下載或不可下載","version":"1.0","shop":"*","logistics":"*","mode":"*","order_status":"*","status":"published","effective_from":"2026-01-01T00:00:00+08:00","effective_to":null,"aliases":["為什麼沒有下載按鈕","已安排還不能下載怎麼辦","可下載檢視是什麼"],"staff_steps":["選擇包裹或可下載檢視；已安排、運送中或已完成且有示範編號才有下載按鈕。","無按鈕先核對賣場、包裹與紀錄，不為下載而重複安排。問答查單時多包裹要補包裹，下載不代表收件。"]}
+{"document_id":"operator_label_availability","title":"示範寄件單為何可下載或不可下載","version":"1.0","shop":"*","logistics":"*","mode":"*","order_status":"*","status":"published","effective_from":"2026-01-01T00:00:00+08:00","effective_to":null,"aliases":["為什麼沒有下載按鈕","已安排還不能下載怎麼辦","可下載檢視是什麼"]}
 ---
 ## 哪種包裹可以下載示範寄件單
 1. 在「訂單與文件」選擇要查看的包裹，或把檢視切到「可下載」。有效狀態為已安排、運送中或已完成，且有示範編號，才顯示「下載示範寄件單」。待安排、未付款及取消不提供。

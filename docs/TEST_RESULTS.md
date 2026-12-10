@@ -1,10 +1,10 @@
 # 重建版驗收紀錄
 
-驗收日期：2026-12-09（Asia/Taipei）。本輪以訂單作業、操作問答、作業日報為主；前版118項測試與89分評價不能代表本輪結果。
+最新驗收日期：2026-12-10（Asia/Taipei）；下列有明示日期的舊報告保留為歷史測量。本輪以訂單作業、操作問答、作業日報為主；前版118項測試與89分評價不能代表本輪結果。
 
 ## 不需真實金鑰的本機測試
 
-最新`python -m pytest -q --tb=short`：**223 passed in 25.62s**。清理前為224項，退休交班4測試移除後220項，再補3項公開問答長度、忙碌與名額釋放測試；現行日報零筆、逾時、認證與實際JS測試保留。`pip check`無相依錯誤。見[摘要](../eval/results-tests.json)；CI實際狀態以[GitHub Actions](https://github.com/StoreBale/shipping-handoff-workbench/actions)為準。
+最新`python -m pytest -q --tb=short`：**232 passed in 14.49s**。新增完整原文／CSV代碼保留、無AI手冊唯讀、作答供應者拆分、評估result=null與SOP分頁一致性測試。`pip check`無相依錯誤。見[摘要](../eval/results-tests.json)；CI實際狀態以[GitHub Actions](https://github.com/StoreBale/shipping-handoff-workbench/actions)為準。
 
 | 範圍 | 驗證行為 |
 |---|---|
@@ -24,13 +24,13 @@
 
 實際使用Ollama bge-m3、Qdrant Cosine與qwen3:1.7b。已重新索引56段：16份操作文件40段，加原物流16段；文件與問題使用同一Embedding模型及實際digest。
 
-[41題自製操作集](../eval/operator_cases.json)有37正例與4負例。[實測報告](../eval/results-operator-live.json)另附1題重複詢問；排除重複題，37正例皆命中預期文件，但只有**2題完整作答、35題僅原文參考**。4題未知費用／賠償／私人電話／無關問題皆拒答。不能宣稱37題皆答對，也不是獨立生產準確率。
+[41題自製操作集](../eval/operator_cases.json)有37正例與4負例。[本輪正式報告](../eval/results-operator-final.json)完整41題，關閉快取；37正例皆命中預期文件，但只有**2題完整作答、35題僅原文參考**。4題未知費用／賠償／私人電話／無關問題皆拒答。不能宣稱37題皆答對，也不是獨立生產準確率。
 
 門檻為檢索0.55、作答錨點0.75；距離=1−相似度。每個操作流程至少一段達作答門檻且必要步驟完整，高分仍須證據核對。沒有為了正例回答率直接降低門檻。[4種表徵比較](../eval/results-embedding-representation.json)亦未證明全域更換較好，故保留現有方式。
 
 [冷啟動API剖析](../eval/results-rag-baseline.json)約26.15秒，其中模型載入約7.99秒。[重複問答實測](../eval/results-rag-warm-cache.json)第一次仍約26.45秒，後續約0.42／0.32秒；後兩次使用已驗證的文件選擇快取，但重新執行Embedding、Qdrant與條件核對。不同階段的觀察不能宣稱首次速度已改善或作為SLA。
 
-模型改為同時保留兩模型、keep_alive 30分鐘，單一推論、4CPU、6GB；實際ollama ps確認雙模型已載入。OpenAI未配置金鑰，尚未真實驗證。
+以下耗時報告為本輪提示／原文改動前的歷史觀察，不代表現行首次速度保證。模型設定同時保留兩模型、keep_alive 30分鐘，單一推論、4CPU、6GB；實際ollama ps確認雙模型已載入。OpenAI未配置金鑰，尚未真實驗證。
 
 另測GTX1650 SUPER 4GB的Docker GPU：nvidia-smi可見，但兩種Flash Attention設定皆無法在90秒內完成模型初始化，因此**未採用GPU，已恢復CPU**，見eval/results-runtime-experiments.json。不把GPU可見當作加速成功。公開問題上限500字、同網站程序單一模型整理；忙碌供原文，不宣稱生產級限流或SLA。
 
@@ -47,8 +47,15 @@
 
 Chrome 1366×768與1440×900皆通過實際勾選、確認、下載、同步、聊天、日報與設定持久驗收，見[瀏覽器報告](../eval/results-browser.json)。
 
-Cloudflare臨時HTTPS網址亦以Chrome實測，[公開整合報告](../eval/results-public-live.json)：n8n回傳30單31包；RAG首次瀏覽器約15.22秒（模型14.10秒、API總計14.55秒），第二次約1.02秒（API總計0.42秒，已驗證快取）。介面實際展開Cosine分數、距離、引用版本及耗時。這是本次單機觀察，不是首次速度保證。
+Cloudflare臨時HTTPS網址亦以Chrome實測，[公開整合報告](../eval/results-public-live.json)：n8n回傳30單31包；RAG首次瀏覽器約17.90秒（模型16.77秒、API總計17.44秒），第二次約0.95秒（API總計0.33秒，已驗證快取）。介面實際展開Cosine分數、距離、引用版本及耗時。這是本次單機觀察，不是首次速度保證。
 
 部署步驟與限制見[部署說明](DEPLOYMENT.md)。Quick Tunnel已成功，但不等於完成Cloudflare帳號及固定網域設定；固定網址與桌機重開機仍需另驗收。
 
 公開展示只用自製資料，每個瀏覽器工作階段獨立SQLite。正式多人試用需另外處理持久化、備份與存取權限。
+
+
+## 最後R/A/G診斷與考核
+
+正式0.75設定重跑41題仍為2 answered、35 reference_only、4 refused；兩個完整回答逐讀均符合所問下載／取消情境。未以放寬門檻提高表面回答率。研究分支兩輪候選語意正例7／14及4／14，均未達接受標準。固定正確證據A/G對照由3／7改善為6／7，但混合未知子題仍漏答，不是端到端準確率。詳見[RAG診斷](RAG_DIAGNOSIS.md)、[校準](RAG_CALIBRATION.md)。
+
+目前移除重複摘要metadata，以完整原文為唯一依據，[實際核對Qdrant索引](../eval/results-index-final.json)56段、Cosine1024維且無重複摘要欄位；分頁SOP為1.1版、每頁5包。操作手冊無AI、無HTTP且不改資料庫，已有AppTest驗證。真正OpenAI作答與混合供應者配置未呼叫付費服務，僅契約測試，不宣稱真實驗證。

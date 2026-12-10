@@ -1,5 +1,5 @@
 ---
-{"document_id":"operator_search","title":"賣場物流狀態與商品搜尋","version":"1.0","shop":"*","logistics":"*","mode":"*","order_status":"*","status":"published","effective_from":"2026-01-01T00:00:00+08:00","effective_to":null,"aliases":["如何找某間賣場的訂單","怎麼找襯衫訂單","篩選後沒有訂單"],"staff_steps":["先選賣場，再用物流、檢視及訂單或商品關鍵字縮小範圍；搜尋只查目前賣場。","條件會一起套用；無結果先放寬搜尋、物流或檢視。變更條件回第一頁，概覽總數與篩選件數分開看。"]}
+{"document_id":"operator_search","title":"賣場物流狀態與商品搜尋","version":"1.0","shop":"*","logistics":"*","mode":"*","order_status":"*","status":"published","effective_from":"2026-01-01T00:00:00+08:00","effective_to":null,"aliases":["如何找某間賣場的訂單","怎麼找襯衫訂單","篩選後沒有訂單"]}
 ---
 ## 如何篩選與搜尋訂單
 1. 先選「賣場」，再選「物流」及「檢視」。檢視可選待安排、全部、可下載、已安排、運送中、已完成、未付款或已取消；搜尋框比對目前賣場的訂單編號與商品名稱，英文不分大小寫。

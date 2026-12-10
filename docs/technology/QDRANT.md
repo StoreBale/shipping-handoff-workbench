@@ -4,7 +4,7 @@
 
 ## 索引與檢索
 
-collection名稱依provider＋embedding model雜湊產生。使用單一向量Cosine，payload保留完整段落、條件、版本、staff_text與Embedding模型digest。
+collection名稱依provider＋embedding model雜湊產生。使用單一向量Cosine，payload保留完整段落、條件、版本與Embedding模型digest。
 
 索引用固定UUID upsert，成功後才刪除此專案collection中不在目前Markdown清單的點，避免章節改名留下草稿。不得把刪除邏輯套用到其他collection。
 

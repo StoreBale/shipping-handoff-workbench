@@ -23,6 +23,8 @@ flowchart LR
 
 目前 Quick Tunnel 的網址以實際通道輸出為準，不能把臨時網址稱為已完成固定網址部署。[Quick Tunnel 官方限制](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/)、[Named Tunnel 設定](https://developers.cloudflare.com/tunnel/get-started/)。
 
+本次擁有者已選擇「沒有網域，先保留目前測試網址」，因此交付採Quick Tunnel，不購買網域；Named設定保留作為日後選項。面試前先確認目前連結仍有效。
+
 ## 一次準備桌機
 
 1. 安裝並啟動 Docker Desktop。維護主機的Python依賴用 `python -m pip install -r requirements.txt`；目前主機服務已建好，不需再安裝。新主機或復原時請依[Docker首次重建](technology/DOCKER.md#新主機的首次重建)完成volume、模型下載、日報匯入及發布；另參考[設定管理](technology/CONFIGURATION.md)，不覆寫既有n8n加密金鑰。

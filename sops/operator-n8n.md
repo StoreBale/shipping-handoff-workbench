@@ -1,5 +1,5 @@
 ---
-{"document_id":"operator_n8n","title":"本機日報與n8n模式零筆逾時","version":"1.0","shop":"*","logistics":"*","mode":"*","order_status":"*","status":"published","effective_from":"2026-01-01T00:00:00+08:00","effective_to":null,"aliases":["本機預覽和n8n差在哪","沒有訂單能產生日報嗎","日報逾時代表完成了嗎"],"staff_steps":["管理區選本機預覽或n8n工作流；本機不連工作流，n8n由後端驗證與核對，員工不填憑證。","零筆正常但仍要核對來源；逾時或回傳不符不能算成功，可查服務或用本機預覽。日報不改單、不安排、不寄信。"]}
+{"document_id":"operator_n8n","title":"本機日報與n8n模式零筆逾時","version":"1.0","shop":"*","logistics":"*","mode":"*","order_status":"*","status":"published","effective_from":"2026-01-01T00:00:00+08:00","effective_to":null,"aliases":["本機預覽和n8n差在哪","沒有訂單能產生日報嗎","日報逾時代表完成了嗎"]}
 ---
 ## 如何選日報模式及處理零筆逾時
 1. 在系統設定的「日報產生方式」選「本機預覽」或「n8n 工作流」。本機不呼叫外部工作流；n8n以後端HeaderAuth驗證，再核對回傳件數、賣場分組與包裹狀態，不需員工輸入憑證。

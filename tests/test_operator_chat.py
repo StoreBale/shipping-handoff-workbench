@@ -98,7 +98,7 @@ def test_operator_sops_are_current_general_and_complete():
     operator = [c for c in chunks if c["document_id"].startswith("operator_")]
     assert 30 <= len(operator) <= 45
     assert 12 <= len({c["document_id"] for c in operator}) <= 16
-    assert all(c.get("staff_text") and isinstance(c.get("aliases"), list) and len(c["aliases"]) >= 2 for c in operator)
+    assert all(c.get("text") and "staff_text" not in c and isinstance(c.get("aliases"), list) and len(c["aliases"]) >= 2 for c in operator)
     assert all(c["shop"] == c["logistics"] == c["mode"] == "*" for c in operator)
     chapters = {(c["document_id"], c["version"], c["section"]) for c in operator}
     assert all(1 <= sum((c["document_id"], c["version"], c["section"]) == key for c in operator) <= 2 for key in chapters)

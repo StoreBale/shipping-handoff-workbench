@@ -59,6 +59,15 @@ def reply(state, text, kind="clarification", choices=None, result=None, facts=No
             "facts": facts, "context": deepcopy(state["context"]), "created_at": now().isoformat()}
 
 
+def evidence_answer(evidence):
+    """完整呈現引用，保留CSV欄位及狀態代碼，不用縮略摘要漏掉條件。"""
+    parts = []
+    for hit in evidence:
+        text = hit["text"]
+        parts.append(re.sub(r'^\d+\.\s*', '', text))
+    return "\n\n".join(f"{i}. {text}" for i, text in enumerate(parts, 1))
+
+
 def ask_employee(db, text, settings, previous=None, online=None):
     state = deepcopy(previous or new_conversation())
     text = text.strip()
@@ -231,7 +240,7 @@ def ask_employee(db, text, settings, previous=None, online=None):
         rank = {value: i for i, value in enumerate(result["selected_evidence"])}
         evidence.sort(key=lambda h: rank[h["id"]])
         result["display_evidence"] = deepcopy(evidence)
-        answer = "\n\n".join(f"{i}. {re.sub(r'^\d+\.\s*', '', h.get('staff_text', h['text']))}" for i, h in enumerate(evidence, 1))
+        answer = evidence_answer(evidence)
         return reply(state, answer, "answer", result=result, facts=result.get("order_judgement")), state
     if decision == "reference_only":
         message = "目前只能找到可能相關的文件，還不能確認足以回答這個問題。你可以先查看下方原文，或補充情況。"

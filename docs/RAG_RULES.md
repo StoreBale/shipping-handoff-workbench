@@ -4,7 +4,7 @@
 
 ## 知識範圍與文件管理
 
-操作知識位於 `sops/operator-*.md`：**16 份文件、40 個段落**，每章一個小流程、兩個完整短步驟，`staff_steps` 與原文逐步對應。涵蓋開始、同步、去重、搜尋、跨頁勾選、核對安排、六種狀態、HTML 文件、CSV、作業紀錄、日報、n8n、服務降級及 Cosine。連同延伸物流文件與保留的新舊版，索引來源共56段；真正查詢仍先排除過期或不適用文件。
+操作知識位於 `sops/operator-*.md`：**16 份文件、40 個段落**，每章一個小流程、兩個完整短步驟；目前回答呈現完整原文，已移除`staff_steps`摘要，避免雙重真相。涵蓋開始、同步、去重、搜尋、跨頁勾選、核對安排、六種狀態、HTML 文件、CSV、作業紀錄、日報、n8n、服務降級及 Cosine。連同延伸物流文件與保留的新舊版，索引來源共56段；真正查詢仍先排除過期或不適用文件。
 
 操作題指定 `knowledge_scope="operator"`，只讓 `operator_` 文件進入候選，不混入舊交班 SOP。純操作 FAQ 不必先填賣場物流；未知而無條件的問題也可查此範圍，無依據就拒答。明確物流問題仍依賣場、物流等條件查對應 SOP。
 
@@ -20,17 +20,17 @@
 
 舊 auto ship 可取得官方PDF；本展示只有醒目標示DEMO的HTML文件，沒有真實收件資訊或官方條碼，不可實際交寄。
 
-每段保存文件ID、版本、章節、原文、員工步驟、賣場、物流、狀態、生效時間、來源及固定UUID。只採用 published 且目前生效、範圍明確適用的版本。同文件有效版本重疊，或`decision_rules`同一決策出現不同作法，就交人工確認。
+每段保存文件ID、版本、章節、原文、賣場、物流、狀態、生效時間、來源及固定UUID。只採用 published 且目前生效、範圍明確適用的版本。同文件有效版本重疊，或`decision_rules`同一決策出現不同作法，就交人工確認。
 
 ## Embedding、同義問法與索引
 
 文件與問題使用同一個Embedding模型。文件輸入為「標題＋章節＋完整原文＋可選aliases」；沒有aliases或空清單時，保持原本的標題、章節與原文字串。aliases必須是非空文字組成的清單，格式錯誤會在呼叫Embedding或Qdrant前停止。
 
-aliases是人工整理的自然問法，協助檢索，不是新的業務證據；回答仍取原文或一對一員工步驟。本機關鍵字查詢也比對aliases，但排除「是什麼／如何」等問句套語，避免無關問題靠套語湊滿命中數。
+aliases是人工整理的自然問法，協助檢索，不是新的業務證據；回答仍取本次驗證後的完整原文。本機關鍵字查詢也比對aliases，但排除「是什麼／如何」等問句套語，避免無關問題靠套語湊滿命中數。
 
 段落UUID依文件、版本、章節與段落位置固定。`python rag.py index`先整批upsert，成功後才清除此專案collection中已不在Markdown清單的舊草稿點，不碰其他collection。文件、標題、章節或aliases更新後都須重建索引。
 
-檢索回傳的payload須與目前原文、員工步驟、metadata、Embedding供應者與模型一致；本機另核對實際模型digest。索引未更新就拒用，不能以舊向量搭配新文字回答。
+檢索回傳的payload須與目前完整原文、metadata、Embedding供應者與模型一致；本機另核對實際模型digest。索引未更新就拒用，不能以舊向量搭配新文字回答。
 
 ## Cosine相似度與距離
 
@@ -61,9 +61,15 @@ Qdrant使用Cosine，查詢前確認metric與向量維度。不同metric或維�
 
 supported仍要再次核對完整流程：模型選到章節的全部必要步驟必須都在本次hits；缺一步就降為原文參考。不能從未檢索的本機段落偷偷補答。`model_selected_evidence`保留模型原選，`selected_evidence`保留完整性核對後的必要步驟。章節是否真能代表完整流程，由文件維護者確認。
 
-原文及`staff_steps`都由維護者編寫，不讓模型自由改寫關鍵條件或否定詞。Python依原始步驟順序顯示，並附名稱、版本、章節與來源。引用存在只代表來源可查，不保證語意或答案一定正確；模型認為整題或任何子題無依據時，必須insufficient。
+原文由維護者編寫，不讓模型自由改寫關鍵條件或否定詞。Python以`chat.evidence_answer`依原始步驟順序完整顯示所選原文，保留CSV欄位、狀態代碼與限制，不再輸出`staff_steps`摘要，並附名稱、版本、章節與來源。引用存在只代表來源可查，不保證語意或答案一定正確；模型認為整題或任何子題無依據時，必須insufficient。
 
 服務故障、本機文件命中或未達anchor的結果，都不能稱為模型作答成功。本機模式要求至少兩個有效命中字詞、查詢詞覆蓋率至少0.2，只提供原文，不顯示虛構向量分數。
+
+## 供應者與無AI手冊
+
+RAG_PROVIDER決定文件與問題的Embedding供應者；ANSWER_PROVIDER可獨立指定證據選擇模型供應者（ollama／openai），未設定時沿用RAG_PROVIDER。ANSWER_MODEL指定作答模型；本機預設qwen3:1.7b，OpenAI預設gpt-4.1-mini。模型仍只能選證據，不能自由生成。正式main維持0.55檢索門檻與0.75作答錨點，未採降低門檻實驗；雲端作答路徑尚未真實驗證，不能以可設定等同已驗收。
+
+「操作手冊」直接查閱目前生效的operator_文件，依文件選擇顯示名稱、版本、章節及完整原文，不呼叫Embedding、Qdrant或作答模型，不計入RAG作答覆蓋。
 
 ## 速度、模型駐留與有界快取
 
@@ -76,7 +82,7 @@ supported仍要再次核對完整流程：模型選到章節的全部必要步�
 3. 每輪仍重讀SQLite、篩現行適用文件、產生問題向量並查Qdrant。本次分數與流程錨點於使用快取前核對，命中後重驗ID與完整流程；不繞過取消、狀態或來源完整性守門。
 4. 合法的insufficient或conflict選取也可能快取；「validated」不等於完整問題已成功作答。無效JSON或未驗證選取不保存。
 
-本機單次暖機案例見[`results-rag-warm-cache.json`](../eval/results-rag-warm-cache.json)：同題首次約26.45秒，後兩次約0.42及0.32秒；後兩次標示cached_validated，仍重新檢索與查核。這是同機同題觀察，不是首次問題、跨機或多人使用的SLA。
+歷史本機單次暖機案例見[`results-rag-warm-cache.json`](../eval/results-rag-warm-cache.json)：同題首次約26.45秒，後兩次約0.42及0.32秒；後兩次標示cached_validated，仍重新檢索與查核。這是同機同題觀察，不是首次問題、跨機或多人使用的SLA。
 
 每次查詢獨立計時，保留問題向量、Qdrant、模型、總計及可取得的模型載入／推論指標。資料庫查單不借用模型選取快取。
 
@@ -84,7 +90,7 @@ supported仍要再次核對完整流程：模型選到章節的全部必要步�
 
 [`operator_cases.json`](../eval/operator_cases.json)有**37個預期具備適用證據的正例、4個負例**。正例不代表每題都能達門檻或完整作答；這是依自製文件寫的驗收題，並非獨立測試集或生產準確率。
 
-目前真實服務結果見[`results-operator-live.json`](../eval/results-operator-live.json)：
+下列是原文回答與供應者拆分修改前的歷史真實服務結果，不代表本輪已重跑。見[`results-operator-live.json`](../eval/results-operator-live.json)：
 
 | 固定41題 | answered | reference_only | refused |
 |---|---:|---:|---:|
@@ -93,7 +99,7 @@ supported仍要再次核對完整流程：模型選到章節的全部必要步�
 
 檔案另有`start_repeat`重複題，這次仍是reference_only，**另列，不加進固定41題分母**。不能把42筆紀錄說成42題獨立驗收，也不能把只供參考的結果說成模型全部可答。舊物流問題集`eval/rag_cases.json`屬於另一組驗收，不與這41題混算。
 
-[`results-embedding-representation.json`](../eval/results-embedding-representation.json)用單次20筆真實Embedding，比較四題代表段落的「原文＋aliases／無aliases原文／員工步驟／僅標題章節」。不同題目的較佳表徵不一致；該研究不是全庫召回測試，也沒有證明應全面替換表徵。保留目前表徵及0.75門檻，不為回答率硬改。索引必須保留完整原文與否定條件。
+[`results-embedding-representation.json`](../eval/results-embedding-representation.json)為歷史表徵實驗，用單次20筆真實Embedding比較四題代表段落的「原文＋aliases／無aliases原文／員工步驟／僅標題章節」。不同題目的較佳表徵不一致；該研究不是全庫召回測試，也沒有證明應全面替換表徵。保留目前表徵及0.75門檻，不為回答率硬改。索引必須保留完整原文與否定條件。
 
 ```powershell
 python -m pytest -q
@@ -106,7 +112,7 @@ python scripts/evaluate_operator.py --repeat-first
 
 ## 介面查核位置與網站界線
 
-員工在「操作問答」直接輸入；多包裹以聊天選項補問。文件名稱與版本隨回答顯示，原文可展開；reference_only標成「相關文件」，不冒充已採用的答案引用。
+員工在「操作問答」直接輸入，或按「操作手冊」開啟無AI原文對話框；多包裹以聊天選項補問。文件名稱與版本隨回答顯示，原文可展開；reference_only標成「相關文件」，不冒充已採用的答案引用。
 
 展開回答下的「檢索與耗時」，可看範圍、實際查詢方式、每段Cosine相似度與距離、是否引用、min／anchor及分段耗時。快取命中也會明示，不假裝重新呼叫模型。
 
@@ -115,3 +121,8 @@ python scripts/evaluate_operator.py --repeat-first
 公開展示採整個Streamlit網站經Cloudflare Tunnel連回桌機的架構；Qdrant、Ollama與n8n仍是後端私有服務，金鑰不交給瀏覽器，不另外公開模型或向量API。是否已完成公開URL驗證及持續運作設定，以部署文件與實測為準；不能只因程式碼有串接就稱已上線。
 
 延伸文件：[Qdrant距離設定](https://qdrant.tech/documentation/manage-data/collections/)、[Query points](https://api.qdrant.tech/api-reference/search/query-points/)、[OpenAI Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs)、[Ollama Structured Outputs](https://docs.ollama.com/capabilities/structured-outputs)。本作品的門檻與守門政策不代表上述服務保證的統一標準。
+
+
+## 本輪收尾補充（2026-12-10）
+
+[正式41題重跑](../eval/results-operator-final.json)維持2題answered、35題原文參考、4題拒答，無快取。完整原文、現行版本與分數守門均不等於整題語意正確；固定正確證據診斷仍發現混合未知子題漏答。這是已知限制，不能宣稱所有無證據子題必然被識別。詳見[RAG分層診斷](RAG_DIAGNOSIS.md)及[未通過的候選](RAG_CALIBRATION.md)。
