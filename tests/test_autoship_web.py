@@ -66,9 +66,9 @@ def test_demo_import_preview_has_counts_but_no_orders_or_operation_log():
     db = connect(":memory:")
     rows = sample_orders()
     preview = import_demo_rows(db, rows, commit=False)
-    assert preview["新增"] == 31 and not orders(db) and not activity_log(db)
+    assert preview["新增"] == 121 and not orders(db) and not activity_log(db)
     committed = import_demo_file(db, rows)
-    assert committed == preview and len(orders(db)) == 31
+    assert committed == preview and len(orders(db)) == 121
     db.close()
 
 
@@ -77,7 +77,7 @@ def test_each_source_sync_uses_its_own_demo_tracking_number():
     seed_demo(db)
     for source in SOURCES:
         sync_demo(db, source=source)
-    changed = [r for r in list_demo_orders(db) if r["order_id"] in ["DEMO-001", "DEMO-011", "DEMO-021"]]
+    changed = [r for r in list_demo_orders(db) if r["order_id"] in ["DEMO-001", "DEMO-041", "DEMO-081"]]
     assert len({r["tracking_number"] for r in changed}) == 3
     db.close()
 
@@ -87,9 +87,9 @@ def test_manual_csv_import_has_a_saved_report_and_log_even_when_repeated():
     rows = sample_orders()
     import_demo_file(db, rows)
     assert activity_log(db)[0]["kind"] == "匯入模擬CSV"
-    assert len(activity_log(db)[0]["summary"]["report_rows"]) == 31
+    assert len(activity_log(db)[0]["summary"]["report_rows"]) == 121
     assert import_demo_file(db, rows)["新增"] == 0
-    assert len(list_demo_orders(db)) == 31 and len(activity_log(db)) == 2
+    assert len(list_demo_orders(db)) == 121 and len(activity_log(db)) == 2
     db.close()
 
 
@@ -105,7 +105,7 @@ def test_check_and_document_retry_do_not_ship_or_rewrite_source():
     assert activity_log(db)[0]["summary"]["new_documents"] == 1
     documents_demo(db, SOURCES[0])
     assert activity_log(db)[0]["summary"]["new_documents"] == 0
-    assert activity_log(db)[0]["summary"]["available_documents"] == 3
+    assert activity_log(db)[0]["summary"]["available_documents"] == 12
     assert orders(db) == before
     assert db.execute("SELECT COUNT(*) FROM demo_documents").fetchone()[0] == 1
     rows = list_demo_orders(db)
@@ -140,7 +140,8 @@ def test_single_source_picker_clears_selection_and_keeps_documents_in_scope():
     app.selectbox(key="operator_shop").set_value(SOURCES[2]).run()
     assert not app.exception and not app.session_state["selected_packages"]
     details = next(s for s in app.selectbox if s.label == "查看訂單包裹")
-    assert all("DEMO-02" in value or "DEMO-030" in value for value in details.options)
+    momo_ids = {r["order_id"] for r in list_demo_orders(db) if r["shop"] == "Momo"}
+    assert len(details.options) == 40 and all(value.split(" / ")[0] in momo_ids for value in details.options)
     next(b for b in app.sidebar.button if b.label == "作業中心").click().run()
     assert not app.exception
     assert any(b.label == "下載本次作業報表" for b in app.get("download_button"))

@@ -12,8 +12,8 @@
 |---|---|---|
 | [CSV匯入錯誤與欄位修正](../sops/operator-csv-errors.md) | 1.1 | 2章／4段 |
 | [模擬CSV欄位與匯入](../sops/operator-csv.md) | 1.1 | 1章／2段 |
-| [重複訂單與一單多包裹辨識](../sops/operator-duplicates-packages.md) | 1.0 | 2章／4段 |
-| [模擬同步的新增更新略過如何核對](../sops/operator-sync-reconcile.md) | 1.0 | 2章／4段 |
+| [重複訂單與一單多包裹辨識](../sops/operator-duplicates-packages.md) | 1.1 | 2章／4段 |
+| [模擬同步的新增更新略過如何核對](../sops/operator-sync-reconcile.md) | 1.1 | 2章／4段 |
 | [找不到最新訂單：新增範例與模擬同步](../sops/operator-sync.md) | 1.1 | 2章／4段 |
 
 ## 問答與服務
@@ -50,8 +50,8 @@
 
 | 文件 | 版本 | 章節／段落 |
 |---|---|---|
-| [展示版的用途與資料界線](../sops/operator-demo-scope.md) | 1.1 | 1章／2段 |
-| [第一次操作與示範順序](../sops/operator-quickstart.md) | 1.0 | 2章／4段 |
+| [展示版的用途與資料界線](../sops/operator-demo-scope.md) | 1.2 | 1章／2段 |
+| [第一次操作與示範順序](../sops/operator-quickstart.md) | 1.1 | 2章／4段 |
 | [工作來源切換與統計範圍](../sops/operator-source-isolation.md) | 1.1 | 2章／4段 |
 
 ## 篩選與出貨

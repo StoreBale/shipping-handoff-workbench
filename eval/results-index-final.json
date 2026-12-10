@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-10T13:12:29.157918+08:00",
+  "checked_at": "2026-12-10T15:33:29.891726+08:00",
   "collection": "shipping_2688a3848238",
   "documents": 32,
   "points": 104,
@@ -19,5 +19,7 @@
     "快速開始": 10,
     "寄件單與文件": 10
   },
-  "critical_restrictions_required_in_same_workflow": true
+  "critical_restrictions_required_in_same_workflow": true,
+  "sample_orders": 120,
+  "sample_packages": 121
 }

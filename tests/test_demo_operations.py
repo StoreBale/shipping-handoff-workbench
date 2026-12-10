@@ -47,14 +47,15 @@ def same_shop_batch(demo, db, size=2):
 def test_one_click_seed_is_complete_and_idempotent(demo, db):
     counts = demo.seed_demo(db, AT)
     rows = demo.list_demo_orders(db)
-    assert counts['新增'] == 31
-    assert len(rows) == 31 and len({key(row) for row in rows}) == 31
-    assert len({(row['platform'], row['shop'], row['order_id']) for row in rows}) == 30
+    assert counts['新增'] == 121
+    assert len(rows) == 121 and len({key(row) for row in rows}) == 121
+    assert len({(row['platform'], row['shop'], row['order_id']) for row in rows}) == 120
+    assert all(len({r['order_id'] for r in rows if (r['platform'], r['shop']) == source}) == 40 for source in demo.SOURCES)
     assert all(row['order_id'].startswith('DEMO-') for row in rows)
     assert all(row['item_summary'] and row['quantity'] > 0 and row['amount'] >= 0 for row in rows)
     assert all(isinstance(row['label_available'], bool) and row['workflow_label'] for row in rows)
     again = demo.seed_demo(db, AT)
-    assert again['新增'] == 0 and len(demo.list_demo_orders(db)) == 31
+    assert again['新增'] == 0 and len(demo.list_demo_orders(db)) == 121
 
 
 def test_seed_keeps_existing_notes_and_arrangement(demo, db):

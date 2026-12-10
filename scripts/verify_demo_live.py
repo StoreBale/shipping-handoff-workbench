@@ -20,12 +20,12 @@ def main():
         assert empty["package_count"] == empty["order_count"] == 0
         seed_demo(db)
         initial = send_report(report_payload(db))
-        assert (initial["order_count"], initial["package_count"], len(initial["groups"])) == (30, 31, 3)
+        assert (initial["order_count"], initial["package_count"], len(initial["groups"])) == (120, 121, 3)
         row = next(r for r in list_demo_orders(db) if r["workflow_state"] == "READY_TO_SHIP")
         arrange_demo(db, [key_of(row)])
         sync_demo(db)
         changed = send_report(report_payload(db))
-        assert (changed["order_count"], changed["package_count"]) == (31, 32)
+        assert (changed["order_count"], changed["package_count"]) == (121, 122)
         assert changed["activity"] == {"sync_runs": 1, "arranged_packages": 1}
         payload = report_payload(db)
         bad_auth = requests.post(report_url(), json=payload, headers={"X-Workbench-Key": "invalid-demo-test"}, timeout=20)

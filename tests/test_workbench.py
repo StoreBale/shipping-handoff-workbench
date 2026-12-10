@@ -150,18 +150,18 @@ def test_streamlit_seed_sync_and_daily_report():
     assert next(b for b in app.button if b.label == "模擬同步").disabled
     next(b for b in app.button if b.label == "新增範例資料").click().run()
     assert not app.exception
-    assert int(app.metric[0].value) == 30
+    assert int(app.metric[0].value) == 120
     next(b for b in app.button if b.label == "新增範例資料").click().run()
-    assert int(app.metric[0].value) == 30
+    assert int(app.metric[0].value) == 120
     connection = connect(app.session_state['database'])
-    assert len(orders(connection)) == 31
+    assert len(orders(connection)) == 121
     connection.close()
     next(b for b in app.button if b.label == "模擬同步").click().run()
-    assert int(app.metric[0].value) == 31
+    assert int(app.metric[0].value) == 121
     next(b for b in app.sidebar.button if b.label == "作業日報").click().run()
     next(b for b in app.button if b.label == "產生作業日報").click().run()
     assert not app.exception
-    assert [metric.value for metric in app.metric] == ['31', '32', '1', '0']
+    assert [metric.value for metric in app.metric] == ['121', '122', '1', '0']
 
 
 def test_equal_timestamp_conflict(db):

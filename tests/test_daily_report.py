@@ -33,10 +33,10 @@ def isolated_report_service(monkeypatch):
 def test_daily_snapshot_counts_orders_and_packages_separately(db):
     payload = report_payload(db)
     report = local_report(payload)
-    assert report['order_count'] == 30 and report['package_count'] == 31
+    assert report['order_count'] == 120 and report['package_count'] == 121
     assert len(report['groups']) == 3
-    assert sum(group['package_count'] for group in report['groups']) == 31
-    assert sum(group['order_count'] for group in report['groups']) == 30
+    assert sum(group['package_count'] for group in report['groups']) == 121
+    assert sum(group['order_count'] for group in report['groups']) == 120
     assert report['activity'] == {'sync_runs': 0, 'arranged_packages': 0}
     assert sum(group['states']['PROCESSED'] for group in report['groups']) > 0
     assert payload['report_date'] == now().date().isoformat()
@@ -69,7 +69,7 @@ def test_report_http_uses_header_auth_and_only_mock_payload(db):
     with patch('app.api.requests.request') as http:
         http.return_value.json.return_value = response
         result = send_report(payload)
-    assert result['package_count'] == 31
+    assert result['package_count'] == 121
     assert http.call_args.args == ('POST', 'http://127.0.0.1:5678/webhook/test-demo-report')
     assert http.call_args.kwargs['headers']['X-Workbench-Key'] == 'demo-test-header-token'
     assert http.call_args.kwargs['json']['simulated'] is True
@@ -139,7 +139,7 @@ def test_actual_n8n_code_matches_python_report(db):
     actual = run_daily_code(payload)
     expected = local_report(payload)
     assert actual['status'] == 200
-    assert actual['order_count'] == 30 and actual['package_count'] == 31
+    assert actual['order_count'] == 120 and actual['package_count'] == 121
     assert sorted(actual['groups'], key=lambda group: group['shop']) == expected['groups']
     assert actual['activity'] == expected['activity']
     assert actual['orders'] == payload['orders']

@@ -1,10 +1,10 @@
 {
-  "checked_at": "2026-12-10T13:16:16.258708+08:00",
+  "checked_at": "2026-12-10T15:36:03.813947+08:00",
   "url": "https://maiden-youth-veterans-eclipse.trycloudflare.com",
   "real_n8n_report_verified": true,
   "n8n_counts": {
-    "orders": 30,
-    "packages": 31,
+    "orders": 120,
+    "packages": 121,
     "sync_runs": 0,
     "arranged_packages": 0
   },

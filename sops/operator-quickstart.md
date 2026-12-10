@@ -1,8 +1,8 @@
 ---
-{"document_id":"operator_quickstart","title":"第一次操作與示範順序","version":"1.0","category":"快速開始","shop":"*","logistics":"*","mode":"*","order_status":"*","status":"published","effective_from":"2026-12-10T00:00:00+08:00","effective_to":null,"aliases":["第一次用要先按哪個","面試要怎麼展示這個工具","重新開網站資料不見了"]}
+{"document_id":"operator_quickstart","title":"第一次操作與示範順序","version":"1.1","category":"快速開始","shop":"*","logistics":"*","mode":"*","order_status":"*","status":"published","effective_from":"2026-12-10T00:00:00+08:00","effective_to":null,"aliases":["第一次用要先按哪個","面試要怎麼展示這個工具","重新開網站資料不見了"]}
 ---
 ## 從範例開始
-1. 開啟網站後在「訂單作業」按「新增範例資料」，產生蝦皮一店、蝦皮二店與Momo共30張訂單、31個包裹。這是載入全部來源的示範按鈕；不需登入平台、不取得買家資料，也不會出貨。
+1. 開啟網站後在「訂單作業」按「新增範例資料」，產生蝦皮一店、蝦皮二店與Momo共120張訂單、121個包裹。這是載入全部來源的示範按鈕；不需登入平台、不取得買家資料，也不會出貨。
 2. 在「工作來源」直接選一個入口，不再往下分店鋪。先看待安排包裹，試著搜尋DEMO-002並確認P1、P2分列；每列代表包裹，不應把兩列當重複訂單刪掉。
 
 ## 展示與重新開始

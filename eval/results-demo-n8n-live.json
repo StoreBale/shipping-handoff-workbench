@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-10T13:11:15.334310+08:00",
+  "checked_at": "2026-12-10T15:32:07.455537+08:00",
   "service": "real local n8n daily-report workflow",
   "zero_packages": 0,
-  "initial_orders": 30,
-  "initial_packages": 31,
-  "changed_orders": 31,
-  "changed_packages": 32,
+  "initial_orders": 120,
+  "initial_packages": 121,
+  "changed_orders": 121,
+  "changed_packages": 122,
   "activity": {
     "sync_runs": 1,
     "arranged_packages": 1

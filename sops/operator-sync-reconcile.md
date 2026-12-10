@@ -1,9 +1,9 @@
 ---
-{"document_id":"operator_sync_reconcile","title":"模擬同步的新增更新略過如何核對","version":"1.0","category":"同步與匯入","shop":"*","logistics":"*","mode":"*","order_status":"*","status":"published","effective_from":"2026-12-10T00:00:00+08:00","effective_to":null,"aliases":["同步為何有略過","Momo同步會動到蝦皮嗎","同步多了一張是哪張"]}
+{"document_id":"operator_sync_reconcile","title":"模擬同步的新增更新略過如何核對","version":"1.1","category":"同步與匯入","shop":"*","logistics":"*","mode":"*","order_status":"*","status":"published","effective_from":"2026-12-10T00:00:00+08:00","effective_to":null,"aliases":["同步為何有略過","Momo同步會動到蝦皮嗎","同步多了一張是哪張"]}
 ---
 ## 核對目前來源同步
 1. 先選工作來源，再按「模擬同步」。第一次在該來源同步，預期新增1、更新1、略過2；重複同步不再新增相同包裹，較舊與相同來源時間都不能覆蓋現有內容。其他工作來源的訂單不隨此次同步改變。
-2. 蝦皮一店新增DEMO-031並更新DEMO-001；蝦皮二店新增DEMO-032並更新DEMO-011；Momo新增DEMO-033並更新DEMO-021。這是固定模擬情境，不是平台真實拉單或目前平台交易數。
+2. 蝦皮一店新增DEMO-121並更新DEMO-001；蝦皮二店新增DEMO-122並更新DEMO-041；Momo新增DEMO-123並更新DEMO-081。這是固定模擬情境，不是平台真實拉單或目前平台交易數。
 
 ## 更新後為何沒有重新出貨
 1. 來源狀態與本機安排是分開保存的資料。同步採用較新的來源快照，但保留先前安排與作業紀錄，不會因狀態改動自動再執行一次安排，也不把PROCESSED當成物流收件。

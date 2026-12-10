@@ -32,7 +32,7 @@ def operator_page(db, settings):
         sync.button("模擬同步", disabled=True, width="stretch")
         with st.container(border=True):
             st.subheader("從一組訂單開始")
-            st.write("按右上方「新增範例資料」，載入蝦皮一店、蝦皮二店與 Momo，共 30 張訂單、31 個包裹。")
+            st.write("按右上方「新增範例資料」，載入蝦皮一店、蝦皮二店與 Momo，各 40 張訂單，共 120 張訂單、121 個包裹。")
             st.caption("你可以篩選、勾選並模擬安排，再下載示範寄件單、詢問操作方式及產生日報。")
             st.download_button("下載模擬資料 CSV", csv_bytes(sample_orders()), "demo-orders.csv", "text/csv")
         return

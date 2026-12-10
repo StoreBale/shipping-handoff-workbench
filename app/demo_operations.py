@@ -12,6 +12,7 @@ STATES = {"READY_TO_SHIP": "待安排", "PROCESSED": "已安排", "SHIPPED": "�
 EXTRA = ["workflow_state", "item_summary", "quantity", "amount", "tracking_number"]
 SOURCES = [("蝦皮", "蝦皮一店"), ("蝦皮", "蝦皮二店"), ("Momo", "Momo")]
 SHOPS = [shop for platform, shop in SOURCES]
+ORDERS_PER_SOURCE = 40
 
 
 def key_of(row):
@@ -19,15 +20,16 @@ def key_of(row):
 
 
 def sample_orders(at=None, updated=False, source=None):
-    """30 張自製訂單／31 個包裹；多數為正常可操作訂單。"""
+    """三來源各40張自製訂單，共120單121包；DEMO-002保留分包情境。"""
     at = at or now()
     carriers = ["7-11", "全家", "新竹物流", "萊爾富", "蝦皮店到店", "蝦皮店到家", "隔日到貨"]
     products = ["素色上衣 M", "帆布提袋", "基本款襯衫 L", "棉質短襪 3 入", "輕量外套 M"]
     states = ["READY_TO_SHIP"] * 5 + ["PROCESSED", "SHIPPED", "COMPLETED", "UNPAID", "CANCELLED"]
     result = []
     for shop_index, (platform, shop) in enumerate(SOURCES):
-        for i, state in enumerate(states):
-            number = shop_index * 10 + i + 1
+        for i in range(ORDERS_PER_SOURCE):
+            state = states[i % len(states)]
+            number = shop_index * ORDERS_PER_SOURCE + i + 1
             carrier = carriers[(i + shop_index) % len(carriers)] if platform == "蝦皮" else ["新竹物流", "隔日到貨"][i % 2]
             row = dict.fromkeys(FIELDS, "")
             row.update(platform=platform, shop=shop, order_id=f"DEMO-{number:03}", package_id="P1", logistics=carrier,
@@ -49,11 +51,11 @@ def sample_orders(at=None, updated=False, source=None):
     result.append(dict(result[1], package_id="P2", item_summary="旅行收納袋", quantity=1, amount=199))
     if updated:
         source_index = SOURCES.index(source) if source is not None else 0
-        base = source_index * 10
+        base = source_index * ORDERS_PER_SOURCE
         changed = dict(result[base], workflow_state="PROCESSED", source_status="已安排出貨",
                        arranged_at=(at - timedelta(minutes=1)).isoformat(), tracking_number=f"DEMO-TK-{base + 1:04}",
                        source_updated_at=(at - timedelta(minutes=1)).isoformat())
-        fresh = dict(result[base + 2], order_id=f"DEMO-{31 + source_index:03}", source_updated_at=(at - timedelta(minutes=1)).isoformat())
+        fresh = dict(result[base + 2], order_id=f"DEMO-{len(SOURCES) * ORDERS_PER_SOURCE + 1 + source_index:03}", source_updated_at=(at - timedelta(minutes=1)).isoformat())
         return [changed, fresh, result[base + 3], dict(result[base + 3])]
     return result
 
