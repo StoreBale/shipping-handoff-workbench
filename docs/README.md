@@ -1,53 +1,47 @@
 # 文件索引
 
-日常使用直接開已部署網站。維護者從本頁找到要改的功能或技術；每份文件列出程式位置、規則、修改方式與驗證。
+這是auto ship的網頁模擬版。先從用途找文件，再看對應程式；不必一次讀完所有技術說明。
 
-本版產品範圍與原程式對照：[auto ship網頁版](AUTOSHIP_WEB.md)。作業中心的每次報表／LOG與n8n作業日報分開使用。
+## 建議閱讀順序
 
-- 面試閱讀：[一頁成果與限制](PROJECT_BRIEF.md) → [三分鐘講稿](INTERVIEW.md) → [實測結果](TEST_RESULTS.md)／[面試官考核](INTERVIEWER_REVIEW.md)。
-- 維護閱讀：[整體架構](ARCHITECTURE.md) → 下方對應功能 → 對應技術與測試。
+- 第一次使用：[專案首頁](../README.md) → 下方頁面導覽。
+- 準備面試：[一頁作品與限制](PROJECT_BRIEF.md) → [三分鐘講稿](INTERVIEW.md) → [測試結果](TEST_RESULTS.md)。
+- 修改程式：[架構分類](ARCHITECTURE.md) → 對應功能文件 → 對應技術文件。
+- 架設主機：[部署](DEPLOYMENT.md) → [Docker](technology/DOCKER.md) → [私有設定](technology/CONFIGURATION.md)。
 
-## 功能
+## 頁面與功能
 
-| 功能 | 文件 |
+| 要做什麼 | 頁面與文件 |
 |---|---|
-| 範例資料、搜尋篩選、分頁勾選 | [訂單工作台](features/ORDERS.md) |
-| CSV預覽、重複匯入、來源時間、補抓 | [匯入與同步](features/IMPORT_SYNC.md) |
-| 核對視窗、同店批次、避免重送 | [模擬安排](features/ARRANGEMENT.md) |
-| DEMO HTML、下載與列印 | [示範文件](features/DOCUMENTS.md) |
-| 出貨檢查、補文件、每次作業報表與LOG | [作業中心對照](AUTOSHIP_WEB.md) |
-| 聊天補問、SQLite事實、SOP回答 | [員工問答](features/CHAT.md) |
-| 本機／n8n日報、件數與CSV | [作業日報](features/DAILY_REPORT.md) |
-| 模式切換、實際服務檢查 | [系統設定](features/SETTINGS_HEALTH.md) |
-| 物流、期限、收件證據與衝突 | [訂單事實檢查](features/ORDER_FACTS.md) |
+| 新增範例、選來源、搜尋與跨頁勾選 | 訂單作業：[工作台](features/ORDERS.md) |
+| 模擬同步、CSV匯入、重複與舊資料處理 | 訂單作業：[匯入同步](features/IMPORT_SYNC.md) |
+| 核對包裹後模擬安排，避免重送 | 訂單作業：[安排規則](features/ARRANGEMENT.md) |
+| 下載DEMO HTML，了解補抓不會重送 | 訂單作業：[示範文件](features/DOCUMENTS.md) |
+| 查某次操作結果、下載CSV或JSON LOG | 作業中心：[報表與LOG](features/JOBS.md) |
+| 聊天查用法、查單號，或開分類操作手冊 | 操作問答：[聊天](features/CHAT.md)、[知識目錄](KNOWLEDGE.md) |
+| 看各來源快照及今日作業量 | 作業日報：[日報](features/DAILY_REPORT.md) |
+| 切換本機／真實服務並檢查連線 | 系統設定：[模式與健康檢查](features/SETTINGS_HEALTH.md) |
+| 理解狀態、時間與實際交寄證據的區別 | [SQLite訂單事實](features/ORDER_FACTS.md) |
 
-## 技術
+作業中心是「某一次操作的紀錄」；作業日報是「目前與今日的彙總」。n8n只驗證、分組並回傳日報，不負責拉單、出貨、通知或已啟用排程。
 
-| 技術 | 文件 |
+## 技術分類
+
+| 分類 | 文件 |
 |---|---|
-| Python分類與套件環境 | [Python](technology/PYTHON.md) |
-| Streamlit導航、session、dialog | [Streamlit](technology/STREAMLIT.md) |
-| SQLite資料表與交易 | [SQLite](technology/SQLITE.md) |
-| HTTP、模擬API與錯誤 | [API](technology/API.md) |
-| Markdown、版本、段落、別名 | [SOP管理](technology/SOP.md) |
-| 真實向量API與模型識別 | [Embedding](technology/EMBEDDING.md) |
-| 向量庫、UUID與重建索引 | [Qdrant](technology/QDRANT.md) |
-| AI證據選擇與完整原文 | [模型回答](technology/LLM.md) |
-| TTL、失效條件與分段耗時 | [快取與計時](technology/CACHE_TIMING.md) |
-| Webhook、Header Auth與流程維護 | [n8n](technology/N8N.md) |
-| 三組容器、更新、資料備份 | [Docker](technology/DOCKER.md) |
-| 臨時與固定網址、桌機主機 | [Cloudflare](technology/CLOUDFLARE.md) |
-| 設定檔與Secrets位置 | [設定管理](technology/CONFIGURATION.md) |
-| GitHub main與自動測試 | [GitHub及CI](technology/GITHUB_CI.md) |
-| Cosine門檻與拒答規則 | [RAG規則](RAG_RULES.md) |
-| 評估指標、題集與實際結果 | [RAG評估](RAG_EVALUATION.md) |
-| 六類操作原文與內容目錄 | [知識內容](KNOWLEDGE.md) |
-| R／A／G故障定位與是否換模型 | [RAG診斷](RAG_DIAGNOSIS.md) |
+| Python、畫面與資料庫 | [Python](technology/PYTHON.md)、[Streamlit](technology/STREAMLIT.md)、[SQLite](technology/SQLITE.md) |
+| HTTP與模擬來源 | [API](technology/API.md) |
+| 操作知識與索引 | [SOP](technology/SOP.md)、[Embedding](technology/EMBEDDING.md)、[Qdrant](technology/QDRANT.md) |
+| 模型證據選擇與效能 | [LLM](technology/LLM.md)、[快取與計時](technology/CACHE_TIMING.md) |
+| 門檻、拒答、衝突與品質 | [RAG規則](RAG_RULES.md)、[RAG評估](RAG_EVALUATION.md) |
+| 日報工作流 | [n8n](technology/N8N.md) |
+| 網站主機、憑證與更新 | [Docker](technology/DOCKER.md)、[Cloudflare](technology/CLOUDFLARE.md)、[設定](technology/CONFIGURATION.md)、[GitHub及CI](technology/GITHUB_CI.md) |
 
-## 整體與交付
+## 驗證
 
-- [架構導讀](ARCHITECTURE.md)、[網站部署](DEPLOYMENT.md)。
-- [測試結果](TEST_RESULTS.md)、[介面審查](UI_REVIEW.md)、[三分鐘講稿](INTERVIEW.md)。
-- [清理範圍](CLEANUP.md)：哪些舊檔已刪、哪些現行依賴保留。
+[測試結果](TEST_RESULTS.md)記錄無金鑰測試、真實服務及瀏覽器驗收的範圍；[介面審查](UI_REVIEW.md)記錄可讀性與介紹限制。模型只選證據，完整原文、相關文件命中及成功作答要分開判讀。
 
-修改功能後先跑對應測試，再跑完整pytest。程式更新需重建網站容器；SOP內容更新另需重新索引，不能只推送GitHub就認為已更新桌機網站。
+修改後跑對應測試，再跑完整pytest。程式更新需重建網站容器；SOP更新另須重建向量索引。推送GitHub不等於已更新桌機網站。
+
+
+[整體監督審核](REVIEW.md)集中記錄本輪發現、修正與尚未完成事項，不另保留重複的歷輪審查檔。

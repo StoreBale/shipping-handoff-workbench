@@ -20,3 +20,12 @@
 `python -m pytest -q tests/test_demo_operations.py`
 
 安排後下載兩次，確認資料庫作業數不增加；取消後不能下載；用瀏覽器開HTML列印。現行功能不是PDF產生器。
+
+
+## 補抓與資料表
+
+點「補抓示範寄件單」呼叫documents_demo，為已安排／運送中／已完成但缺識別的包裹寫入demo_documents；order_pk唯一，重複補抓不多建。來源payload與安排事實不修改；未安排及已取消不補。
+
+list_demo_orders綜合來源追蹤碼、本機安排及補抓資料決定label_available。原始來源已取消時有效狀態優先取消，既有文件也停用；新CSV若取消與workflow_state矛盾，匯入拒絕。demo_label只產生目前有效的DEMO HTML，不是官方PDF。
+
+補抓的LOG分開記錄new_documents（本次新增份數）及available_documents（目前可下載份數）。不是「可下載5份」就代表本次新增5份。另見[作業中心](JOBS.md)。

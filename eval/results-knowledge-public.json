@@ -17,5 +17,9 @@
   "passed": true,
   "critical_checked_at": "2026-12-10T12:52:33.908250+08:00",
   "critical_workflow_version": "1.1",
-  "document_retry_and_no_handoff_restriction_visible_together": true
+  "document_retry_and_no_handoff_restriction_visible_together": true,
+  "chat_checked_at": "2026-12-10T12:56:54.578497+08:00",
+  "employee_chat_query": "補抓文件後可以交寄嗎？",
+  "employee_chat_has_required_no_handoff_restriction": true,
+  "employee_chat_original_reply": "support_agent\n\n先到訂單與文件確認正確來源及包裹。已安排、運送中或已完成但缺文件識別時，可按「補抓示範寄件單」建立本機DEMO文件資料；不要為了拿文件再次出貨。\n\n補抓紀錄可在作業中心查看，重複補抓不多建同包文件。它不改來源狀態、不清安排紀錄、不新增物流交接；本版沒有呼叫平台PDF API。\n\n最新來源為已取消時停用文件下載，補抓也不重新開放。之前下載到電腦的檔案不會自動刪掉，但不可據此認為包裹仍可出貨；應以最新狀態為準。\n\n本網站文件為HTML且醒目標示DEMO、非官方，沒有真實收件資料與正式條碼，不可實際交寄。可用瀏覽器開啟或列印供展示，不能把列印成功當成物流已收件。\n\n依據：補抓文件與已取消包裹處理 v1.1\n\nkeyboard_arrow_right\n\n查看引用原文\n\nkeyboard_arrow_right\n\n檢索與耗時"
 }

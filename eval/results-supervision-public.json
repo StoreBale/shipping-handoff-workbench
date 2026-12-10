@@ -1,0 +1,16 @@
+{
+  "checked_at": "2026-12-10T13:16:16.258708+08:00",
+  "url": "https://maiden-youth-veterans-eclipse.trycloudflare.com",
+  "real_n8n_report_verified": true,
+  "n8n_counts": {
+    "orders": 30,
+    "packages": 31,
+    "sync_runs": 0,
+    "arranged_packages": 0
+  },
+  "multi_source_operator_question_not_forced_to_choose_one": true,
+  "chat_mode": "local reference; not a model answer",
+  "manual_log_version": "1.1",
+  "new_and_available_document_counts_explained": true,
+  "passed": true
+}

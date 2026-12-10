@@ -6,6 +6,8 @@ import pytest
 from app.chat import ask_employee
 from app.config import load_settings
 from app.common import dt
+from app.order_import import import_rows
+from app.demo_operations import demo_label
 from app.database import connect, orders
 from app.demo_operations import (SOURCES, activity_log, arrange_demo, check_demo, documents_demo,
     import_demo_rows, import_demo_file, key_of, list_demo_orders, sample_orders, seed_demo, sync_demo)
@@ -24,12 +26,49 @@ def test_source_sync_cannot_change_another_source():
     db.close()
 
 
-@pytest.mark.parametrize("question", ["出貨檢查會真的出貨嗎？", "LOG在哪裡看？"])
+@pytest.mark.parametrize("question", ["出貨檢查會真的出貨嗎？", "LOG在哪裡看？", "補抓文件後可以交寄嗎？",
+                                     "Momo是不是另外一個館？", "蝦皮一店二店怎麼切換？",
+                                     "蝦皮一店和蝦皮二店怎麼切換？", "Momo和蝦皮一店切換來源，勾選會保留嗎？",
+                                     "新竹物流和7-11的篩選怎麼切換？"])
 def test_new_operation_questions_use_operator_sop_without_logistics_clarification(question):
     db = connect(":memory:")
     seed_demo(db)
     message, _ = ask_employee(db, question, load_settings(), online=False)
     assert message["result"]["knowledge_scope"] == "operator"
+    db.close()
+
+
+@pytest.mark.parametrize("state,source_status", [("READY_TO_SHIP", "已取消"), ("CANCELLED", "待安排出貨")])
+def test_import_rejects_contradictory_cancelled_state_without_writing(state, source_status):
+    db = connect(":memory:")
+    row = dict(sample_orders()[0], workflow_state=state, source_status=source_status)
+    with pytest.raises(ValueError, match="取消狀態"):
+        import_demo_rows(db, [row])
+    assert not orders(db) and not activity_log(db)
+    db.close()
+
+
+def test_preexisting_source_cancellation_blocks_arrangement_and_document():
+    db = connect(":memory:")
+    row = dict(sample_orders()[0], source_status="已取消")
+    # 模擬舊資料繞過模擬CSV驗證，核心有效狀態仍須把取消優先處理。
+    import_rows(db, [row], commit=True, extra_fields=["workflow_state", "item_summary", "quantity", "amount", "tracking_number"])
+    current = list_demo_orders(db)[0]
+    assert current["workflow_state"] == "CANCELLED" and not current["label_available"]
+    with pytest.raises(ValueError):
+        arrange_demo(db, [key_of(current)])
+    with pytest.raises(ValueError):
+        demo_label(db, key_of(current))
+    db.close()
+
+
+def test_demo_import_preview_has_counts_but_no_orders_or_operation_log():
+    db = connect(":memory:")
+    rows = sample_orders()
+    preview = import_demo_rows(db, rows, commit=False)
+    assert preview["新增"] == 31 and not orders(db) and not activity_log(db)
+    committed = import_demo_file(db, rows)
+    assert committed == preview and len(orders(db)) == 31
     db.close()
 
 
@@ -63,7 +102,10 @@ def test_check_and_document_retry_do_not_ship_or_rewrite_source():
     check_demo(db, SOURCES[0])
     assert orders(db) == before and db.execute("SELECT COUNT(*) FROM demo_arrangements").fetchone()[0] == 0
     documents_demo(db, SOURCES[0])
+    assert activity_log(db)[0]["summary"]["new_documents"] == 1
     documents_demo(db, SOURCES[0])
+    assert activity_log(db)[0]["summary"]["new_documents"] == 0
+    assert activity_log(db)[0]["summary"]["available_documents"] == 3
     assert orders(db) == before
     assert db.execute("SELECT COUNT(*) FROM demo_documents").fetchone()[0] == 1
     rows = list_demo_orders(db)

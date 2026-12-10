@@ -30,6 +30,9 @@ def check(base_url="http://127.0.0.1:18501"):
                 page.get_by_test_id("stSidebar").get_by_role("button", name=label, exact=True).click()
                 heading = page.get_by_role("heading", name=label, exact=True)
                 expect(heading).to_be_visible()
+                if label == "操作問答":
+                    # 長對話會自動定位最新訊息；先回工具列再驗收新操作。
+                    heading.scroll_into_view_if_needed()
                 expect(heading).to_be_in_viewport()
                 page.wait_for_timeout(700)
 
@@ -99,6 +102,15 @@ def check(base_url="http://127.0.0.1:18501"):
             expect(page.get_by_text("範例已就緒：新增 0", exact=False)).to_be_visible()
             metrics([30, 16, 3, 9])
             checks.append("一鍵新增 30 訂單 31 包裹；重複匯入不新增；核對按鈕完整進入初始視野")
+            page.get_by_role("tab", name="範例資料", exact=True).click()
+            page.locator('input[type="file"]').set_input_files("samples/operator-demo.csv")
+            expect(page.get_by_text("匯入預覽，尚未寫入：", exact=False)).to_be_visible()
+            metrics([30, 16, 3, 9])
+            page.get_by_role("button", name="匯入模擬 CSV", exact=True).click()
+            expect(page.get_by_text("匯入完成：", exact=False)).to_be_visible()
+            metrics([30, 16, 3, 9])
+            page.get_by_role("tab", name="訂單與文件", exact=True).click()
+            checks.append("CSV先顯示白名單預覽與計數，確認後才匯入；重複資料不新增包裹")
             go("操作問答")
             expect(send("DEMO-001 現在是什麼狀態？")).to_contain_text("READY_TO_SHIP")
             message_count = page.get_by_test_id("stChatMessage").count()
@@ -135,6 +147,10 @@ def check(base_url="http://127.0.0.1:18501"):
             expect(page.get_by_role("heading", name="操作問答", exact=True)).to_be_visible()
             expect(page.get_by_test_id("stChatMessage")).to_have_count(message_count)
             checks.append("操作手冊不呼叫AI；選單僅現行分頁v1.2／每頁5包，完整條件可讀無水平溢出，關閉返回保留對話")
+            comparison = send("蝦皮一店和蝦皮二店怎麼切換？")
+            expect(comparison).to_contain_text("本機文件")
+            expect(comparison).not_to_contain_text("請先指定")
+            checks.append("多來源操作比較問題直接查SOP，不誤要求先挑單一店鋪")
             go("訂單作業")
             for index in range(2):
                 expect(page.get_by_text(f"第 {index + 1}/2 頁", exact=False)).to_be_visible()

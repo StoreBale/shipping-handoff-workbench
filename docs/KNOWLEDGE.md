@@ -10,8 +10,8 @@
 
 | 文件 | 版本 | 章節／段落 |
 |---|---|---|
-| [CSV匯入錯誤與欄位修正](../sops/operator-csv-errors.md) | 1.0 | 2章／4段 |
-| [模擬CSV欄位與匯入](../sops/operator-csv.md) | 1.0 | 1章／2段 |
+| [CSV匯入錯誤與欄位修正](../sops/operator-csv-errors.md) | 1.1 | 2章／4段 |
+| [模擬CSV欄位與匯入](../sops/operator-csv.md) | 1.1 | 1章／2段 |
 | [重複訂單與一單多包裹辨識](../sops/operator-duplicates-packages.md) | 1.0 | 2章／4段 |
 | [模擬同步的新增更新略過如何核對](../sops/operator-sync-reconcile.md) | 1.0 | 2章／4段 |
 | [找不到最新訂單：新增範例與模擬同步](../sops/operator-sync.md) | 1.1 | 2章／4段 |
@@ -33,7 +33,7 @@
 | [匯出目前來源與日報CSV](../sops/operator-export.md) | 1.2 | 1章／2段 |
 | [作業紀錄的內容與查核順序](../sops/operator-history.md) | 1.1 | 1章／2段 |
 | [出貨檢查、補抓文件與作業中心](../sops/operator-jobs.md) | 1.0 | 2章／4段 |
-| [LOG欄位作業編號與重複紀錄](../sops/operator-log-reading.md) | 1.0 | 2章／4段 |
+| [LOG欄位作業編號與重複紀錄](../sops/operator-log-reading.md) | 1.1 | 2章／4段 |
 | [本機日報與n8n模式零筆逾時](../sops/operator-n8n.md) | 1.1 | 1章／2段 |
 | [待出貨報表作業報表與日報的差別](../sops/operator-report-types.md) | 1.0 | 2章／4段 |
 | [n8n作業日報的用途與產生方式](../sops/operator-report.md) | 1.1 | 2章／4段 |

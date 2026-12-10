@@ -19,6 +19,6 @@
 
 選項文字及顯示改settings_page；新增服務檢查改check_services。金鑰只放後端設定，不新增員工輸入金鑰流程。
 
-`python -m pytest -q tests/test_health.py tests/test_ui_settings.py tests/test_workbench.py`
+`python -m pytest -q tests/test_health.py tests/test_workbench.py`
 
 切換模式後離頁再回來，值應相同；模擬Qdrant中斷／n8n認證失敗，應呈現真實錯誤。

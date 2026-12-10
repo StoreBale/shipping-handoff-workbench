@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T12:52:26.181710+08:00",
+  "generated_at": "2026-12-10T13:12:47.096661+08:00",
   "metric": "Cosine",
   "source_cases": "eval/operator_cases.json",
   "cases": [
@@ -89,10 +89,10 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.0435,
-          "embedding": 0.1138,
-          "qdrant": 0.023,
-          "total": 0.1736
+          "metadata": 0.404,
+          "embedding": 0.3974,
+          "qdrant": 0.3892,
+          "total": 0.8286
         },
         "model_metrics": {},
         "cache_hit": false
@@ -175,10 +175,10 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.0306,
-          "embedding": 0.1007,
-          "qdrant": 0.0229,
-          "total": 0.1489
+          "metadata": 0.1088,
+          "embedding": 0.9409,
+          "qdrant": 0.0756,
+          "total": 1.0989
         },
         "model_metrics": {},
         "cache_hit": false
@@ -218,9 +218,9 @@
           "band": "reference_only"
         },
         {
-          "id": "19e7a52b-f7ce-548d-af06-fa95237600b4",
+          "id": "2c3a2bda-3855-5f5a-8bbc-330a02d17de2",
           "document_id": "operator_log_reading",
-          "version": "1.0",
+          "version": "1.1",
           "section": "重複紀錄與匯入",
           "score": 0.68792117,
           "cosine_distance": 0.31207883000000003,
@@ -270,10 +270,10 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.054,
-          "embedding": 0.1475,
-          "qdrant": 0.0355,
-          "total": 0.221
+          "metadata": 0.0773,
+          "embedding": 0.9818,
+          "qdrant": 0.0539,
+          "total": 1.0944
         },
         "model_metrics": {},
         "cache_hit": false
@@ -365,10 +365,10 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.0351,
-          "embedding": 0.1192,
-          "qdrant": 0.0263,
-          "total": 0.1748
+          "metadata": 0.088,
+          "embedding": 0.276,
+          "qdrant": 0.052,
+          "total": 0.3956
         },
         "model_metrics": {},
         "cache_hit": false
@@ -460,10 +460,10 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.058,
-          "embedding": 0.1329,
-          "qdrant": 0.0495,
-          "total": 0.2131
+          "metadata": 0.1469,
+          "embedding": 0.2838,
+          "qdrant": 0.1272,
+          "total": 0.4871
         },
         "model_metrics": {},
         "cache_hit": false
@@ -555,10 +555,10 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.0338,
-          "embedding": 0.1382,
-          "qdrant": 0.0249,
-          "total": 0.1929
+          "metadata": 0.1093,
+          "embedding": 1.0927,
+          "qdrant": 0.0537,
+          "total": 1.2595
         },
         "model_metrics": {},
         "cache_hit": false
@@ -623,10 +623,10 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.0509,
-          "embedding": 0.125,
-          "qdrant": 0.0418,
-          "total": 0.1974
+          "metadata": 0.0743,
+          "embedding": 0.2557,
+          "qdrant": 0.0434,
+          "total": 0.3728
         },
         "model_metrics": {},
         "cache_hit": false
@@ -718,10 +718,10 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.0838,
-          "embedding": 0.1409,
-          "qdrant": 0.064,
-          "total": 0.2454
+          "metadata": 0.0588,
+          "embedding": 0.7029,
+          "qdrant": 0.0407,
+          "total": 0.8134
         },
         "model_metrics": {},
         "cache_hit": false
@@ -813,10 +813,10 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.0374,
-          "embedding": 0.1498,
-          "qdrant": 0.0273,
-          "total": 0.2081
+          "metadata": 0.0551,
+          "embedding": 0.23,
+          "qdrant": 0.04,
+          "total": 0.3197
         },
         "model_metrics": {},
         "cache_hit": false
@@ -908,10 +908,10 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.0521,
-          "embedding": 0.1475,
-          "qdrant": 0.0247,
-          "total": 0.2216
+          "metadata": 0.0788,
+          "embedding": 0.1965,
+          "qdrant": 0.0684,
+          "total": 0.2999
         },
         "model_metrics": {},
         "cache_hit": false
@@ -1003,10 +1003,10 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.0594,
-          "embedding": 0.1433,
-          "qdrant": 0.0392,
-          "total": 0.2246
+          "metadata": 0.0937,
+          "embedding": 0.2376,
+          "qdrant": 0.083,
+          "total": 0.3579
         },
         "model_metrics": {},
         "cache_hit": false
@@ -1098,10 +1098,10 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.064,
-          "embedding": 0.1406,
-          "qdrant": 0.0533,
-          "total": 0.2272
+          "metadata": 0.0816,
+          "embedding": 0.2371,
+          "qdrant": 0.0454,
+          "total": 0.3532
         },
         "model_metrics": {},
         "cache_hit": false
@@ -1193,10 +1193,10 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.0707,
-          "embedding": 0.1689,
-          "qdrant": 0.0391,
-          "total": 0.2647
+          "metadata": 0.0482,
+          "embedding": 0.1899,
+          "qdrant": 0.0312,
+          "total": 0.2751
         },
         "model_metrics": {},
         "cache_hit": false
@@ -1288,10 +1288,10 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.0611,
-          "embedding": 0.1347,
-          "qdrant": 0.0496,
-          "total": 0.222
+          "metadata": 0.0638,
+          "embedding": 0.1727,
+          "qdrant": 0.0522,
+          "total": 0.2673
         },
         "model_metrics": {},
         "cache_hit": false
@@ -1383,10 +1383,10 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.0472,
-          "embedding": 0.1378,
-          "qdrant": 0.0246,
-          "total": 0.2076
+          "metadata": 0.0649,
+          "embedding": 0.1963,
+          "qdrant": 0.0543,
+          "total": 0.292
         },
         "model_metrics": {},
         "cache_hit": false
@@ -1460,10 +1460,10 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.0336,
-          "embedding": 0.1363,
-          "qdrant": 0.0238,
-          "total": 0.1926
+          "metadata": 0.0455,
+          "embedding": 0.1817,
+          "qdrant": 0.0308,
+          "total": 0.2549
         },
         "model_metrics": {},
         "cache_hit": false
@@ -1555,10 +1555,10 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.0365,
-          "embedding": 0.1228,
-          "qdrant": 0.0274,
-          "total": 0.1803
+          "metadata": 0.0459,
+          "embedding": 0.1681,
+          "qdrant": 0.0309,
+          "total": 0.2425
         },
         "model_metrics": {},
         "cache_hit": false
@@ -1650,10 +1650,10 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.0562,
-          "embedding": 0.1291,
-          "qdrant": 0.047,
-          "total": 0.2102
+          "metadata": 0.054,
+          "embedding": 0.1789,
+          "qdrant": 0.0435,
+          "total": 0.2618
         },
         "model_metrics": {},
         "cache_hit": false
@@ -1760,17 +1760,17 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.0576,
-          "embedding": 0.1456,
-          "qdrant": 0.0485,
-          "model": 5.8468,
-          "total": 6.0746
+          "metadata": 0.0441,
+          "embedding": 0.2095,
+          "qdrant": 0.0322,
+          "model": 8.3099,
+          "total": 8.5966
         },
         "model_metrics": {
-          "total_duration": 5824093132,
-          "load_duration": 2061627,
-          "prompt_eval_duration": 144199000,
-          "eval_duration": 5567304000,
+          "total_duration": 8284849716,
+          "load_duration": 2730476,
+          "prompt_eval_duration": 208641000,
+          "eval_duration": 7840141000,
           "prompt_eval_count": 470,
           "eval_count": 44
         },
@@ -1863,10 +1863,10 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.0363,
-          "embedding": 0.1882,
-          "qdrant": 0.0254,
-          "total": 0.2494
+          "metadata": 0.0599,
+          "embedding": 0.2351,
+          "qdrant": 0.0302,
+          "total": 0.3222
         },
         "model_metrics": {},
         "cache_hit": false
@@ -1973,17 +1973,17 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.0342,
-          "embedding": 0.1694,
-          "qdrant": 0.025,
-          "model": 7.6639,
-          "total": 7.8896
+          "metadata": 0.0814,
+          "embedding": 0.2405,
+          "qdrant": 0.0593,
+          "model": 9.7822,
+          "total": 10.1408
         },
         "model_metrics": {
-          "total_duration": 7647608764,
-          "load_duration": 2193533,
-          "prompt_eval_duration": 141123000,
-          "eval_duration": 7375472000,
+          "total_duration": 9775531456,
+          "load_duration": 2377539,
+          "prompt_eval_duration": 163106000,
+          "eval_duration": 9426478000,
           "prompt_eval_count": 419,
           "eval_count": 44
         },
@@ -2076,10 +2076,10 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.0773,
-          "embedding": 0.4001,
-          "qdrant": 0.0617,
-          "total": 0.5084
+          "metadata": 0.0772,
+          "embedding": 0.2739,
+          "qdrant": 0.0639,
+          "total": 0.3831
         },
         "model_metrics": {},
         "cache_hit": false
@@ -2101,45 +2101,45 @@
       "relevant_document_found": true,
       "hits": [
         {
-          "id": "7d69e857-e9d2-5c21-8426-5ba026a5db5e",
+          "id": "8653b5e5-9b27-5b61-9332-92a580b3db2d",
           "document_id": "operator_csv",
-          "version": "1.0",
+          "version": "1.1",
           "section": "模擬CSV的必要欄位與限制",
           "score": 0.6834678,
           "cosine_distance": 0.31653220000000004,
           "band": "reference_only"
         },
         {
-          "id": "d45f8722-222e-5a8c-9d69-2bdad7f01ccb",
-          "document_id": "operator_csv",
-          "version": "1.0",
-          "section": "模擬CSV的必要欄位與限制",
-          "score": 0.6451235,
-          "cosine_distance": 0.35487650000000004,
-          "band": "reference_only"
-        },
-        {
-          "id": "c5fb70db-41de-5b6f-877e-15bde687aefe",
+          "id": "92901233-6966-5e87-8d36-a44d0e85fa8c",
           "document_id": "operator_csv_errors",
-          "version": "1.0",
+          "version": "1.1",
           "section": "編碼與必要識別",
           "score": 0.6434822,
           "cosine_distance": 0.3565178,
           "band": "reference_only"
         },
         {
-          "id": "96d4d2ce-a905-5423-8d64-afcca79a3710",
-          "document_id": "operator_csv_errors",
-          "version": "1.0",
-          "section": "編碼與必要識別",
-          "score": 0.6228411,
-          "cosine_distance": 0.37715889999999996,
+          "id": "e04cee68-f311-5e4c-93dd-030e25be804a",
+          "document_id": "operator_csv",
+          "version": "1.1",
+          "section": "模擬CSV的必要欄位與限制",
+          "score": 0.6390047,
+          "cosine_distance": 0.3609953,
           "band": "reference_only"
         },
         {
-          "id": "aab61e45-1014-5126-9f20-b3c3cef926fb",
+          "id": "dd59a965-1164-559b-abc8-6069b1ca8dea",
+          "document_id": "operator_csv_errors",
+          "version": "1.1",
+          "section": "編碼與必要識別",
+          "score": 0.6345,
+          "cosine_distance": 0.36550000000000005,
+          "band": "reference_only"
+        },
+        {
+          "id": "e5715ef8-2771-5efe-9faf-7cf207e6edcc",
           "document_id": "operator_log_reading",
-          "version": "1.0",
+          "version": "1.1",
           "section": "重複紀錄與匯入",
           "score": 0.58493817,
           "cosine_distance": 0.41506182999999996,
@@ -2171,10 +2171,10 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.0609,
-          "embedding": 0.2528,
-          "qdrant": 0.0505,
-          "total": 0.3394
+          "metadata": 0.0782,
+          "embedding": 0.214,
+          "qdrant": 0.0471,
+          "total": 0.3266
         },
         "model_metrics": {},
         "cache_hit": false
@@ -2196,21 +2196,21 @@
       "relevant_document_found": true,
       "hits": [
         {
-          "id": "4258d6b8-aa7c-54b8-80a2-f82c0dd22436",
+          "id": "fd62b748-6abe-536d-8867-c739ea9c8675",
           "document_id": "operator_csv_errors",
-          "version": "1.0",
+          "version": "1.1",
           "section": "數量金額與時間",
           "score": 0.6525357,
           "cosine_distance": 0.34746429999999995,
           "band": "reference_only"
         },
         {
-          "id": "d45f8722-222e-5a8c-9d69-2bdad7f01ccb",
+          "id": "e04cee68-f311-5e4c-93dd-030e25be804a",
           "document_id": "operator_csv",
-          "version": "1.0",
+          "version": "1.1",
           "section": "模擬CSV的必要欄位與限制",
-          "score": 0.58261406,
-          "cosine_distance": 0.41738593999999996,
+          "score": 0.582096,
+          "cosine_distance": 0.41790400000000005,
           "band": "reference_only"
         }
       ],
@@ -2239,10 +2239,10 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.0473,
-          "embedding": 0.2225,
-          "qdrant": 0.0338,
-          "total": 0.2982
+          "metadata": 0.0759,
+          "embedding": 0.2302,
+          "qdrant": 0.049,
+          "total": 0.3385
         },
         "model_metrics": {},
         "cache_hit": false
@@ -2273,12 +2273,12 @@
           "band": "reference_only"
         },
         {
-          "id": "d45f8722-222e-5a8c-9d69-2bdad7f01ccb",
+          "id": "e04cee68-f311-5e4c-93dd-030e25be804a",
           "document_id": "operator_csv",
-          "version": "1.0",
+          "version": "1.1",
           "section": "模擬CSV的必要欄位與限制",
-          "score": 0.60758966,
-          "cosine_distance": 0.39241033999999997,
+          "score": 0.60997665,
+          "cosine_distance": 0.39002335,
           "band": "reference_only"
         },
         {
@@ -2291,9 +2291,9 @@
           "band": "reference_only"
         },
         {
-          "id": "7d69e857-e9d2-5c21-8426-5ba026a5db5e",
+          "id": "8653b5e5-9b27-5b61-9332-92a580b3db2d",
           "document_id": "operator_csv",
-          "version": "1.0",
+          "version": "1.1",
           "section": "模擬CSV的必要欄位與限制",
           "score": 0.60244215,
           "cosine_distance": 0.39755785,
@@ -2334,10 +2334,10 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.0543,
-          "embedding": 0.4937,
-          "qdrant": 0.0435,
-          "total": 0.585
+          "metadata": 0.089,
+          "embedding": 0.2761,
+          "qdrant": 0.0766,
+          "total": 0.4026
         },
         "model_metrics": {},
         "cache_hit": false
@@ -2377,27 +2377,27 @@
           "band": "reference_only"
         },
         {
-          "id": "aab61e45-1014-5126-9f20-b3c3cef926fb",
+          "id": "e5715ef8-2771-5efe-9faf-7cf207e6edcc",
           "document_id": "operator_log_reading",
-          "version": "1.0",
+          "version": "1.1",
           "section": "重複紀錄與匯入",
           "score": 0.60742784,
           "cosine_distance": 0.39257215999999995,
           "band": "reference_only"
         },
         {
-          "id": "cd92a6ae-95fd-5426-a77b-6458001a24ad",
+          "id": "fec5cacc-70bd-5de7-a809-2fa4060f1da3",
           "document_id": "operator_log_reading",
-          "version": "1.0",
+          "version": "1.1",
           "section": "查看與保存LOG",
           "score": 0.57734185,
           "cosine_distance": 0.42265814999999995,
           "band": "reference_only"
         },
         {
-          "id": "19e7a52b-f7ce-548d-af06-fa95237600b4",
+          "id": "2c3a2bda-3855-5f5a-8bbc-330a02d17de2",
           "document_id": "operator_log_reading",
-          "version": "1.0",
+          "version": "1.1",
           "section": "重複紀錄與匯入",
           "score": 0.5749303,
           "cosine_distance": 0.4250697,
@@ -2429,10 +2429,10 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.0782,
-          "embedding": 0.5832,
-          "qdrant": 0.0618,
-          "total": 0.6898
+          "metadata": 0.0605,
+          "embedding": 0.2442,
+          "qdrant": 0.0357,
+          "total": 0.3409
         },
         "model_metrics": {},
         "cache_hit": false
@@ -2463,9 +2463,9 @@
           "band": "reference_only"
         },
         {
-          "id": "19e7a52b-f7ce-548d-af06-fa95237600b4",
+          "id": "2c3a2bda-3855-5f5a-8bbc-330a02d17de2",
           "document_id": "operator_log_reading",
-          "version": "1.0",
+          "version": "1.1",
           "section": "重複紀錄與匯入",
           "score": 0.6818503,
           "cosine_distance": 0.3181497,
@@ -2490,9 +2490,9 @@
           "band": "reference_only"
         },
         {
-          "id": "aab61e45-1014-5126-9f20-b3c3cef926fb",
+          "id": "e5715ef8-2771-5efe-9faf-7cf207e6edcc",
           "document_id": "operator_log_reading",
-          "version": "1.0",
+          "version": "1.1",
           "section": "重複紀錄與匯入",
           "score": 0.64407694,
           "cosine_distance": 0.35592305999999996,
@@ -2524,10 +2524,10 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.0465,
-          "embedding": 0.251,
-          "qdrant": 0.0346,
-          "total": 0.3289
+          "metadata": 0.0574,
+          "embedding": 0.2528,
+          "qdrant": 0.0426,
+          "total": 0.3473
         },
         "model_metrics": {},
         "cache_hit": false
@@ -2619,10 +2619,10 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.0609,
-          "embedding": 0.1997,
-          "qdrant": 0.048,
-          "total": 0.2947
+          "metadata": 0.0571,
+          "embedding": 0.2244,
+          "qdrant": 0.0438,
+          "total": 0.3171
         },
         "model_metrics": {},
         "cache_hit": false
@@ -2714,10 +2714,10 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.0525,
-          "embedding": 0.1893,
-          "qdrant": 0.0349,
-          "total": 0.2704
+          "metadata": 0.0783,
+          "embedding": 0.1866,
+          "qdrant": 0.0406,
+          "total": 0.3031
         },
         "model_metrics": {},
         "cache_hit": false
@@ -2809,10 +2809,10 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.0699,
-          "embedding": 0.2193,
-          "qdrant": 0.0553,
-          "total": 0.3201
+          "metadata": 0.066,
+          "embedding": 0.4347,
+          "qdrant": 0.0541,
+          "total": 0.5312
         },
         "model_metrics": {},
         "cache_hit": false
@@ -2904,10 +2904,10 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.0453,
-          "embedding": 0.1997,
-          "qdrant": 0.0333,
-          "total": 0.2738
+          "metadata": 0.072,
+          "embedding": 0.403,
+          "qdrant": 0.056,
+          "total": 0.5095
         },
         "model_metrics": {},
         "cache_hit": false
@@ -2999,10 +2999,10 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.0648,
-          "embedding": 0.1497,
-          "qdrant": 0.0316,
-          "total": 0.2432
+          "metadata": 0.0636,
+          "embedding": 0.2504,
+          "qdrant": 0.038,
+          "total": 0.344
         },
         "model_metrics": {},
         "cache_hit": false
@@ -3094,10 +3094,10 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.0571,
-          "embedding": 0.247,
-          "qdrant": 0.0463,
-          "total": 0.3326
+          "metadata": 0.053,
+          "embedding": 0.2098,
+          "qdrant": 0.0358,
+          "total": 0.2946
         },
         "model_metrics": {},
         "cache_hit": false
@@ -3189,10 +3189,10 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.0501,
-          "embedding": 0.2002,
-          "qdrant": 0.0357,
-          "total": 0.2792
+          "metadata": 0.0963,
+          "embedding": 0.3196,
+          "qdrant": 0.0668,
+          "total": 0.4541
         },
         "model_metrics": {},
         "cache_hit": false
@@ -3284,10 +3284,10 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.0713,
-          "embedding": 0.3546,
-          "qdrant": 0.0593,
-          "total": 0.4552
+          "metadata": 0.0727,
+          "embedding": 0.2044,
+          "qdrant": 0.0517,
+          "total": 0.312
         },
         "model_metrics": {},
         "cache_hit": false
@@ -3361,10 +3361,10 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.0813,
-          "embedding": 0.3678,
-          "qdrant": 0.0561,
-          "total": 0.4851
+          "metadata": 0.0566,
+          "embedding": 0.1669,
+          "qdrant": 0.0287,
+          "total": 0.2489
         },
         "model_metrics": {},
         "cache_hit": false
@@ -3429,10 +3429,10 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.0697,
-          "embedding": 0.1947,
-          "qdrant": 0.0582,
-          "total": 0.2925
+          "metadata": 0.0527,
+          "embedding": 0.1663,
+          "qdrant": 0.0418,
+          "total": 0.2433
         },
         "model_metrics": {},
         "cache_hit": false
@@ -3476,10 +3476,10 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.0623,
-          "embedding": 0.2044,
-          "qdrant": 0.0514,
-          "total": 0.3033
+          "metadata": 0.0523,
+          "embedding": 0.5612,
+          "qdrant": 0.0401,
+          "total": 0.64
         },
         "model_metrics": {},
         "cache_hit": false
@@ -3523,10 +3523,10 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.0547,
-          "embedding": 0.2688,
-          "qdrant": 0.0418,
-          "total": 0.3489
+          "metadata": 0.0516,
+          "embedding": 0.2329,
+          "qdrant": 0.0313,
+          "total": 0.3187
         },
         "model_metrics": {},
         "cache_hit": false
@@ -3570,10 +3570,10 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.0584,
-          "embedding": 0.1989,
-          "qdrant": 0.046,
-          "total": 0.2876
+          "metadata": 0.0595,
+          "embedding": 0.1993,
+          "qdrant": 0.0437,
+          "total": 0.2947
         },
         "model_metrics": {},
         "cache_hit": false
@@ -3617,10 +3617,10 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.0801,
-          "embedding": 0.4138,
-          "qdrant": 0.0653,
-          "total": 0.5254
+          "metadata": 0.0731,
+          "embedding": 0.1898,
+          "qdrant": 0.0391,
+          "total": 0.2969
         },
         "model_metrics": {},
         "cache_hit": false
@@ -3694,10 +3694,10 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.0575,
-          "embedding": 0.2142,
-          "qdrant": 0.0316,
-          "total": 0.3024
+          "metadata": 0.0475,
+          "embedding": 0.1418,
+          "qdrant": 0.0352,
+          "total": 0.2226
         },
         "model_metrics": {},
         "cache_hit": false
@@ -3780,10 +3780,10 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.0989,
-          "embedding": 0.1419,
-          "qdrant": 0.0621,
-          "total": 0.2702
+          "metadata": 0.0483,
+          "embedding": 0.1533,
+          "qdrant": 0.0353,
+          "total": 0.2371
         },
         "model_metrics": {},
         "cache_hit": false
@@ -3875,10 +3875,10 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.0474,
-          "embedding": 0.1692,
-          "qdrant": 0.0336,
-          "total": 0.2456
+          "metadata": 0.043,
+          "embedding": 0.1709,
+          "qdrant": 0.029,
+          "total": 0.2426
         },
         "model_metrics": {},
         "cache_hit": false
@@ -3934,10 +3934,10 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.0425,
-          "embedding": 0.1281,
-          "qdrant": 0.0316,
-          "total": 0.1996
+          "metadata": 0.0566,
+          "embedding": 0.1373,
+          "qdrant": 0.0456,
+          "total": 0.2239
         },
         "model_metrics": {},
         "cache_hit": false
@@ -4029,10 +4029,10 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.0569,
-          "embedding": 0.1471,
-          "qdrant": 0.0399,
-          "total": 0.2355
+          "metadata": 0.062,
+          "embedding": 0.1149,
+          "qdrant": 0.049,
+          "total": 0.2034
         },
         "model_metrics": {},
         "cache_hit": false
@@ -4124,10 +4124,10 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.0422,
-          "embedding": 0.152,
-          "qdrant": 0.0306,
-          "total": 0.2224
+          "metadata": 0.0512,
+          "embedding": 0.3345,
+          "qdrant": 0.0391,
+          "total": 0.4132
         },
         "model_metrics": {},
         "cache_hit": false
@@ -4149,45 +4149,45 @@
       "relevant_document_found": true,
       "hits": [
         {
-          "id": "c5fb70db-41de-5b6f-877e-15bde687aefe",
+          "id": "92901233-6966-5e87-8d36-a44d0e85fa8c",
           "document_id": "operator_csv_errors",
-          "version": "1.0",
+          "version": "1.1",
           "section": "編碼與必要識別",
           "score": 0.7372594,
           "cosine_distance": 0.2627406,
           "band": "reference_only"
         },
         {
-          "id": "96d4d2ce-a905-5423-8d64-afcca79a3710",
+          "id": "dd59a965-1164-559b-abc8-6069b1ca8dea",
           "document_id": "operator_csv_errors",
-          "version": "1.0",
+          "version": "1.1",
           "section": "編碼與必要識別",
-          "score": 0.6778304,
-          "cosine_distance": 0.32216959999999994,
+          "score": 0.66925794,
+          "cosine_distance": 0.33074205999999995,
           "band": "reference_only"
         },
         {
-          "id": "41c79ac8-2786-543f-807f-b8f3fbda83a3",
+          "id": "e548fef2-1c80-524f-a31c-2f61c11a35c4",
           "document_id": "operator_csv_errors",
-          "version": "1.0",
+          "version": "1.1",
           "section": "數量金額與時間",
           "score": 0.6559498,
           "cosine_distance": 0.3440502,
           "band": "reference_only"
         },
         {
-          "id": "4258d6b8-aa7c-54b8-80a2-f82c0dd22436",
+          "id": "fd62b748-6abe-536d-8867-c739ea9c8675",
           "document_id": "operator_csv_errors",
-          "version": "1.0",
+          "version": "1.1",
           "section": "數量金額與時間",
           "score": 0.63400024,
           "cosine_distance": 0.36599976,
           "band": "reference_only"
         },
         {
-          "id": "7d69e857-e9d2-5c21-8426-5ba026a5db5e",
+          "id": "8653b5e5-9b27-5b61-9332-92a580b3db2d",
           "document_id": "operator_csv",
-          "version": "1.0",
+          "version": "1.1",
           "section": "模擬CSV的必要欄位與限制",
           "score": 0.5868298,
           "cosine_distance": 0.41317020000000004,
@@ -4219,10 +4219,10 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.0787,
-          "embedding": 0.12,
-          "qdrant": 0.044,
-          "total": 0.2267
+          "metadata": 0.0534,
+          "embedding": 0.3597,
+          "qdrant": 0.0397,
+          "total": 0.4491
         },
         "model_metrics": {},
         "cache_hit": false
@@ -4244,45 +4244,45 @@
       "relevant_document_found": true,
       "hits": [
         {
-          "id": "96d4d2ce-a905-5423-8d64-afcca79a3710",
-          "document_id": "operator_csv_errors",
-          "version": "1.0",
-          "section": "編碼與必要識別",
-          "score": 0.64289683,
-          "cosine_distance": 0.35710317,
+          "id": "e04cee68-f311-5e4c-93dd-030e25be804a",
+          "document_id": "operator_csv",
+          "version": "1.1",
+          "section": "模擬CSV的必要欄位與限制",
+          "score": 0.6399853,
+          "cosine_distance": 0.3600147,
           "band": "reference_only"
         },
         {
-          "id": "c5fb70db-41de-5b6f-877e-15bde687aefe",
+          "id": "92901233-6966-5e87-8d36-a44d0e85fa8c",
           "document_id": "operator_csv_errors",
-          "version": "1.0",
+          "version": "1.1",
           "section": "編碼與必要識別",
           "score": 0.63904965,
           "cosine_distance": 0.36095035,
           "band": "reference_only"
         },
         {
-          "id": "d45f8722-222e-5a8c-9d69-2bdad7f01ccb",
-          "document_id": "operator_csv",
-          "version": "1.0",
-          "section": "模擬CSV的必要欄位與限制",
-          "score": 0.63365376,
-          "cosine_distance": 0.36634624000000005,
+          "id": "dd59a965-1164-559b-abc8-6069b1ca8dea",
+          "document_id": "operator_csv_errors",
+          "version": "1.1",
+          "section": "編碼與必要識別",
+          "score": 0.63835466,
+          "cosine_distance": 0.36164534000000004,
           "band": "reference_only"
         },
         {
-          "id": "4258d6b8-aa7c-54b8-80a2-f82c0dd22436",
+          "id": "fd62b748-6abe-536d-8867-c739ea9c8675",
           "document_id": "operator_csv_errors",
-          "version": "1.0",
+          "version": "1.1",
           "section": "數量金額與時間",
           "score": 0.6274335,
           "cosine_distance": 0.3725665,
           "band": "reference_only"
         },
         {
-          "id": "7d69e857-e9d2-5c21-8426-5ba026a5db5e",
+          "id": "8653b5e5-9b27-5b61-9332-92a580b3db2d",
           "document_id": "operator_csv",
-          "version": "1.0",
+          "version": "1.1",
           "section": "模擬CSV的必要欄位與限制",
           "score": 0.6236875,
           "cosine_distance": 0.37631250000000005,
@@ -4314,10 +4314,10 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.0526,
-          "embedding": 0.2679,
-          "qdrant": 0.0325,
-          "total": 0.3533
+          "metadata": 0.072,
+          "embedding": 0.172,
+          "qdrant": 0.0376,
+          "total": 0.3029
         },
         "model_metrics": {},
         "cache_hit": false
@@ -4409,10 +4409,10 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.0527,
-          "embedding": 0.2139,
-          "qdrant": 0.0364,
-          "total": 0.2975
+          "metadata": 0.0548,
+          "embedding": 0.1578,
+          "qdrant": 0.0419,
+          "total": 0.2447
         },
         "model_metrics": {},
         "cache_hit": false
@@ -4504,10 +4504,10 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.0538,
-          "embedding": 0.1695,
-          "qdrant": 0.042,
-          "total": 0.2502
+          "metadata": 0.0659,
+          "embedding": 0.1661,
+          "qdrant": 0.0355,
+          "total": 0.2731
         },
         "model_metrics": {},
         "cache_hit": false
@@ -4599,10 +4599,10 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.0429,
-          "embedding": 0.1294,
-          "qdrant": 0.0321,
-          "total": 0.2008
+          "metadata": 0.0678,
+          "embedding": 0.1679,
+          "qdrant": 0.0534,
+          "total": 0.2657
         },
         "model_metrics": {},
         "cache_hit": false
@@ -4694,10 +4694,10 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.0596,
-          "embedding": 0.1495,
-          "qdrant": 0.0283,
-          "total": 0.2376
+          "metadata": 0.0527,
+          "embedding": 0.1767,
+          "qdrant": 0.0361,
+          "total": 0.2686
         },
         "model_metrics": {},
         "cache_hit": false
@@ -4804,17 +4804,17 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.0581,
-          "embedding": 0.1535,
-          "qdrant": 0.0474,
-          "model": 7.4943,
-          "total": 7.7344
+          "metadata": 0.0569,
+          "embedding": 0.1833,
+          "qdrant": 0.0379,
+          "model": 8.7472,
+          "total": 9.0222
         },
         "model_metrics": {
-          "total_duration": 7486720661,
-          "load_duration": 3163652,
-          "prompt_eval_duration": 217393000,
-          "eval_duration": 7095081000,
+          "total_duration": 8722849515,
+          "load_duration": 2806398,
+          "prompt_eval_duration": 200147000,
+          "eval_duration": 8340797000,
           "prompt_eval_count": 402,
           "eval_count": 44
         },
@@ -4907,10 +4907,10 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.0482,
-          "embedding": 0.1915,
-          "qdrant": 0.0362,
-          "total": 0.2672
+          "metadata": 0.0706,
+          "embedding": 0.2629,
+          "qdrant": 0.0565,
+          "total": 0.3686
         },
         "model_metrics": {},
         "cache_hit": false
@@ -5029,19 +5029,19 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.0399,
-          "embedding": 0.1155,
-          "qdrant": 0.0298,
-          "model": 24.1121,
-          "total": 24.2938
+          "metadata": 0.0795,
+          "embedding": 0.1545,
+          "qdrant": 0.067,
+          "model": 9.89,
+          "total": 10.1651
         },
         "model_metrics": {
-          "total_duration": 24107800699,
-          "load_duration": 2685551,
-          "prompt_eval_duration": 11150391000,
-          "eval_duration": 12836502000,
+          "total_duration": 9860532438,
+          "load_duration": 6146645,
+          "prompt_eval_duration": 266225000,
+          "eval_duration": 9440987000,
           "prompt_eval_count": 603,
-          "eval_count": 70
+          "eval_count": 44
         },
         "cache_hit": false
       }
@@ -5132,10 +5132,10 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.0584,
-          "embedding": 0.1917,
-          "qdrant": 0.0482,
-          "total": 0.2771
+          "metadata": 0.0446,
+          "embedding": 0.209,
+          "qdrant": 0.034,
+          "total": 0.2832
         },
         "model_metrics": {},
         "cache_hit": false
@@ -5227,10 +5227,10 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.0763,
-          "embedding": 0.1103,
-          "qdrant": 0.0486,
-          "total": 0.2101
+          "metadata": 0.0928,
+          "embedding": 0.152,
+          "qdrant": 0.0603,
+          "total": 0.2826
         },
         "model_metrics": {},
         "cache_hit": false
@@ -5349,17 +5349,17 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.0631,
-          "embedding": 0.1343,
-          "qdrant": 0.0535,
-          "model": 21.4709,
-          "total": 21.6955
+          "metadata": 0.0699,
+          "embedding": 0.1835,
+          "qdrant": 0.0442,
+          "model": 16.3897,
+          "total": 16.677
         },
         "model_metrics": {
-          "total_duration": 21462891968,
-          "load_duration": 2683749,
-          "prompt_eval_duration": 10306308000,
-          "eval_duration": 10958431000,
+          "total_duration": 16380880414,
+          "load_duration": 2429640,
+          "prompt_eval_duration": 194764000,
+          "eval_duration": 15981338000,
           "prompt_eval_count": 586,
           "eval_count": 70
         },
@@ -5443,10 +5443,10 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.0442,
-          "embedding": 0.2084,
-          "qdrant": 0.0335,
-          "total": 0.2837
+          "metadata": 0.064,
+          "embedding": 0.2304,
+          "qdrant": 0.0477,
+          "total": 0.3245
         },
         "model_metrics": {},
         "cache_hit": false
@@ -5538,10 +5538,10 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.0628,
-          "embedding": 0.1315,
-          "qdrant": 0.034,
-          "total": 0.2204
+          "metadata": 0.0632,
+          "embedding": 0.1568,
+          "qdrant": 0.0413,
+          "total": 0.2481
         },
         "model_metrics": {},
         "cache_hit": false
@@ -5563,36 +5563,36 @@
       "relevant_document_found": true,
       "hits": [
         {
-          "id": "64076e66-a2d1-577f-8651-852899cf42a2",
+          "id": "b56e7bc8-7389-5720-9cf7-774b48b64dc2",
           "document_id": "operator_log_reading",
-          "version": "1.0",
+          "version": "1.1",
           "section": "查看與保存LOG",
-          "score": 0.73279464,
-          "cosine_distance": 0.26720535999999995,
+          "score": 0.7228154,
+          "cosine_distance": 0.2771846,
           "band": "reference_only"
         },
         {
-          "id": "cd92a6ae-95fd-5426-a77b-6458001a24ad",
+          "id": "fec5cacc-70bd-5de7-a809-2fa4060f1da3",
           "document_id": "operator_log_reading",
-          "version": "1.0",
+          "version": "1.1",
           "section": "查看與保存LOG",
           "score": 0.6777888,
           "cosine_distance": 0.32221120000000003,
           "band": "reference_only"
         },
         {
-          "id": "aab61e45-1014-5126-9f20-b3c3cef926fb",
+          "id": "e5715ef8-2771-5efe-9faf-7cf207e6edcc",
           "document_id": "operator_log_reading",
-          "version": "1.0",
+          "version": "1.1",
           "section": "重複紀錄與匯入",
           "score": 0.6285002,
           "cosine_distance": 0.37149980000000005,
           "band": "reference_only"
         },
         {
-          "id": "19e7a52b-f7ce-548d-af06-fa95237600b4",
+          "id": "2c3a2bda-3855-5f5a-8bbc-330a02d17de2",
           "document_id": "operator_log_reading",
-          "version": "1.0",
+          "version": "1.1",
           "section": "重複紀錄與匯入",
           "score": 0.6235857,
           "cosine_distance": 0.3764143,
@@ -5624,10 +5624,10 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.0457,
-          "embedding": 0.1189,
-          "qdrant": 0.0356,
-          "total": 0.1924
+          "metadata": 0.0538,
+          "embedding": 0.1458,
+          "qdrant": 0.0396,
+          "total": 0.2392
         },
         "model_metrics": {},
         "cache_hit": false
@@ -5649,21 +5649,30 @@
       "relevant_document_found": true,
       "hits": [
         {
-          "id": "19e7a52b-f7ce-548d-af06-fa95237600b4",
+          "id": "2c3a2bda-3855-5f5a-8bbc-330a02d17de2",
           "document_id": "operator_log_reading",
-          "version": "1.0",
+          "version": "1.1",
           "section": "重複紀錄與匯入",
           "score": 0.69435745,
           "cosine_distance": 0.30564254999999996,
           "band": "reference_only"
         },
         {
-          "id": "aab61e45-1014-5126-9f20-b3c3cef926fb",
+          "id": "e5715ef8-2771-5efe-9faf-7cf207e6edcc",
           "document_id": "operator_log_reading",
-          "version": "1.0",
+          "version": "1.1",
           "section": "重複紀錄與匯入",
           "score": 0.6828174,
           "cosine_distance": 0.3171826,
+          "band": "reference_only"
+        },
+        {
+          "id": "b56e7bc8-7389-5720-9cf7-774b48b64dc2",
+          "document_id": "operator_log_reading",
+          "version": "1.1",
+          "section": "查看與保存LOG",
+          "score": 0.62921774,
+          "cosine_distance": 0.37078226000000003,
           "band": "reference_only"
         },
         {
@@ -5682,15 +5691,6 @@
           "section": "找不到最新訂單怎麼辦",
           "score": 0.6027219,
           "cosine_distance": 0.39727809999999997,
-          "band": "reference_only"
-        },
-        {
-          "id": "cd92a6ae-95fd-5426-a77b-6458001a24ad",
-          "document_id": "operator_log_reading",
-          "version": "1.0",
-          "section": "查看與保存LOG",
-          "score": 0.58939934,
-          "cosine_distance": 0.41060065999999995,
           "band": "reference_only"
         }
       ],
@@ -5719,10 +5719,10 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.0604,
-          "embedding": 0.1441,
-          "qdrant": 0.0503,
-          "total": 0.2334
+          "metadata": 0.0623,
+          "embedding": 0.1397,
+          "qdrant": 0.0486,
+          "total": 0.2344
         },
         "model_metrics": {},
         "cache_hit": false
@@ -5814,10 +5814,10 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.0634,
-          "embedding": 0.2196,
-          "qdrant": 0.0475,
-          "total": 0.3121
+          "metadata": 0.0489,
+          "embedding": 0.1299,
+          "qdrant": 0.0386,
+          "total": 0.2155
         },
         "model_metrics": {},
         "cache_hit": false
@@ -5909,10 +5909,10 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.07,
-          "embedding": 0.1634,
-          "qdrant": 0.0563,
-          "total": 0.2661
+          "metadata": 0.0652,
+          "embedding": 0.2362,
+          "qdrant": 0.0536,
+          "total": 0.3332
         },
         "model_metrics": {},
         "cache_hit": false
@@ -6004,10 +6004,10 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.0711,
-          "embedding": 0.1631,
-          "qdrant": 0.058,
-          "total": 0.2653
+          "metadata": 0.0583,
+          "embedding": 0.1653,
+          "qdrant": 0.0362,
+          "total": 0.2607
         },
         "model_metrics": {},
         "cache_hit": false
@@ -6099,10 +6099,10 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.1523,
-          "embedding": 0.6962,
-          "qdrant": 0.1367,
-          "total": 0.885
+          "metadata": 0.0763,
+          "embedding": 0.1511,
+          "qdrant": 0.055,
+          "total": 0.2659
         },
         "model_metrics": {},
         "cache_hit": false
@@ -6185,10 +6185,10 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.1164,
-          "embedding": 0.5432,
-          "qdrant": 0.0917,
-          "total": 0.6965
+          "metadata": 0.0573,
+          "embedding": 0.1096,
+          "qdrant": 0.0305,
+          "total": 0.1917
         },
         "model_metrics": {},
         "cache_hit": false
@@ -6280,10 +6280,10 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.0853,
-          "embedding": 0.1817,
-          "qdrant": 0.0502,
-          "total": 0.3069
+          "metadata": 0.0622,
+          "embedding": 0.3272,
+          "qdrant": 0.0489,
+          "total": 0.4172
         },
         "model_metrics": {},
         "cache_hit": false
@@ -6375,10 +6375,10 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.0543,
-          "embedding": 0.1272,
-          "qdrant": 0.029,
-          "total": 0.2095
+          "metadata": 0.037,
+          "embedding": 0.1167,
+          "qdrant": 0.0279,
+          "total": 0.1807
         },
         "model_metrics": {},
         "cache_hit": false
@@ -6452,10 +6452,10 @@
       },
       "timings": {
         "seconds": {
-          "metadata": 0.0416,
-          "embedding": 0.1118,
-          "qdrant": 0.0296,
-          "total": 0.1807
+          "metadata": 0.0418,
+          "embedding": 0.1745,
+          "qdrant": 0.0321,
+          "total": 0.2453
         },
         "model_metrics": {},
         "cache_hit": false

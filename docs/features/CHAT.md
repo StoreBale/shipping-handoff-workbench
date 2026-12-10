@@ -18,7 +18,7 @@
 
 「操作手冊」直接查閱目前生效的operator_文件，先選「主題分類」再選文件，顯示名稱、版本、章節及完整原文，不呼叫Embedding、Qdrant或作答模型，不計入RAG作答覆蓋。
 
-RAG_PROVIDER決定文件與問題的Embedding供應者；ANSWER_PROVIDER可獨立指定證據選擇模型供應者（ollama／openai），未設定時沿用RAG_PROVIDER。ANSWER_MODEL指定作答模型；本機預設qwen3:1.7b，OpenAI預設gpt-4.1-mini。模型仍只能選證據，不能自由生成。正式main維持0.55檢索門檻與0.75作答錨點；雲端作答路徑尚未真實驗證，不能以可設定等同已驗收。
+供應者與模型參數見[設定管理](../technology/CONFIGURATION.md)與[模型回答](../technology/LLM.md)；此處只維護功能流程，避免多份設定文字不一致。
 
 ## 如何調整
 

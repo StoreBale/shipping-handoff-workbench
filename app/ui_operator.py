@@ -4,7 +4,7 @@ import math
 import streamlit as st
 from app.common import KEY, now, dt
 from app.demo_operations import (STATES, SOURCES, key_of, seed_demo, sync_demo, list_demo_orders,
-                                 arrange_demo, demo_label, activity_log, sample_orders, import_demo_file)
+                                 arrange_demo, demo_label, activity_log, sample_orders, import_demo_file, import_demo_rows)
 from app.demo_operations import check_demo, documents_demo
 from app.order_import import csv_bytes, read_csv
 from app.database import connect
@@ -179,19 +179,34 @@ def operator_page(db, settings):
                 st.caption(label + "：" + time_label(row.get(field)))
     with log:
         logs = activity_log(db)
-        st.dataframe([{"作業": r["kind"], "來源": r["shop"], "時間": time_label(r["created_at"]),
-                       "結果": str(r["summary"].get("count", "")) + " 包" if "count" in r["summary"] else " · ".join(f"{k} {v}" for k, v in r["summary"].items() if k != "report_rows")} for r in logs], hide_index=True, width="stretch")
+        log_rows = []
+        for job in logs:
+            summary = job["summary"]
+            if job["kind"] == "補抓示範寄件單":
+                result = f"新增 {summary.get('new_documents', 0)} 份 · 可下載 {summary['count']} 份"
+            elif "count" in summary:
+                result = f"{summary['count']} 包"
+            else:
+                result = " · ".join(f"{k} {v}" for k, v in summary.items() if k != "report_rows")
+            log_rows.append({"作業": job["kind"], "來源": job["shop"], "時間": time_label(job["created_at"]), "結果": result})
+        st.dataframe(log_rows, hide_index=True, width="stretch")
     with data:
         st.caption("重複新增不會建立重複訂單；模擬同步會新增一單、更新一單並帶回重複資料。")
         st.download_button("下載模擬資料 CSV", csv_bytes(sample_orders()), "demo-orders.csv", "text/csv")
         st.download_button("匯出目前來源 CSV", csv_bytes(source_rows), "demo-export.csv", "text/csv")
         upload = st.file_uploader("匯入本專案模擬 CSV", type="csv")
-        if upload and st.button("匯入模擬 CSV"):
+        if upload:
             try:
-                counts = import_demo_file(db, read_csv(upload.getvalue()))
-                st.session_state.operation_notice = "匯入完成：" + " · ".join(f"{k} {v}" for k, v in counts.items())
-                st.session_state.grid_revision = revision + 1
-                st.session_state.pop("report_snapshot", None)
-                st.rerun()
+                imported = read_csv(upload.getvalue())
+                preview = import_demo_rows(db, imported, commit=False)
+                st.caption("匯入預覽，尚未寫入：" + " · ".join(f"{k} {v}" for k, v in preview.items()))
+                preview_fields = KEY + ["logistics", "workflow_state", "item_summary", "quantity", "amount", "source_updated_at"]
+                st.dataframe([{k: row.get(k, "") for k in preview_fields} for row in imported[:20]], hide_index=True, width="stretch")
+                if st.button("匯入模擬 CSV"):
+                    counts = import_demo_file(db, imported)
+                    st.session_state.operation_notice = "匯入完成：" + " · ".join(f"{k} {v}" for k, v in counts.items())
+                    st.session_state.grid_revision = revision + 1
+                    st.session_state.pop("report_snapshot", None)
+                    st.rerun()
             except (ValueError, UnicodeError, TypeError) as exc:
                 st.error(str(exc))

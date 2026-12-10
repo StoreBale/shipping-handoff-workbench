@@ -1,69 +1,71 @@
 # 電商訂單操作台 · AI使用助手
 
-auto ship的網頁模擬版，加上RAG操作問答；採Python＋Streamlit＋SQLite：新增範例、搜尋勾選、核對安排、下載示範文件，再用RAG查操作SOP、n8n產生日報。全部是中性名稱及自製資料，沒有真實蝦皮連線或客戶個資。
+auto ship的網頁模擬版，用來展示「訂單操作＋有依據的操作問答＋日報工作流」。使用Python、Streamlit與SQLite；蝦皮一店、蝦皮二店及Momo都是自製模擬來源，不會真的拉單或出貨。
 
-[測試網站](https://maiden-youth-veterans-eclipse.trycloudflare.com)（Cloudflare臨時網址，通道重啟可能改變） · [完整文件索引](docs/README.md) · [GitHub Actions](https://github.com/StoreBale/shipping-handoff-workbench/actions)
+[開啟展示網站](https://maiden-youth-veterans-eclipse.trycloudflare.com)（臨時網址，桌機與通道須運作，重啟可能換網址） · [文件索引](docs/README.md) · [面試一頁導覽](docs/PROJECT_BRIEF.md)
 
-![訂單作業](docs/images/today.png)
+![訂單工作台](docs/images/today.png)
 
-## 直接開網站
+## 第一次操作
 
-訪客只需瀏覽器，不必下載程式、安裝Python或啟動檔案。首頁按「新增範例資料」即可操作蝦皮一店／蝦皮二店／Momo三個入口、30張訂單、31個包裹。DEMO-002有P1／P2，重複新增不重建相同包裹。
+訪客只用瀏覽器，不必安裝Python。
 
-| 工作區 | 功能與維護文件 |
+1. 在「訂單作業」按「新增範例資料」，建立30張訂單、31個包裹；重複按不會新增重複包裹。
+2. 選工作來源，搜尋商品或單號，勾選待安排包裹。每批同來源1–50包，切換來源會清除勾選。
+3. 按「核對並模擬安排」，確認精確包裹後送出。再到「訂單與文件」下載DEMO HTML；下載不會再次安排，文件不可實際交寄。
+4. 按「模擬同步」，看所選來源的新增、更新與略過；先前的本機安排仍保留。
+5. 到「作業中心」查看剛才那次作業的報表與LOG；或到「操作問答」問用法、查單號。
+6. 到「作業日報」產生各來源統計並下載CSV。要展示真實n8n，先在系統設定切成「n8n 工作流」並檢查服務。
+
+## 每頁做什麼
+
+| 頁面 | 何時使用 | 主要結果 |
+|---|---|---|
+| 訂單作業 | 搜尋、勾選、核對與模擬安排 | 逐包狀態、示範文件、模擬CSV匯入／匯出 |
+| 作業中心 | 想知道某次操作處理了哪些包裹 | 當次快照報表CSV、作業紀錄JSON LOG |
+| 操作問答 | 不知道按鈕或流程怎麼用，或想查單號狀態 | SOP原文與來源、SQLite訂單事實、分類操作手冊 |
+| 作業日報 | 想看各來源目前件數及今日模擬作業量 | 彙總統計與CSV |
+| 系統設定 | 切換本機／連線模式或排查服務 | 模式、服務連線結果、收合的檢索紀錄 |
+
+「作業中心」保存**某一次操作**；「作業日報」整理**目前快照及今日作業量**，兩者用途不同。
+
+## RAG與n8n負責的部分
+
+RAG的知識來源是32份操作SOP、104段，分為快速開始、同步與匯入、篩選與出貨、寄件單與文件、報表與LOG、問答與服務六類。真實Embedding與Qdrant先找適用段落，模型只選原文證據，Python核對版本、範圍與完整流程後呈現原文；不是自由生成答案。單號狀態及安排資格直接讀SQLite。
+
+預設Cosine檢索門檻0.55、流程作答錨點0.75，距離為1−相似度；分數不是正確率。缺證據只供相關原文或拒答，衝突請人工確認。自動完整作答覆蓋仍低，模型也可能漏掉混合問題的子題，不能保證無錯。「操作手冊」可按主題直接讀原文，不使用AI，也不依賴向量服務。
+
+n8n只接收Python提供的模擬日報JSON，驗證欄位、按來源分組並回傳；Python再核對包裹與統計。它**不拉單、不出貨、不傳通知，也沒有已啟用的排程**。n8n未連線時可選本機預覽，介面會標示產生方式。
+
+## 實作與服務狀態
+
+| 範圍 | 狀態與界線 |
 |---|---|
-| 訂單作業 | [搜尋篩選與勾選](docs/features/ORDERS.md)、[匯入同步](docs/features/IMPORT_SYNC.md)、[核對安排](docs/features/ARRANGEMENT.md)、[示範文件](docs/features/DOCUMENTS.md) |
-| 作業中心 | [每次作業報表與LOG](docs/AUTOSHIP_WEB.md) |
-| 操作問答 | [聊天分流與事實](docs/features/CHAT.md)、[RAG規則](docs/RAG_RULES.md)、[評估設定及回答來源](docs/RAG_EVALUATION.md) |
-| 作業日報 | [件數與CSV](docs/features/DAILY_REPORT.md)、[n8n](docs/technology/N8N.md) |
-| 系統設定 | [模式與健康檢查](docs/features/SETTINGS_HEALTH.md) |
+| 訂單、同步、安排、文件 | 全部模擬；未接正式蝦皮／Momo API，沒有官方PDF或完整重寄流程 |
+| Embedding、Qdrant、本機模型、n8n | 有真實連線實測紀錄；當下是否可用以系統設定與本次查詢為準 |
+| 雲端作答 | 可獨立設定ANSWER_PROVIDER，但尚未真實驗證，不保證更換即可提升品質 |
+| 網站 | 桌機Docker經Cloudflare臨時通道公開；不是固定網域或持續可用保證 |
+| 資料保存 | 每個瀏覽器工作階段使用獨立模擬SQLite；不是正式多人共享資料庫 |
+| 正式導入 | 來源API、權限、共享持久化與備份、監控及員工驗收尚需完成 |
 
-完整功能對照與限制：[auto ship網頁版](docs/AUTOSHIP_WEB.md)。
+[目前測試與限制](docs/TEST_RESULTS.md) · [RAG評估方法與結果](docs/RAG_EVALUATION.md) · [auto ship功能對照](docs/AUTOSHIP_WEB.md)
 
-## 展示順序
+## 維護入口
 
-1. 新增範例，直接切換蝦皮一店／蝦皮二店／Momo，再選物流或商品，勾選兩包。
-2. 按「核對並模擬安排」，核對精確清單，再確認。每批1–50包、同店、提交前重新讀狀態；不是真實出貨。
-3. 下載DEMO HTML示範寄件單。下載不會再次安排；PROCESSED也不等於物流已收件。
-4. 選好工作來源後按「模擬同步」，第一次新增1／更新1／略過2，本機操作保留。此按鈕使用內建快照，不呼叫真實蝦皮API。
-5. 問「下載寄件單會再次安排出貨嗎？」或查「DEMO-001現在可以安排嗎？」；分別展示RAG與SQLite事實。
-6. 到「作業中心」查看每次作業報表及LOG，下載CSV／JSON。
-7. 切「作業日報」產生及匯出CSV。系統設定可切n8n模式，檢查實際回傳。
+GitHub保存程式，桌機Docker執行網站；Git推送不會自動更新桌機容器。網站、RAG及n8n分開管理，不需為更新網站而關閉n8n。
 
-每個瀏覽器工作階段是獨立模擬SQLite，不作正式多人共用資料庫。無人值守09:00排程需另有持續來源；沒有當天資料時不能當即時日報。
-
-## RAG現在的能力
-
-目前操作知識庫只有operator SOP，共32份104段，涵蓋快速開始、同步與匯入、篩選與出貨、寄件單與文件、報表與LOG、問答與服務六類。真實bge-m3 Embedding寫入Qdrant，使用Cosine；0.55為檢索門檻、0.75為作答錨點，distance=1−similarity。分數不是正確率。
-
-模型讀本次段落並選取證據，Python核對範圍、版本與完整流程，以evidence_answer完整呈現所選原文，保留欄位、代碼及條件；**目前不自由改寫最後句子，也不是SQLite固定FAQ**。缺證據拒答、衝突提示人工、服務不可用只供本機原文。
-
-新版知識庫需重新索引與評估；增加文件不等於回答必然正確。模型可能誤判或漏掉混合問題的子題，請一次問一個流程並核對原文；不宣稱生產準確率或固定回應速度。
-
-「操作手冊」直接查閱目前生效的operator_文件，先選「主題分類」，再選文件，顯示名稱、版本、章節及完整原文，不呼叫Embedding、Qdrant或作答模型，不計入RAG作答覆蓋。
-
-RAG_PROVIDER決定文件與問題的Embedding供應者；ANSWER_PROVIDER可獨立指定證據選擇模型供應者（ollama／openai），未設定時沿用RAG_PROVIDER。ANSWER_MODEL指定作答模型；本機預設qwen3:1.7b，OpenAI預設gpt-4.1-mini。模型仍只能選證據，不能自由生成。正式main維持0.55檢索門檻與0.75作答錨點；雲端作答路徑尚未真實驗證，不能以可設定等同已驗收。
-
-詳見[評估設定與實測](docs/RAG_EVALUATION.md)、[測試紀錄](docs/TEST_RESULTS.md)。
-
-## 主機與維護
-
-GitHub存程式，Cloudflare Tunnel連回桌機的網站容器，網站再透內部網路連RAG與獨立n8n。桌機需持續開機、連網、喚醒且Docker運行；固定網址需要一次Cloudflare帳號與網域設定。只公開網站，不公開n8n管理頁、Qdrant或Ollama。
-
-- [部署與固定網址](docs/DEPLOYMENT.md)、[Docker分工](docs/technology/DOCKER.md)、[設定管理](docs/technology/CONFIGURATION.md)。
-- [架構分類](docs/ARCHITECTURE.md)、[每項功能／技術MD](docs/README.md)、[清理紀錄](docs/CLEANUP.md)。
-- [三分鐘講稿](docs/INTERVIEW.md)、[介面審查](docs/UI_REVIEW.md)。
-
-Python套件只維護[requirements.txt](requirements.txt)。網站以Dockerfile執行；已移除每台電腦的啟動／安裝檔及PyCharm專用設定。修改程式後重建網站，更新SOP另重建索引；推送GitHub不會自動更新桌機容器。
+- [架構與程式分類](docs/ARCHITECTURE.md)、[部署](docs/DEPLOYMENT.md)、[設定與Secrets](docs/technology/CONFIGURATION.md)。
+- [功能／技術索引](docs/README.md)、[知識內容](docs/KNOWLEDGE.md)、[三分鐘講稿](docs/INTERVIEW.md)。
+- 模擬資料：[CSV](samples/operator-demo.csv)、[JSON](samples/operator-demo.json)、[欄位說明](samples/OPERATOR_FIELDS.md)。
 
 ```powershell
-# 維護環境安裝與無金鑰測試；訪客不需執行
+# 維護者安裝與測試；訪客不需執行
 python -m pip install -r requirements.txt
 python -m pytest -q
-# 網站更新；不重啟通道或n8n
+# 更新網站，不重啟n8n或通道
 docker compose -f web/compose.yaml up -d --build --no-deps web
-# SOP更新後
+# 修改SOP後另重新索引，再核對結果
 python rag.py index
 ```
 
-現行公開樣本：[CSV](samples/operator-demo.csv)、[JSON](samples/operator-demo.json)、[欄位說明](samples/OPERATOR_FIELDS.md)。正式試用需另確認來源API、權限、資料最小化、持久化與備份。
+套件僅維護[requirements.txt](requirements.txt)。Secrets放後端私有設定，不提交Git。持續公開需要桌機開機、連網、不休眠且Docker與通道運行；部署細節見部署文件。

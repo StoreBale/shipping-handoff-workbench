@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-10T12:53:08.599523+08:00",
+  "generated_at": "2026-12-10T13:12:29.160029+08:00",
   "command": "python -m pytest -q --tb=short",
   "passed": true,
-  "count": 241,
-  "output": "241 passed in 25.51s",
+  "count": 251,
+  "output": "251 passed in 30.16s",
   "dependencies": "No broken requirements found.",
   "services": "No real keys or external services required",
-  "note": "Retired old settings-editor tests; retained evidence/version/scope guards with isolated test SOP. Added categorized 104-chunk knowledge and batch-index failure safety checks."
+  "note": "Full project review: fixed cancellation contradictions, multi-source operation questions, CSV read-only preview, document-counter semantics and updated MD."
 }

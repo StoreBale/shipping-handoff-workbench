@@ -58,12 +58,14 @@ def sample_orders(at=None, updated=False, source=None):
     return result
 
 
-def import_demo_rows(db, rows):
+def import_demo_rows(db, rows, commit=True):
     """沿用既有匯入唯一鍵／時間規則，再保存明確白名單的示範商品欄位。"""
     rows = [dict(row) for row in rows]
     for row in rows:
         if not str(row.get("order_id", "")).startswith("DEMO-") or row.get("workflow_state") not in STATES:
             raise ValueError("僅接受 DEMO- 訂單與已定義的模擬平台狀態")
+        if (row.get("source_status") == "已取消") != (row["workflow_state"] == "CANCELLED"):
+            raise ValueError("來源取消狀態與 workflow_state 不一致，請先確認 CSV")
         if not row.get("source_updated_at") or any(not row.get(k) for k in KEY):
             raise ValueError("模擬資料缺少識別欄位或來源時間")
         dt(row["source_updated_at"])
@@ -71,7 +73,7 @@ def import_demo_rows(db, rows):
         if not math.isfinite(quantity) or not quantity.is_integer() or quantity <= 0 or not math.isfinite(amount) or amount < 0:
             raise ValueError("商品件數須為正整數，金額須為非負有限數字")
         row.update(quantity=int(quantity), amount=amount)
-    counts, _ = import_rows(db, rows, commit=True, extra_fields=EXTRA)
+    counts, _ = import_rows(db, rows, commit=commit, extra_fields=EXTRA)
     return counts
 
 
@@ -131,7 +133,7 @@ def list_demo_orders(db, settings=None):
     for row in orders(db):
         if row.get("workflow_state") not in STATES:
             continue
-        state = row["workflow_state"]
+        state = "CANCELLED" if row.get("source_status") == "已取消" else row["workflow_state"]
         action = arranged.get(row["id"])
         if state == "READY_TO_SHIP" and action:
             state = "PROCESSED"
@@ -187,16 +189,20 @@ def check_demo(db, source):
 def documents_demo(db, source):
     """模擬補抓已安排的文件；不修改來源狀態，也不重新出貨。"""
     rows = [r for r in list_demo_orders(db) if (r["platform"], r["shop"]) == source]
+    new_documents = 0
     for row in rows:
         if row["workflow_state"] in ["PROCESSED", "SHIPPED", "COMPLETED"] and not row["label_available"]:
-            db.execute("INSERT OR IGNORE INTO demo_documents(order_pk,tracking_number,created_at) VALUES(?,?,?)",
-                       (row["id"], f"DEMO-TK-{row['id']:05}", now().isoformat()))
+            inserted = db.execute("INSERT OR IGNORE INTO demo_documents(order_pk,tracking_number,created_at) VALUES(?,?,?)",
+                                  (row["id"], f"DEMO-TK-{row['id']:05}", now().isoformat()))
+            new_documents += inserted.rowcount
     rows = [r for r in list_demo_orders(db) if (r["platform"], r["shop"]) == source]
     report = []
     for row in rows:
         result = "示範文件可下載" if row["label_available"] else "略過：未安排或已取消，無有效文件"
         report.extend(operation_rows([row], result))
-    job = record_job(db, "補抓示範寄件單", source[1], {"count": sum(r["label_available"] for r in rows)}, report)
+    available = sum(r["label_available"] for r in rows)
+    job = record_job(db, "補抓示範寄件單", source[1], {"count": available, "new_documents": new_documents,
+                     "available_documents": available}, report)
     db.commit()
     return job
 
