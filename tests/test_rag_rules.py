@@ -100,7 +100,7 @@ def test_current_decision_conflicts_block_before_ranking(db):
 
 
 def test_expired_opposite_rule_is_not_a_current_conflict():
-    ctx = {"shop": "晴日館", "logistics": "新竹物流", "mode": "pickup", "source_status": "已備貨"}
+    ctx = {"shop": "蝦皮一店", "logistics": "新竹物流", "mode": "pickup", "source_status": "已備貨"}
     assert not decision_conflicts(applicable(documents(), ctx, AT))
 
 

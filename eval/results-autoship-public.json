@@ -1,0 +1,14 @@
+{
+  "checked_at": "2026-12-10T12:18:18.531172+08:00",
+  "url": "https://maiden-youth-veterans-eclipse.trycloudflare.com",
+  "source_options": [
+    "蝦皮一店",
+    "蝦皮二店",
+    "Momo"
+  ],
+  "no_nested_shop_picker": true,
+  "momo_check_report_packages": 10,
+  "json_log_download_verified": true,
+  "passed": true,
+  "mode": "mock operations; no paid model or real shipping"
+}

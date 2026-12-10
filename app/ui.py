@@ -9,6 +9,7 @@ from app.ui_settings import settings_page
 from app.ui_operator import operator_page
 from app.ui_reports import report_page
 from app.ui_chat import chat_page
+from app.ui_jobs import jobs_page
 
 
 def render_app():
@@ -51,7 +52,7 @@ def render_app():
         st.caption("模擬作業 · AI 使用助手")
         st.divider()
         page = st.session_state.setdefault("page", "訂單作業")
-        for label in ["訂單作業", "操作問答", "作業日報"]:
+        for label in ["訂單作業", "作業中心", "操作問答", "作業日報"]:
             if st.button(label, key="nav_" + label, type="primary" if page == label else "tertiary", width="stretch"):
                 st.session_state.page = label
                 st.rerun()
@@ -72,6 +73,8 @@ def render_app():
             chat_page(db, settings)
         elif page == "作業日報":
             report_page(db)
+        elif page == "作業中心":
+            jobs_page(db)
         else:
             settings_page(settings)
         if st.session_state.get("rendered_page") != page:

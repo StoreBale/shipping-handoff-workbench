@@ -10,26 +10,27 @@ from app.order_import import import_rows
 STATES = {"READY_TO_SHIP": "待安排", "PROCESSED": "已安排", "SHIPPED": "運送中",
           "COMPLETED": "已完成", "UNPAID": "未付款", "CANCELLED": "已取消"}
 EXTRA = ["workflow_state", "item_summary", "quantity", "amount", "tracking_number"]
-SHOPS = ["晴日館", "山嶼館", "木禾館"]
+SOURCES = [("蝦皮", "蝦皮一店"), ("蝦皮", "蝦皮二店"), ("Momo", "Momo")]
+SHOPS = [shop for platform, shop in SOURCES]
 
 
 def key_of(row):
     return tuple(row[k] for k in KEY)
 
 
-def sample_orders(at=None, updated=False):
+def sample_orders(at=None, updated=False, source=None):
     """30 張自製訂單／31 個包裹；多數為正常可操作訂單。"""
     at = at or now()
     carriers = ["7-11", "全家", "新竹物流", "萊爾富", "蝦皮店到店", "蝦皮店到家", "隔日到貨"]
     products = ["素色上衣 M", "帆布提袋", "基本款襯衫 L", "棉質短襪 3 入", "輕量外套 M"]
     states = ["READY_TO_SHIP"] * 5 + ["PROCESSED", "SHIPPED", "COMPLETED", "UNPAID", "CANCELLED"]
     result = []
-    for shop_index, shop in enumerate(SHOPS):
+    for shop_index, (platform, shop) in enumerate(SOURCES):
         for i, state in enumerate(states):
             number = shop_index * 10 + i + 1
-            carrier = carriers[(i + shop_index) % len(carriers)]
+            carrier = carriers[(i + shop_index) % len(carriers)] if platform == "蝦皮" else ["新竹物流", "隔日到貨"][i % 2]
             row = dict.fromkeys(FIELDS, "")
-            row.update(platform="模擬蝦皮", shop=shop, order_id=f"DEMO-{number:03}", package_id="P1", logistics=carrier,
+            row.update(platform=platform, shop=shop, order_id=f"DEMO-{number:03}", package_id="P1", logistics=carrier,
                        workflow_state=state, item_summary=products[i % len(products)], quantity=1 + i % 3,
                        amount=(1 + i % 3) * (290 + i * 50), tracking_number="",
                        deadline=at.replace(hour=23, minute=0, second=0, microsecond=0).isoformat(),
@@ -47,11 +48,13 @@ def sample_orders(at=None, updated=False):
             result.append(row)
     result.append(dict(result[1], package_id="P2", item_summary="旅行收納袋", quantity=1, amount=199))
     if updated:
-        changed = dict(result[0], workflow_state="PROCESSED", source_status="已安排出貨",
-                       arranged_at=(at - timedelta(minutes=1)).isoformat(), tracking_number="DEMO-TK-0001",
+        source_index = SOURCES.index(source) if source is not None else 0
+        base = source_index * 10
+        changed = dict(result[base], workflow_state="PROCESSED", source_status="已安排出貨",
+                       arranged_at=(at - timedelta(minutes=1)).isoformat(), tracking_number=f"DEMO-TK-{base + 1:04}",
                        source_updated_at=(at - timedelta(minutes=1)).isoformat())
-        fresh = dict(result[2], order_id="DEMO-031", source_updated_at=(at - timedelta(minutes=1)).isoformat())
-        return [changed, fresh, result[3], dict(result[3])]
+        fresh = dict(result[base + 2], order_id=f"DEMO-{31 + source_index:03}", source_updated_at=(at - timedelta(minutes=1)).isoformat())
+        return [changed, fresh, result[base + 3], dict(result[base + 3])]
     return result
 
 
@@ -76,7 +79,21 @@ def activity_log(db):
     return [dict(row, job_id=row["id"], summary=json.loads(row["summary"])) for row in db.execute("SELECT * FROM demo_jobs ORDER BY id DESC")]
 
 
-def record_job(db, kind, shop, summary):
+def import_demo_file(db, rows):
+    """人工匯入也保存當次報表；內部新增／同步仍各自記錄一次。"""
+    counts = import_demo_rows(db, rows)
+    keys = {key_of(row) for row in rows}
+    snapshot = [r for r in list_demo_orders(db) if key_of(r) in keys]
+    sources = {r["shop"] for r in snapshot}
+    record_job(db, "匯入模擬CSV", next(iter(sources)) if len(sources) == 1 else "全部來源", counts, operation_rows(snapshot))
+    db.commit()
+    return counts
+
+
+def record_job(db, kind, shop, summary, report_rows=None):
+    summary = dict(summary)
+    if report_rows is not None:
+        summary["report_rows"] = report_rows
     cursor = db.execute("INSERT INTO demo_jobs(kind,shop,created_at,summary) VALUES(?,?,?,?)",
                         (kind, shop, now().isoformat(), json.dumps(summary, ensure_ascii=False)))
     return cursor.lastrowid
@@ -89,23 +106,27 @@ def seed_demo(db, at=None):
         db.execute("INSERT INTO demo_state(key,value) VALUES('anchor',?)", (anchor.isoformat(),))
         db.commit()
     counts = import_demo_rows(db, sample_orders(anchor))
-    record_job(db, "新增範例", "全部賣場", counts)
+    record_job(db, "新增範例", "全部來源", counts, operation_rows(list_demo_orders(db)))
     db.commit()
     return counts
 
 
-def sync_demo(db, at=None):
+def sync_demo(db, at=None, source=None):
     stored = db.execute("SELECT value FROM demo_state WHERE key='anchor'").fetchone()
     if not stored:
         raise ValueError("請先新增範例資料")
-    counts = import_demo_rows(db, sample_orders(dt(stored[0]), updated=True))
-    record_job(db, "模擬同步", "全部賣場", counts)
+    counts = import_demo_rows(db, sample_orders(dt(stored[0]), updated=True, source=source))
+    rows = list_demo_orders(db)
+    if source is not None:
+        rows = [r for r in rows if (r["platform"], r["shop"]) == source]
+    record_job(db, "模擬同步", source[1] if source else "全部來源", counts, operation_rows(rows))
     db.commit()
     return counts
 
 
 def list_demo_orders(db, settings=None):
     arranged = {r["order_pk"]: dict(r) for r in db.execute("SELECT * FROM demo_arrangements")}
+    documents = {r["order_pk"]: r["tracking_number"] for r in db.execute("SELECT * FROM demo_documents")}
     result = []
     for row in orders(db):
         if row.get("workflow_state") not in STATES:
@@ -114,7 +135,7 @@ def list_demo_orders(db, settings=None):
         action = arranged.get(row["id"])
         if state == "READY_TO_SHIP" and action:
             state = "PROCESSED"
-        tracking = row.get("tracking_number") or (f"DEMO-TK-{row['id']:05}" if action else "")
+        tracking = row.get("tracking_number") or (f"DEMO-TK-{row['id']:05}" if action else documents.get(row["id"], ""))
         result.append(dict(row, workflow_state=state, source_workflow_state=row["workflow_state"], workflow_label=STATES[state],
                            demo_tracking=tracking, label_available=state in ["PROCESSED", "SHIPPED", "COMPLETED"] and bool(tracking),
                            demo_arranged_at=action["arranged_at"] if action else row.get("arranged_at", "")))
@@ -134,7 +155,8 @@ def arrange_demo(db, keys):
         if len({(r["platform"], r["shop"]) for r in selected}) != 1:
             raise ValueError("一批只能安排同一平台與賣場的包裹")
         created_at = now().isoformat()
-        job_id = record_job(db, "模擬安排", selected[0]["shop"], {"count": len(selected), "keys": keys})
+        job_id = record_job(db, "模擬安排", selected[0]["shop"], {"count": len(selected), "keys": keys},
+                            operation_rows([dict(r, workflow_label=STATES["PROCESSED"]) for r in selected], "模擬安排成功，尚無實際交接證據"))
         for row in selected:
             db.execute("INSERT INTO demo_arrangements(order_pk,job_id,arranged_at) VALUES(?,?,?)", (row["id"], job_id, created_at))
         db.commit()
@@ -142,6 +164,41 @@ def arrange_demo(db, keys):
         db.rollback()
         raise
     return {"job_id": job_id, "count": len(selected), "created_at": created_at, "orders": selected}
+
+
+def operation_rows(rows, result="來源快照"):
+    """保存當次報表，不以之後的最新狀態改寫歷史。"""
+    return [{"來源": r["shop"], "平台": r["platform"], "訂單": r["order_id"], "包裹": r["package_id"],
+             "狀態": r["workflow_label"], "物流": r["logistics"], "結果": result} for r in rows]
+
+
+def check_demo(db, source):
+    """出貨前檢查只讀訂單，留下報表，不建立安排或物流交接。"""
+    rows = [r for r in list_demo_orders(db) if (r["platform"], r["shop"]) == source]
+    report = []
+    for row in rows:
+        result = "可模擬出貨" if row["workflow_state"] == "READY_TO_SHIP" else "略過：" + row["workflow_label"]
+        report.extend(operation_rows([row], result))
+    job = record_job(db, "出貨檢查", source[1], {"count": len(report)}, report)
+    db.commit()
+    return job
+
+
+def documents_demo(db, source):
+    """模擬補抓已安排的文件；不修改來源狀態，也不重新出貨。"""
+    rows = [r for r in list_demo_orders(db) if (r["platform"], r["shop"]) == source]
+    for row in rows:
+        if row["workflow_state"] in ["PROCESSED", "SHIPPED", "COMPLETED"] and not row["label_available"]:
+            db.execute("INSERT OR IGNORE INTO demo_documents(order_pk,tracking_number,created_at) VALUES(?,?,?)",
+                       (row["id"], f"DEMO-TK-{row['id']:05}", now().isoformat()))
+    rows = [r for r in list_demo_orders(db) if (r["platform"], r["shop"]) == source]
+    report = []
+    for row in rows:
+        result = "示範文件可下載" if row["label_available"] else "略過：未安排或已取消，無有效文件"
+        report.extend(operation_rows([row], result))
+    job = record_job(db, "補抓示範寄件單", source[1], {"count": sum(r["label_available"] for r in rows)}, report)
+    db.commit()
+    return job
 
 
 def demo_label(db, key):

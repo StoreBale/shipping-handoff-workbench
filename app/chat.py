@@ -39,7 +39,7 @@ def operator_topic(text):
     """工具操作不依物流分流，不必為了查按鈕用法先填賣場與物流。"""
     if re.search(r"操作台|介面|按鈕|這個程式", text) and not logistics_topic(text):
         return True
-    return bool(re.search(r"範例資料|示範資料|同步|勾選|寄件單|下載|匯出|報表|日報|作業紀錄|作業中心|批次|每批|安排出貨|模擬安排|可.*安排|能.*安排|切換賣場|不同賣場|跨賣場|最新訂單|連線中斷|斷線|出貨失敗|重送|PROCESSED|READY_TO_SHIP|n8n", text, re.I))
+    return bool(re.search(r"範例資料|示範資料|同步|勾選|寄件單|下載|匯出|報表|日報|作業紀錄|作業中心|出貨檢查|\bLOG\b|批次|每批|安排出貨|模擬安排|可.*安排|能.*安排|切換賣場|不同賣場|跨賣場|工作來源|切換來源|最新訂單|連線中斷|斷線|出貨失敗|重送|PROCESSED|READY_TO_SHIP|n8n", text, re.I))
 
 
 def logistics_topic(text):

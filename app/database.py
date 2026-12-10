@@ -24,6 +24,8 @@ def connect(path="data/workbench.db"):
       created_at TEXT NOT NULL, summary TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS demo_arrangements (
       order_pk INTEGER PRIMARY KEY, job_id INTEGER NOT NULL, arranged_at TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS demo_documents (
+      order_pk INTEGER PRIMARY KEY, tracking_number TEXT NOT NULL, created_at TEXT NOT NULL);
     """)
     return db
 

@@ -1,6 +1,6 @@
 ---
-{"document_id":"operator_demo_scope","title":"展示版的用途與資料界線","version":"1.0","shop":"*","logistics":"*","mode":"*","order_status":"*","status":"published","effective_from":"2026-01-01T00:00:00+08:00","effective_to":null,"aliases":["這個程式能做什麼","需要蝦皮金鑰嗎","範例有真實客戶嗎"]}
+{"document_id":"operator_demo_scope","title":"展示版的用途與資料界線","version":"1.1","shop":"*","logistics":"*","mode":"*","order_status":"*","status":"published","effective_from":"2026-12-10T00:00:00+08:00","effective_to":null,"aliases":["這個程式能做什麼","需要蝦皮金鑰嗎","範例有真實客戶嗎"]}
 ---
 ## 這個展示版能做什麼
 1. 本展示參考auto ship的日常訂單操作：新增範例、模擬同步、搜尋勾選、核對安排、下載示範文件及產生日報。只操作自製模擬資料，沒有呼叫蝦皮拉單或出貨API。
-2. 初次按「新增範例資料」載入晴日館、山嶼館、木禾館共30張訂單、31個包裹。使用者不需輸入賣場金鑰；請勿上傳真實訂單，或把姓名、電話、地址填入商品等欄位。
+2. 初次按「新增範例資料」載入蝦皮一店、蝦皮二店與Momo三個直接切換的工作來源，不再分店鋪，共30張訂單、31個包裹。使用者不需輸入工作來源金鑰；請勿上傳真實訂單，或把姓名、電話、地址填入商品等欄位。

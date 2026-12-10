@@ -1,12 +1,17 @@
 {
-  "checked_at": "2026-12-10T09:01:29.179035+08:00",
+  "checked_at": "2026-12-10T12:17:25.010190+08:00",
   "collection": "shipping_2688a3848238",
-  "points": 56,
+  "points": 60,
   "vectors": {
     "size": 1024,
     "distance": "Cosine"
   },
-  "pagination_version": "1.1",
+  "pagination_version": "1.2",
   "pagination_page_size": 5,
-  "duplicate_summaries_removed": true
+  "operation_jobs_sop_indexed": true,
+  "source_entries": [
+    "蝦皮一店",
+    "蝦皮二店",
+    "Momo"
+  ]
 }

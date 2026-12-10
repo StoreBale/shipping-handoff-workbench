@@ -15,11 +15,11 @@ def test_form_preserves_base_and_applies_shop_override():
     settings=load_settings()
     settings['logistics']['新竹物流']['deadline_time']='17:00'
     original=deepcopy(settings)
-    actual=build_settings(settings,3,carriers(settings),[{'賣場':'晴日館','物流':'新竹物流','急單門檻（小時）':1.5,'收件結束':'16:30'}])
+    actual=build_settings(settings,3,carriers(settings),[{'賣場':'蝦皮一店','物流':'新竹物流','急單門檻（小時）':1.5,'收件結束':'16:30'}])
     assert settings==original
     assert actual['urgent_hours']==3
     assert actual['logistics']['新竹物流']['deadline_time']=='17:00'
-    assert actual['overrides']==[{'shop':'晴日館','logistics':'新竹物流','urgent_hours':1.5,'pickup_end':'16:30'}]
+    assert actual['overrides']==[{'shop':'蝦皮一店','logistics':'新竹物流','urgent_hours':1.5,'pickup_end':'16:30'}]
 
 
 def test_form_rejects_duplicate_carrier_and_invalid_window():
@@ -34,5 +34,5 @@ def test_form_rejects_duplicate_carrier_and_invalid_window():
 
 def test_form_keeps_zero_hour_override():
     settings=load_settings()
-    actual=build_settings(settings,2,carriers(settings),[{'賣場':'晴日館','物流':'7-11','急單門檻（小時）':0}])
+    actual=build_settings(settings,2,carriers(settings),[{'賣場':'蝦皮一店','物流':'7-11','急單門檻（小時）':0}])
     assert actual['overrides'][0]['urgent_hours']==0

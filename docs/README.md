@@ -2,6 +2,8 @@
 
 日常使用直接開已部署網站。維護者從本頁找到要改的功能或技術；每份文件列出程式位置、規則、修改方式與驗證。
 
+本版產品範圍與原程式對照：[auto ship網頁版](AUTOSHIP_WEB.md)。作業中心的每次報表／LOG與n8n作業日報分開使用。
+
 - 面試閱讀：[一頁成果與限制](PROJECT_BRIEF.md) → [三分鐘講稿](INTERVIEW.md) → [實測結果](TEST_RESULTS.md)／[面試官考核](INTERVIEWER_REVIEW.md)。
 - 維護閱讀：[整體架構](ARCHITECTURE.md) → 下方對應功能 → 對應技術與測試。
 
@@ -13,6 +15,7 @@
 | CSV預覽、重複匯入、來源時間、補抓 | [匯入與同步](features/IMPORT_SYNC.md) |
 | 核對視窗、同店批次、避免重送 | [模擬安排](features/ARRANGEMENT.md) |
 | DEMO HTML、下載與列印 | [示範文件](features/DOCUMENTS.md) |
+| 出貨檢查、補文件、每次作業報表與LOG | [作業中心對照](AUTOSHIP_WEB.md) |
 | 聊天補問、SQLite事實、SOP回答 | [員工問答](features/CHAT.md) |
 | 本機／n8n日報、件數與CSV | [作業日報](features/DAILY_REPORT.md) |
 | 模式切換、實際服務檢查 | [系統設定](features/SETTINGS_HEALTH.md) |

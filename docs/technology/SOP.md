@@ -19,4 +19,4 @@ document_id、title、version、shop、logistics、mode、order_status、status�
 
 ## 驗證
 
-tests/test_rag_rules.py、tests/test_operator_retrieval.py。現行操作16份40段，連物流共56段；新增文件時數量應以實際文件和索引核對，不硬寫驗收成功。
+tests/test_rag_rules.py、tests/test_operator_retrieval.py。現行操作17份44段，連物流共60段；新增文件時數量應以實際文件和索引核對，不硬寫驗收成功。

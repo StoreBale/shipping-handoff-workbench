@@ -8,7 +8,8 @@
 | imports | 每次匯入摘要 |
 | notes | 獨立內部處理歷史，來源更新不覆蓋 |
 | demo_state | 初次範例時間錨點 |
-| demo_jobs | 新增範例、模擬同步、模擬安排作業 |
+| demo_jobs | 新增、同步、檢查、安排與補文件；summary保存當次逐包報表 |
+| demo_documents | 補抓的本機DEMO文件識別，不回寫來源payload或物流證據 |
 | demo_arrangements | 包裹獨立安排事實，order_pk唯一 |
 
 ## 如何調整

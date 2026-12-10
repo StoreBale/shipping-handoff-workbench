@@ -41,7 +41,7 @@ def test_local_model_truncation_and_invalid_json():
 
 def test_source_status_needed_before_applicability():
     chunk = dict(documents()[0], order_status="已備貨", mode="pickup")
-    ctx = {"shop": "晴日館", "logistics": "新竹物流", "mode": "pickup", "source_status": "*"}
+    ctx = {"shop": "蝦皮一店", "logistics": "新竹物流", "mode": "pickup", "source_status": "*"}
     with pytest.raises(ValueError, match="來源狀態"):
         applicable([chunk], ctx, datetime(2026, 12, 8, tzinfo=TZ))
 

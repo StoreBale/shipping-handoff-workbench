@@ -31,7 +31,7 @@ def test_unknown_new_id_never_uses_previous_order(db):
 def test_conditions_with_question_mark_keep_original_question(db):
     answer, state = turn(db, '包裹備好了，物流沒來收怎麼辦？')
     assert answer['kind'] == 'clarification'
-    answer, state = turn(db, '晴日館新竹物流？', state)
+    answer, state = turn(db, '蝦皮一店新竹物流？', state)
     assert state['question'] == '包裹備好了，物流沒來收怎麼辦？'
     assert answer['result']['context']['logistics'] == '新竹物流'
 
@@ -100,7 +100,7 @@ def test_answer_only_shows_selected_evidence(db):
     chunks = [h for h in documents() if h['document_id'] == 'hsinchu']
     result = {'decision':'answered','selected_evidence':[chunks[1]['id']], 'hits':chunks, 'order_judgement':None}
     with patch('app.chat.ask', return_value=result):
-        answer, _ = turn(db, '晴日館新竹物流，沒來收怎麼辦？')
+        answer, _ = turn(db, '蝦皮一店新竹物流，沒來收怎麼辦？')
     assert len(answer['result']['display_evidence']) == 1
     assert chunks[0]['text'] not in answer['text']
 
@@ -135,7 +135,7 @@ def test_explicit_short_id_does_not_reuse_previous_order(db,identifier):
 
 
 def test_known_platform_and_711_alias_are_conditions(db):
-    answer,_=turn(db,'晴日館711怎麼交寄？')
+    answer,_=turn(db,'蝦皮一店711怎麼交寄？')
     assert answer['result']['context']['logistics']=='7-11'
     row=dict(demo_rows()[0],order_id='DEMO-050',platform='SHOP1')
     import_rows(db,[row],True)
@@ -144,7 +144,7 @@ def test_known_platform_and_711_alias_are_conditions(db):
 
 
 def test_quantity_is_not_an_order_identifier(db):
-    answer,_=turn(db,'晴日館新竹物流，2小時內怎麼處理？')
+    answer,_=turn(db,'蝦皮一店新竹物流，2小時內怎麼處理？')
     assert answer['kind']!='not_found'
 
 @pytest.mark.parametrize('quantity', ['2 小時','20分鐘','14:30','12/09'])

@@ -89,7 +89,7 @@ def test_cache_key_keeps_evidence_order_and_excludes_only_retrieval_numbers():
 
 
 @pytest.mark.parametrize('field,value', [('text','新增禁止自行重送'),('staff_text','不同員工版'),
-    ('version','2.0'),('section','不同流程'),('effective_from','2026-12-10T00:00:00+08:00'),
+    ('version','2.0'),('section','不同流程'),('effective_from','2026-12-09T00:00:00+08:00'),
     ('effective_to','2026-12-11T00:00:00+08:00'),('status','draft'),('shop','限定賣場'),
     ('logistics','不同物流'),('source','sops/new-source.md')])
 def test_same_id_with_changed_source_does_not_reuse_selection(field,value):

@@ -75,3 +75,6 @@ flowchart LR
 | n8n精確回傳核對 | 同件數但錯單、重複包裹、偽造狀態 |
 
 物流證據規則與SOP仍被聊天及版本驗收使用；專用回歸資料移到tests/shipping_samples.py。舊異常首頁、舊交班工作流及Windows啟動檔已移除，詳見[清理紀錄](CLEANUP.md)。每項功能與技術的維護方式由[文件索引](README.md)進入。
+
+
+本輪改為auto ship網頁模擬版：單層工作來源直接切換蝦皮一店／蝦皮二店／Momo；app/ui_jobs.py為新增的作業中心，提供當次報表及LOG。詳細對照見[AUTOSHIP_WEB](AUTOSHIP_WEB.md)。

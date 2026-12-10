@@ -85,6 +85,13 @@ def check(base_url="http://127.0.0.1:18501"):
             expect(page.get_by_role("button", name="模擬同步", exact=True)).to_be_disabled()
             page.get_by_role("button", name="新增範例資料", exact=True).click()
             metrics([30, 16, 3, 9])
+            select("工作來源", "Momo")
+            page.get_by_role("tab", name="範例資料", exact=True).click()
+            exported = list(csv.DictReader(io.StringIO(download("匯出目前來源 CSV", "momo.csv"))))
+            assert len(exported) == 10 and all(r["platform"] == r["shop"] == "Momo" for r in exported)
+            select("工作來源", "蝦皮一店")
+            page.get_by_role("tab", name="訂單與文件", exact=True).click()
+            checks.append("工作來源單層切換蝦皮一店／蝦皮二店／Momo；Momo匯出僅含該平台訂單")
             expect(page.get_by_role("button", name="核對並模擬安排", exact=True)).to_be_in_viewport(ratio=1)
             shot("orders")
             page.get_by_role("button", name="新增範例資料", exact=True).click()
@@ -103,9 +110,9 @@ def check(base_url="http://127.0.0.1:18501"):
             if field.get_attribute("aria-expanded") != "true":
                 field.press("ArrowDown")
             options = page.get_by_role("option").all_text_contents()
-            assert "跨頁勾選與清除選取 · v1.1" in options
+            assert "跨頁勾選與清除選取 · v1.2" in options
             assert "跨頁勾選與清除選取 · v1.0" not in options
-            page.get_by_role("option", name="跨頁勾選與清除選取 · v1.1", exact=True).click()
+            page.get_by_role("option", name="跨頁勾選與清除選取 · v1.2", exact=True).click()
             expect(manual).to_contain_text("每頁顯示最多5個包裹")
             expect(manual).to_contain_text("篩選看不到的包裹也可能仍在已選清單")
             expect(manual).to_contain_text("同步或來源取消後，不再符合待安排條件的勾選會移除")
@@ -115,7 +122,7 @@ def check(base_url="http://127.0.0.1:18501"):
             expect(manual).to_have_count(0)
             expect(page.get_by_role("heading", name="操作問答", exact=True)).to_be_visible()
             expect(page.get_by_test_id("stChatMessage")).to_have_count(message_count)
-            checks.append("操作手冊不呼叫AI；選單僅現行分頁v1.1／每頁5包，完整條件可讀無水平溢出，關閉返回保留對話")
+            checks.append("操作手冊不呼叫AI；選單僅現行分頁v1.2／每頁5包，完整條件可讀無水平溢出，關閉返回保留對話")
             go("訂單作業")
             for index in range(2):
                 expect(page.get_by_text(f"第 {index + 1}/2 頁", exact=False)).to_be_visible()
@@ -153,6 +160,17 @@ def check(base_url="http://127.0.0.1:18501"):
             page.get_by_role("button", name="模擬同步", exact=True).click()
             metrics([31, 15, 5, 11])
             checks.append("補抓新增與舊單更新")
+            page.get_by_text("出貨檢查、寄件單與報表", exact=True).click()
+            page.get_by_role("button", name="出貨檢查", exact=True).click()
+            page.get_by_role("button", name="補抓示範寄件單", exact=True).click()
+            go("作業中心")
+            operation_rows = list(csv.DictReader(io.StringIO(download("下載本次作業報表", "operation.csv"))))
+            assert operation_rows and all(r["來源"] == "蝦皮一店" for r in operation_rows)
+            operation_log = json.loads(download("下載作業 LOG", "operation.json"))
+            assert operation_log["kind"] == "補抓示範寄件單"
+            assert operation_log["summary"]["report_rows"]
+            shot("jobs")
+            checks.append("出貨檢查／補抓不重送；作業中心可下載當次逐包CSV與JSON LOG")
             go("操作問答")
             expect(send("DEMO-001 現在是什麼狀態？")).to_contain_text("PROCESSED")
             expect(send("DEMO-999 現在是什麼狀態？")).to_contain_text("找不到")

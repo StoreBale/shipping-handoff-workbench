@@ -91,7 +91,7 @@ def test_rag_logistics_versions_and_special_sop(db):
     import_rows(db, demo_rows(at=AT), True)
     settings = load_settings()
     pickup = ask(db, "包裹備好但物流沒來收", settings, order_id="DEMO-001")
-    store = ask(db, "包裹備好但物流沒來收", settings, shop="晴日館", logistics="7-11")
+    store = ask(db, "包裹備好但物流沒來收", settings, shop="蝦皮一店", logistics="7-11")
     assert pickup["hits"][0]["document_id"] == "hsinchu"
     assert any(h["document_id"] == "store" for h in store["hits"])
     assert not any(h["document_id"] == "pickup" for h in store["hits"])
@@ -109,7 +109,7 @@ def test_version_conflict():
     chunks = documents()
     one = next(c for c in chunks if c["document_id"] == "pickup" and c["version"] == "2.0")
     with pytest.raises(ValueError, match="衝突"):
-        applicable([one, dict(one, version="3.0")], {"shop": "晴日館", "logistics": "新竹物流", "mode": "pickup", "source_status": "已備貨"}, AT)
+        applicable([one, dict(one, version="3.0")], {"shop": "蝦皮一店", "logistics": "新竹物流", "mode": "pickup", "source_status": "已備貨"}, AT)
     assert len({c["id"] for c in chunks}) == len(chunks)
     assert documents() == chunks
 
@@ -246,7 +246,7 @@ def test_arrange_requires_confirmation_and_shop_change_clears_selection():
     app = AppTest.from_file(str(Path(__file__).parents[1] / 'main.py'), default_timeout=20).run()
     next(b for b in app.button if b.label == '新增範例資料').click().run()
     connection = connect(app.session_state['database'])
-    shop = app.selectbox(key='operator_shop').value
+    shop = app.selectbox(key='operator_shop').value[1]
     keys = [key_of(row) for row in list_demo_orders(connection) if row['shop'] == shop and row['workflow_state'] == 'READY_TO_SHIP'][:2]
     assert len(keys) == 2
     before = list(connection.execute('SELECT * FROM demo_jobs WHERE kind="模擬安排"'))
@@ -259,7 +259,8 @@ def test_arrange_requires_confirmation_and_shop_change_clears_selection():
     assert not app.exception
     assert app.session_state['confirm_batch'] == sorted(keys)
     assert list(connection.execute('SELECT * FROM demo_jobs WHERE kind="模擬安排"')) == before
-    different = next(option for option in app.selectbox(key='operator_shop').options if option != shop)
+    from app.demo_operations import SOURCES
+    different = next(source for source in SOURCES if source[1] != shop)
     app.selectbox(key='operator_shop').set_value(different).run()
     assert not app.session_state['selected_packages']
     assert 'confirm_batch' not in app.session_state
@@ -295,7 +296,7 @@ def test_confirmed_mock_arrangement_updates_only_selected_packages():
     app = AppTest.from_file(str(Path(__file__).parents[1] / 'main.py'), default_timeout=20).run()
     next(b for b in app.button if b.label == '新增範例資料').click().run()
     connection = connect(app.session_state['database'])
-    shop = app.selectbox(key='operator_shop').value
+    shop = app.selectbox(key='operator_shop').value[1]
     selected = [key_of(row) for row in list_demo_orders(connection) if row['shop'] == shop and row['workflow_state'] == 'READY_TO_SHIP'][:2]
     initial_ready = int(app.metric[1].value)
     app.session_state['selected_packages'] = set(selected)

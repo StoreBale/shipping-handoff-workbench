@@ -1,0 +1,30 @@
+{
+  "checked_at": "2026-12-10T12:20:42.981076+08:00",
+  "cases": [
+    {
+      "question": "出貨檢查會真的出貨嗎？",
+      "kind": "reference",
+      "text": "目前只能找到可能相關的文件，還不能確認足以回答這個問題。你可以先查看下方原文，或補充情況。",
+      "decision": "reference_only",
+      "backend": "qdrant",
+      "documents": [
+        "operator_documents",
+        "operator_jobs"
+      ],
+      "model_status": "not_called"
+    },
+    {
+      "question": "哪裡下載每次作業報表和LOG？",
+      "kind": "reference",
+      "text": "目前只能找到可能相關的文件，還不能確認足以回答這個問題。你可以先查看下方原文，或補充情況。",
+      "decision": "reference_only",
+      "backend": "qdrant",
+      "documents": [
+        "operator_history",
+        "operator_jobs"
+      ],
+      "model_status": "not_called"
+    }
+  ],
+  "note": "Small integration smoke test, not accuracy measurement. Reference-only is not a complete AI answer."
+}

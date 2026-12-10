@@ -37,7 +37,7 @@ def test_general_operation_does_not_require_shop_or_carrier(db, question, docume
 
 
 def test_shop_named_operation_does_not_force_logistics_question(db):
-    answer, _ = chat(db, "晴日館勾選後怎麼安排出貨？")
+    answer, _ = chat(db, "蝦皮一店勾選後怎麼安排出貨？")
     assert answer["kind"] == "reference"
     assert answer["result"]["context"]["logistics"] == "*"
 
@@ -96,8 +96,8 @@ def test_chat_never_arranges_or_adds_jobs(db):
 def test_operator_sops_are_current_general_and_complete():
     chunks = applicable(documents(), {"shop":"*", "logistics":"*", "mode":"*", "source_status":"*"})
     operator = [c for c in chunks if c["document_id"].startswith("operator_")]
-    assert 30 <= len(operator) <= 45
-    assert 12 <= len({c["document_id"] for c in operator}) <= 16
+    assert 30 <= len(operator) <= 44
+    assert 12 <= len({c["document_id"] for c in operator}) <= 17
     assert all(c.get("text") and "staff_text" not in c and isinstance(c.get("aliases"), list) and len(c["aliases"]) >= 2 for c in operator)
     assert all(c["shop"] == c["logistics"] == c["mode"] == "*" for c in operator)
     chapters = {(c["document_id"], c["version"], c["section"]) for c in operator}
@@ -128,7 +128,7 @@ def test_only_operation_queries_request_operator_namespace(db):
         chat(db, "下載寄件單會重送嗎？")
         assert rag.call_args.kwargs["knowledge_scope"] == "operator"
         assert rag.call_args.kwargs["general"] is True
-        chat(db, "晴日館新竹物流沒來收怎麼處理？")
+        chat(db, "蝦皮一店新竹物流沒來收怎麼處理？")
         assert "knowledge_scope" not in rag.call_args.kwargs
 
 

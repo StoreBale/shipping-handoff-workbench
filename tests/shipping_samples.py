@@ -16,7 +16,7 @@ def demo_rows(batch="morning", at=None):
     rows = []
     for i, carrier in enumerate(carriers):
         row = dict.fromkeys(FIELDS, "")
-        row.update(platform=["模擬平台甲", "模擬平台乙", "模擬平台丙"][i % 3], shop=["晴日館", "山嶼館", "木禾館"][i % 3],
+        row.update(platform=["模擬平台甲", "模擬平台乙", "模擬平台丙"][i % 3], shop=["蝦皮一店", "蝦皮二店", "Momo"][i % 3],
                    order_id=f"DEMO-{i+1:03}", package_id="P1", logistics=carrier,
                    source_status="已備貨", deadline=stamp(18), source_updated_at=morning_time.isoformat(),
                    prepared_at=prepared_time.isoformat(), pickup_date=day.date().isoformat())
